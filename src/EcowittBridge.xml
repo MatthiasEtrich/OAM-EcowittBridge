@@ -1,0 +1,145 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml-model href="../../Organization/knxprod-support/knx_project_20/knx-editor.xsd" type="application/xml" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<KNX xmlns:op="http://github.com/OpenKNX/OpenKNXproducer" xmlns="http://knx.org/xml/project/20" CreatedBy="KNX MT" ToolVersion="5.1.255.16695">
+
+  <op:config href="EcowittBridge.conf.xml" />
+
+  <!-- <op:include href="..\lib\OFM-EcowittBrige\EcowittBridge.conf.xml XPath="/KNX/*"> -->
+  
+  <op:nowarn id="1" regex="ECO_ApplicationVersion" />
+  
+  <op:ETS OpenKnxId="0xA0"
+    ApplicationNumber="0x11"
+    ApplicationVersion="%ECO_ApplicationVersion_Dev%"
+    ReplacesVersionsDownTo="0.0"
+    ApplicationRevision="0"
+    ProductName="EcowittBridge"
+    BuildSuffix="-Dev"
+    BuildSuffixText=" (Dev)"
+    OrderNumber="OpenKnxEcowittBridge"
+    SerialNumber="0xA011"
+    MediumTypes="MT-0 MT-5"
+    DefaultLanguage="de"
+    HelpLanguages="de"
+  />
+
+  <op:define prefix="BASE"
+             share="../lib/OGM-Common/src/Common.share.xml"
+             ModuleType="10" >
+    <op:verify File="../lib/OGM-Common/library.json" ModuleVersion="%BASE_VerifyVersion%" />
+  </op:define>
+
+  <op:define prefix="NET" 
+            share="../lib/OFM-Network/src/Network.share.xml"
+            ModuleType="12">
+    <op:verify File="../lib/OFM-Network/library.json" ModuleVersion="%NET_VerifyVersion%" /> 
+  </op:define>
+ 
+  <op:define prefix="UCT"
+    share="../../OFM-ConfigTransfer/src/ConfigTransfer.share.xml"
+    noConfigTransfer="true"
+    ModuleType="19">
+    <op:verify File="../../OFM-ConfigTransfer/library.json" ModuleVersion="%UCT_VerifyVersion%" />
+  </op:define>
+
+
+  <!-- 
+  5 KOs / Channel 
+  => 4*5=20 KOs
+  => [20,40]
+  -->
+  <op:define prefix="SLED"
+    share="../lib/OFM-StatusLED/src/StatusLED.share.xml"
+    template="../lib/OFM-StatusLED/src/StatusLED.templ.xml"
+    NumChannels="%SLED_NumChannelsDefault%"
+    KoOffset="20"
+    ModuleType="13">
+    <op:verify File="../lib/OFM-StatusLED/library.json" ModuleVersion="%SLED_VerifyVersion%" />
+  </op:define>
+
+  <!-- 
+  30 KOs / Channel
+  => 5*30=150 KOs
+  => [40,190[
+  -->
+  <op:define prefix="DFA"
+             share="../lib/OFM-DFA/src/DfaModule.share.xml"
+             template="../lib/OFM-DFA/src/DfaModule.templ.xml"
+             NumChannels="%DFA_NumChannelsDefault%"
+             KoOffset="40"
+             ModuleType="9" >
+    <op:verify File="../lib/OFM-DFA/library.json" ModuleVersion="%DFA_VerifyVersion%" />
+  </op:define>
+
+  <!-- 
+  3 KOs / Channel
+  => 99*3=297 KOs
+  => [200,500[
+  -->
+  <op:define prefix="LOG"
+    share="../lib/OFM-LogicModule/src/Logikmodul.share.xml"
+    template="../lib/OFM-LogicModule/src/Logikmodul.templ.xml"
+    NumChannels="%LOG_NumChannelsDefault%"
+    KoOffset="200"
+    ModuleType="10">
+    <op:verify File="../lib/OFM-LogicModule/library.json" ModuleVersion="%LOG_VerifyVersion%" />
+  </op:define>
+
+  <!-- 
+  10 KOs / Channel
+  => 10*10=100 KOs
+  => [500,600[
+  -->
+  <op:define prefix="FCB"
+    share="../lib/OFM-FunctionBlocks/src/FunctionBlocks.share.xml"
+    template="../lib/OFM-FunctionBlocks/src/FunctionBlocks.templ.xml"
+    NumChannels="%FCB_NumChannelsDefault%"
+    KoOffset="500"
+    ModuleType="11">
+    <op:verify File="../lib/OFM-FunctionBlocks/library.json" ModuleVersion="%FCB_VerifyVersion%" />
+  </op:define>
+
+  <!-- 
+  xxx KOs / Channel
+  => 4*xxx=yyy KOs
+  => [1000,yyy[
+  <op:define prefix="ECO"
+    share="../lib/OFM-EcowittBridge/src/EcowittBridgeModul.share.xml"
+    template="./lib/OFM-EcowittBridge/src/EcowittBridgeModul.templ.xml"
+    NumChannels="%ECO_NumChannelsDefault%"
+    KoOffset="1000"
+    ModuleType="8">
+    <op:verify File="../lib/OFM-EcowittBridge/library.json" ModuleVersion="%ECO_VerifyVersion%" />
+  </op:define> 
+  -->
+  <op:define prefix="ECO80"
+    ModuleType="80"
+    share="../lib/OFM-EcowittBridge/src/EcowittBridge_80.share.xml"
+    template="../lib/OFM-EcowittBridge/src/EcowittBridge_80.templ.xml"
+    NumChannels="4"
+    KoOffset="1000"
+    KoSingleOffset="1000" />
+  <op:define prefix="ECO81"
+    ModuleType="81"
+    share="../lib/OFM-EcowittBridge/src/EcowittBridge_81.share.xml"
+    template="../lib/OFM-EcowittBridge/src/EcowittBridge_81.templ.xml"
+    NumChannels="4"
+    KoOffset="5000"
+    KoSingleOffset="1000" />
+  <op:define prefix="ECO82"
+    ModuleType="82"
+    share="../lib/OFM-EcowittBridge/src/EcowittBridge_82.share.xml"
+    template="../lib/OFM-EcowittBridge/src/EcowittBridge_82.templ.xml"
+    NumChannels="4"
+    KoOffset="9000"
+    KoSingleOffset="1000" />
+  <op:define prefix="ECO85"
+    ModuleType="85"
+    share="../lib/OFM-EcowittBridge/src/EcowittBridge_85.share.xml"
+    template="../lib/OFM-EcowittBridge/src/EcowittBridge_85.templ.xml"
+    NumChannels="8"
+    KoOffset="13000"
+    KoSingleOffset="200" />
+
+  <generate />
+</KNX>

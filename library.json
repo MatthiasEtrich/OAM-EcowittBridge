@@ -1,0 +1,17 @@
+{
+    "name": "OAM-EcowittBridge",
+    "version": "0.0.1",
+    "description": "Ecowit Bridge-module for the knx stack, can be parametrized with ETS",
+    "homepage": "",
+    "authors": {
+        "name": "Matthias Etrich",
+        "email": "matthias@etrich.com",
+        "url": "",
+        "maintainer": true
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/MatthiasEtrich/OAM-EcowittBridge"
+    }
+    
+}

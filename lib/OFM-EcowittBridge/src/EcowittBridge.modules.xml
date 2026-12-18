@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<opc xmlns:xsi="http://w3.org" xsi:noNamespaceSchemaLocation="../../knxprod.xsd">
+  <op:define prefix="ECO80"
+    ModuleType="80"
+    share="../lib/OFM-EcowittBridge/src/EcowittBridge_80.share.xml"
+    template="../lib/OFM-EcowittBridge/src/EcowittBridge_80.templ.xml"
+    NumChannels="4"
+    KoOffset="1000"
+    KoSingleOffset="1000" />
+  <op:define prefix="ECO81"
+    ModuleType="81"
+    share="../lib/OFM-EcowittBridge/src/EcowittBridge_81.share.xml"
+    template="../lib/OFM-EcowittBridge/src/EcowittBridge_81.templ.xml"
+    NumChannels="4"
+    KoOffset="5000"
+    KoSingleOffset="1000" />
+  <op:define prefix="ECO82"
+    ModuleType="82"
+    share="../lib/OFM-EcowittBridge/src/EcowittBridge_82.share.xml"
+    template="../lib/OFM-EcowittBridge/src/EcowittBridge_82.templ.xml"
+    NumChannels="4"
+    KoOffset="9000"
+    KoSingleOffset="1000" />
+  <op:define prefix="ECO85"
+    ModuleType="85"
+    share="../lib/OFM-EcowittBridge/src/EcowittBridge_85.share.xml"
+    template="../lib/OFM-EcowittBridge/src/EcowittBridge_85.templ.xml"
+    NumChannels="8"
+    KoOffset="13000"
+    KoSingleOffset="200" />
+</opc>

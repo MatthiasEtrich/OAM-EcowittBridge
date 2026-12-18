@@ -1,0 +1,21 @@
+{
+  "name": "OFM-EcowittBridge",
+  "version": "0.1.0",
+  "description": "OpenKNX Ecowitt Bridge (up to 4 Weather-Gateways and 4 IoT-Gateways)",
+  "keywords": "openknx, knx, ecowitt, gw1200, gw2000, gw3000, weather",
+  "authors": [
+    {
+      "name": "Matthias Etrich"
+    }
+  ],
+  "license": "GPL-3.0",
+  "frameworks": "arduino",
+  "platforms": "espressif32",
+  "build": {
+    "srcDir": "src",
+    "includeDir": "src",
+    "flags": [
+      "-Isrc"
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+## **Applikationsbeschreibung EcowittBridge**
+

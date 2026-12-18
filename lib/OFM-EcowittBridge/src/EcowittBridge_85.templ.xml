@@ -1,0 +1,763 @@
+<?xml version="1.0" encoding="utf-8"?>
+<knx xmlns:mc="http://openxmlformats.org" xmlns:xsi="http://w3.org" xsi:schemaLocation="http://openxmlformats.org ../../../knx.xsd" xmlns="http://openxmlformats.org">
+  <ManufacturerData><Manufacturer RefId="M-00FA"><ApplicationPrograms>
+    <ApplicationProgram Id="%AID%" ApplicationNumber="0" ApplicationVersion="0" ProgramType="ApplicationProgram" MaskVersion="MV-07B0" Name="WP-EcowittBridge" LoadProcedureStyle="MergedProcedure" PeiType="0" DefaultLanguage="de" DynamicTableManagement="false" Linkable="false" MinEtsVersion="4.0">
+      <Static>
+        <Parameters>
+      <Parameter Id="%AID%_P-%TT%%C%0001" Name="%C%_IotGwSrc" ParameterType="%AID%_PT-EcoIotGwSrc" Text="IP-Quelle dieses Gateways" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="0" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0002" Name="%C%_IotGwIp1" ParameterType="%AID%_PT-EcoIotIpOctet" Text="IP-Adresse Oktett 1" Value="192"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0003" Name="%C%_IotGwIp2" ParameterType="%AID%_PT-EcoIotIpOctet" Text="IP-Adresse Oktett 2" Value="168"><Memory CodeSegment="%AID%_RS-04-00000" Offset="2" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0004" Name="%C%_IotGwIp3" ParameterType="%AID%_PT-EcoIotIpOctet" Text="IP-Adresse Oktett 3" Value="1"><Memory CodeSegment="%AID%_RS-04-00000" Offset="3" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0005" Name="%C%_IotGwIp4" ParameterType="%AID%_PT-EcoIotIpOctet" Text="IP-Adresse Oktett 4" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="4" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0006" Name="%C%_IotGwName" ParameterType="%AID%_PT-EcoGwName" Text="Gateway-Bezeichnung (optional)" Value=""><Memory CodeSegment="%AID%_RS-04-00000" Offset="5" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0007" Name="%C%_IotGwOffEn" ParameterType="%AID%_PT-EcoBool" Text="Gateway Offline-Alarm senden" Value="1"><Memory CodeSegment="%AID%_RS-04-00000" Offset="37" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0008" Name="%C%_IotGwBattEn" ParameterType="%AID%_PT-EcoBool" Text="Gateway Sammel-Batteriealarm senden" Value="1"><Memory CodeSegment="%AID%_RS-04-00000" Offset="38" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0020" Name="%C%_D01_Type" ParameterType="%AID%_PT-EcoIotDevType" Text="Gerät 01 Typ" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="39" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0021" Name="%C%_D01_Id" ParameterType="%AID%_PT-EcoIotDevId" Text="Device-ID (aus 'eco iot scan')" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="40" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0022" Name="%C%_D01_Name" ParameterType="%AID%_PT-EcoGwName" Text="Gerätename (optional)" Value=""><Memory CodeSegment="%AID%_RS-04-00000" Offset="44" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0023" Name="%C%_D01_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="76" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0024" Name="%C%_D01_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="77" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0025" Name="%C%_D01_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="81" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0026" Name="%C%_D01_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit/Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="83" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0027" Name="%C%_D01_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="84" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0028" Name="%C%_D01_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden (s)" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="85" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0040" Name="%C%_D02_Type" ParameterType="%AID%_PT-EcoIotDevType" Text="Gerät 02 Typ" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="89" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0041" Name="%C%_D02_Id" ParameterType="%AID%_PT-EcoIotDevId" Text="Device-ID (aus 'eco iot scan')" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="90" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0042" Name="%C%_D02_Name" ParameterType="%AID%_PT-EcoGwName" Text="Gerätename (optional)" Value=""><Memory CodeSegment="%AID%_RS-04-00000" Offset="94" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0043" Name="%C%_D02_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="126" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0044" Name="%C%_D02_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="127" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0045" Name="%C%_D02_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="131" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0046" Name="%C%_D02_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit/Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="133" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0047" Name="%C%_D02_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="134" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0048" Name="%C%_D02_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden (s)" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="135" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0060" Name="%C%_D03_Type" ParameterType="%AID%_PT-EcoIotDevType" Text="Gerät 03 Typ" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="139" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0061" Name="%C%_D03_Id" ParameterType="%AID%_PT-EcoIotDevId" Text="Device-ID (aus 'eco iot scan')" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="140" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0062" Name="%C%_D03_Name" ParameterType="%AID%_PT-EcoGwName" Text="Gerätename (optional)" Value=""><Memory CodeSegment="%AID%_RS-04-00000" Offset="144" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0063" Name="%C%_D03_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="176" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0064" Name="%C%_D03_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="177" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0065" Name="%C%_D03_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="181" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0066" Name="%C%_D03_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit/Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="183" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0067" Name="%C%_D03_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="184" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0068" Name="%C%_D03_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden (s)" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="185" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0080" Name="%C%_D04_Type" ParameterType="%AID%_PT-EcoIotDevType" Text="Gerät 04 Typ" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="189" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0081" Name="%C%_D04_Id" ParameterType="%AID%_PT-EcoIotDevId" Text="Device-ID (aus 'eco iot scan')" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="190" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0082" Name="%C%_D04_Name" ParameterType="%AID%_PT-EcoGwName" Text="Gerätename (optional)" Value=""><Memory CodeSegment="%AID%_RS-04-00000" Offset="194" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0083" Name="%C%_D04_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="226" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0084" Name="%C%_D04_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="227" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0085" Name="%C%_D04_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="231" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0086" Name="%C%_D04_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit/Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="233" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0087" Name="%C%_D04_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="234" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0088" Name="%C%_D04_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden (s)" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="235" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0100" Name="%C%_D05_Type" ParameterType="%AID%_PT-EcoIotDevType" Text="Gerät 05 Typ" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="239" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0101" Name="%C%_D05_Id" ParameterType="%AID%_PT-EcoIotDevId" Text="Device-ID (aus 'eco iot scan')" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="240" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0102" Name="%C%_D05_Name" ParameterType="%AID%_PT-EcoGwName" Text="Gerätename (optional)" Value=""><Memory CodeSegment="%AID%_RS-04-00000" Offset="244" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0103" Name="%C%_D05_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="276" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0104" Name="%C%_D05_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="277" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0105" Name="%C%_D05_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="281" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0106" Name="%C%_D05_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit/Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="283" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0107" Name="%C%_D05_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="284" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0108" Name="%C%_D05_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden (s)" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="285" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0120" Name="%C%_D06_Type" ParameterType="%AID%_PT-EcoIotDevType" Text="Gerät 06 Typ" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="289" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0121" Name="%C%_D06_Id" ParameterType="%AID%_PT-EcoIotDevId" Text="Device-ID (aus 'eco iot scan')" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="290" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0122" Name="%C%_D06_Name" ParameterType="%AID%_PT-EcoGwName" Text="Gerätename (optional)" Value=""><Memory CodeSegment="%AID%_RS-04-00000" Offset="294" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0123" Name="%C%_D06_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="326" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0124" Name="%C%_D06_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="327" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0125" Name="%C%_D06_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="331" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0126" Name="%C%_D06_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit/Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="333" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0127" Name="%C%_D06_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="334" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0128" Name="%C%_D06_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden (s)" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="335" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0140" Name="%C%_D07_Type" ParameterType="%AID%_PT-EcoIotDevType" Text="Gerät 07 Typ" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="339" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0141" Name="%C%_D07_Id" ParameterType="%AID%_PT-EcoIotDevId" Text="Device-ID (aus 'eco iot scan')" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="340" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0142" Name="%C%_D07_Name" ParameterType="%AID%_PT-EcoGwName" Text="Gerätename (optional)" Value=""><Memory CodeSegment="%AID%_RS-04-00000" Offset="344" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0143" Name="%C%_D07_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="376" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0144" Name="%C%_D07_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="377" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0145" Name="%C%_D07_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="381" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0146" Name="%C%_D07_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit/Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="383" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0147" Name="%C%_D07_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="384" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0148" Name="%C%_D07_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden (s)" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="385" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0160" Name="%C%_D08_Type" ParameterType="%AID%_PT-EcoIotDevType" Text="Gerät 08 Typ" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="389" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0161" Name="%C%_D08_Id" ParameterType="%AID%_PT-EcoIotDevId" Text="Device-ID (aus 'eco iot scan')" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="390" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0162" Name="%C%_D08_Name" ParameterType="%AID%_PT-EcoGwName" Text="Gerätename (optional)" Value=""><Memory CodeSegment="%AID%_RS-04-00000" Offset="394" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0163" Name="%C%_D08_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="426" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0164" Name="%C%_D08_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="427" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0165" Name="%C%_D08_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="431" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0166" Name="%C%_D08_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit/Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="433" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0167" Name="%C%_D08_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="434" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0168" Name="%C%_D08_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden (s)" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="435" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0180" Name="%C%_D09_Type" ParameterType="%AID%_PT-EcoIotDevType" Text="Gerät 09 Typ" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="439" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0181" Name="%C%_D09_Id" ParameterType="%AID%_PT-EcoIotDevId" Text="Device-ID (aus 'eco iot scan')" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="440" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0182" Name="%C%_D09_Name" ParameterType="%AID%_PT-EcoGwName" Text="Gerätename (optional)" Value=""><Memory CodeSegment="%AID%_RS-04-00000" Offset="444" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0183" Name="%C%_D09_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="476" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0184" Name="%C%_D09_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="477" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0185" Name="%C%_D09_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="481" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0186" Name="%C%_D09_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit/Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="483" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0187" Name="%C%_D09_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="484" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0188" Name="%C%_D09_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden (s)" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="485" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0200" Name="%C%_D10_Type" ParameterType="%AID%_PT-EcoIotDevType" Text="Gerät 10 Typ" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="489" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0201" Name="%C%_D10_Id" ParameterType="%AID%_PT-EcoIotDevId" Text="Device-ID (aus 'eco iot scan')" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="490" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0202" Name="%C%_D10_Name" ParameterType="%AID%_PT-EcoGwName" Text="Gerätename (optional)" Value=""><Memory CodeSegment="%AID%_RS-04-00000" Offset="494" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0203" Name="%C%_D10_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="526" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0204" Name="%C%_D10_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="527" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0205" Name="%C%_D10_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="531" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0206" Name="%C%_D10_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit/Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="533" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0207" Name="%C%_D10_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="534" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0208" Name="%C%_D10_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden (s)" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="535" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0220" Name="%C%_D11_Type" ParameterType="%AID%_PT-EcoIotDevType" Text="Gerät 11 Typ" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="539" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0221" Name="%C%_D11_Id" ParameterType="%AID%_PT-EcoIotDevId" Text="Device-ID (aus 'eco iot scan')" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="540" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0222" Name="%C%_D11_Name" ParameterType="%AID%_PT-EcoGwName" Text="Gerätename (optional)" Value=""><Memory CodeSegment="%AID%_RS-04-00000" Offset="544" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0223" Name="%C%_D11_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="576" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0224" Name="%C%_D11_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="577" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0225" Name="%C%_D11_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="581" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0226" Name="%C%_D11_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit/Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="583" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0227" Name="%C%_D11_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="584" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0228" Name="%C%_D11_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden (s)" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="585" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0240" Name="%C%_D12_Type" ParameterType="%AID%_PT-EcoIotDevType" Text="Gerät 12 Typ" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="589" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0241" Name="%C%_D12_Id" ParameterType="%AID%_PT-EcoIotDevId" Text="Device-ID (aus 'eco iot scan')" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="590" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0242" Name="%C%_D12_Name" ParameterType="%AID%_PT-EcoGwName" Text="Gerätename (optional)" Value=""><Memory CodeSegment="%AID%_RS-04-00000" Offset="594" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0243" Name="%C%_D12_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="626" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0244" Name="%C%_D12_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="627" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0245" Name="%C%_D12_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="631" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0246" Name="%C%_D12_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit/Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="633" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0247" Name="%C%_D12_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="634" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0248" Name="%C%_D12_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden (s)" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="635" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0260" Name="%C%_D13_Type" ParameterType="%AID%_PT-EcoIotDevType" Text="Gerät 13 Typ" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="639" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0261" Name="%C%_D13_Id" ParameterType="%AID%_PT-EcoIotDevId" Text="Device-ID (aus 'eco iot scan')" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="640" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0262" Name="%C%_D13_Name" ParameterType="%AID%_PT-EcoGwName" Text="Gerätename (optional)" Value=""><Memory CodeSegment="%AID%_RS-04-00000" Offset="644" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0263" Name="%C%_D13_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="676" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0264" Name="%C%_D13_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="677" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0265" Name="%C%_D13_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="681" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0266" Name="%C%_D13_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit/Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="683" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0267" Name="%C%_D13_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="684" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0268" Name="%C%_D13_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden (s)" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="685" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0280" Name="%C%_D14_Type" ParameterType="%AID%_PT-EcoIotDevType" Text="Gerät 14 Typ" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="689" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0281" Name="%C%_D14_Id" ParameterType="%AID%_PT-EcoIotDevId" Text="Device-ID (aus 'eco iot scan')" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="690" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0282" Name="%C%_D14_Name" ParameterType="%AID%_PT-EcoGwName" Text="Gerätename (optional)" Value=""><Memory CodeSegment="%AID%_RS-04-00000" Offset="694" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0283" Name="%C%_D14_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="726" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0284" Name="%C%_D14_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="727" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0285" Name="%C%_D14_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="731" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0286" Name="%C%_D14_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit/Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="733" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0287" Name="%C%_D14_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="734" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0288" Name="%C%_D14_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden (s)" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="735" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0300" Name="%C%_D15_Type" ParameterType="%AID%_PT-EcoIotDevType" Text="Gerät 15 Typ" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="739" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0301" Name="%C%_D15_Id" ParameterType="%AID%_PT-EcoIotDevId" Text="Device-ID (aus 'eco iot scan')" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="740" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0302" Name="%C%_D15_Name" ParameterType="%AID%_PT-EcoGwName" Text="Gerätename (optional)" Value=""><Memory CodeSegment="%AID%_RS-04-00000" Offset="744" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0303" Name="%C%_D15_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="776" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0304" Name="%C%_D15_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="777" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0305" Name="%C%_D15_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="781" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0306" Name="%C%_D15_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit/Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="783" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0307" Name="%C%_D15_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="784" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0308" Name="%C%_D15_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden (s)" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="785" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0320" Name="%C%_D16_Type" ParameterType="%AID%_PT-EcoIotDevType" Text="Gerät 16 Typ" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="789" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0321" Name="%C%_D16_Id" ParameterType="%AID%_PT-EcoIotDevId" Text="Device-ID (aus 'eco iot scan')" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="790" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0322" Name="%C%_D16_Name" ParameterType="%AID%_PT-EcoGwName" Text="Gerätename (optional)" Value=""><Memory CodeSegment="%AID%_RS-04-00000" Offset="794" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0323" Name="%C%_D16_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="826" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0324" Name="%C%_D16_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="827" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0325" Name="%C%_D16_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="831" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0326" Name="%C%_D16_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit/Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="833" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0327" Name="%C%_D16_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="834" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0328" Name="%C%_D16_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden (s)" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="835" BitOffset="0" /></Parameter>
+        </Parameters>
+        <ParameterRefs>
+      <ParameterRef Id="%AID%_P-%TT%%C%0001_R-%TT%%C%000101" RefId="%AID%_P-%TT%%C%0001" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0002_R-%TT%%C%000201" RefId="%AID%_P-%TT%%C%0002" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0003_R-%TT%%C%000301" RefId="%AID%_P-%TT%%C%0003" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0004_R-%TT%%C%000401" RefId="%AID%_P-%TT%%C%0004" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0005_R-%TT%%C%000501" RefId="%AID%_P-%TT%%C%0005" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0006_R-%TT%%C%000601" RefId="%AID%_P-%TT%%C%0006" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0007_R-%TT%%C%000701" RefId="%AID%_P-%TT%%C%0007" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0008_R-%TT%%C%000801" RefId="%AID%_P-%TT%%C%0008" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0020_R-%TT%%C%002001" RefId="%AID%_P-%TT%%C%0020" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0021_R-%TT%%C%002101" RefId="%AID%_P-%TT%%C%0021" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0022_R-%TT%%C%002201" RefId="%AID%_P-%TT%%C%0022" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0023_R-%TT%%C%002301" RefId="%AID%_P-%TT%%C%0023" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0024_R-%TT%%C%002401" RefId="%AID%_P-%TT%%C%0024" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0025_R-%TT%%C%002501" RefId="%AID%_P-%TT%%C%0025" SuffixText="L" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0026_R-%TT%%C%002601" RefId="%AID%_P-%TT%%C%0026" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0027_R-%TT%%C%002701" RefId="%AID%_P-%TT%%C%0027" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0028_R-%TT%%C%002801" RefId="%AID%_P-%TT%%C%0028" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0040_R-%TT%%C%004001" RefId="%AID%_P-%TT%%C%0040" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0041_R-%TT%%C%004101" RefId="%AID%_P-%TT%%C%0041" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0042_R-%TT%%C%004201" RefId="%AID%_P-%TT%%C%0042" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0043_R-%TT%%C%004301" RefId="%AID%_P-%TT%%C%0043" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0044_R-%TT%%C%004401" RefId="%AID%_P-%TT%%C%0044" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0045_R-%TT%%C%004501" RefId="%AID%_P-%TT%%C%0045" SuffixText="L" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0046_R-%TT%%C%004601" RefId="%AID%_P-%TT%%C%0046" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0047_R-%TT%%C%004701" RefId="%AID%_P-%TT%%C%0047" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0048_R-%TT%%C%004801" RefId="%AID%_P-%TT%%C%0048" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0060_R-%TT%%C%006001" RefId="%AID%_P-%TT%%C%0060" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0061_R-%TT%%C%006101" RefId="%AID%_P-%TT%%C%0061" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0062_R-%TT%%C%006201" RefId="%AID%_P-%TT%%C%0062" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0063_R-%TT%%C%006301" RefId="%AID%_P-%TT%%C%0063" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0064_R-%TT%%C%006401" RefId="%AID%_P-%TT%%C%0064" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0065_R-%TT%%C%006501" RefId="%AID%_P-%TT%%C%0065" SuffixText="L" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0066_R-%TT%%C%006601" RefId="%AID%_P-%TT%%C%0066" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0067_R-%TT%%C%006701" RefId="%AID%_P-%TT%%C%0067" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0068_R-%TT%%C%006801" RefId="%AID%_P-%TT%%C%0068" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0080_R-%TT%%C%008001" RefId="%AID%_P-%TT%%C%0080" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0081_R-%TT%%C%008101" RefId="%AID%_P-%TT%%C%0081" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0082_R-%TT%%C%008201" RefId="%AID%_P-%TT%%C%0082" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0083_R-%TT%%C%008301" RefId="%AID%_P-%TT%%C%0083" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0084_R-%TT%%C%008401" RefId="%AID%_P-%TT%%C%0084" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0085_R-%TT%%C%008501" RefId="%AID%_P-%TT%%C%0085" SuffixText="L" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0086_R-%TT%%C%008601" RefId="%AID%_P-%TT%%C%0086" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0087_R-%TT%%C%008701" RefId="%AID%_P-%TT%%C%0087" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0088_R-%TT%%C%008801" RefId="%AID%_P-%TT%%C%0088" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0100_R-%TT%%C%010001" RefId="%AID%_P-%TT%%C%0100" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0101_R-%TT%%C%010101" RefId="%AID%_P-%TT%%C%0101" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0102_R-%TT%%C%010201" RefId="%AID%_P-%TT%%C%0102" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0103_R-%TT%%C%010301" RefId="%AID%_P-%TT%%C%0103" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0104_R-%TT%%C%010401" RefId="%AID%_P-%TT%%C%0104" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0105_R-%TT%%C%010501" RefId="%AID%_P-%TT%%C%0105" SuffixText="L" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0106_R-%TT%%C%010601" RefId="%AID%_P-%TT%%C%0106" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0107_R-%TT%%C%010701" RefId="%AID%_P-%TT%%C%0107" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0108_R-%TT%%C%010801" RefId="%AID%_P-%TT%%C%0108" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0120_R-%TT%%C%012001" RefId="%AID%_P-%TT%%C%0120" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0121_R-%TT%%C%012101" RefId="%AID%_P-%TT%%C%0121" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0122_R-%TT%%C%012201" RefId="%AID%_P-%TT%%C%0122" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0123_R-%TT%%C%012301" RefId="%AID%_P-%TT%%C%0123" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0124_R-%TT%%C%012401" RefId="%AID%_P-%TT%%C%0124" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0125_R-%TT%%C%012501" RefId="%AID%_P-%TT%%C%0125" SuffixText="L" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0126_R-%TT%%C%012601" RefId="%AID%_P-%TT%%C%0126" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0127_R-%TT%%C%012701" RefId="%AID%_P-%TT%%C%0127" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0128_R-%TT%%C%012801" RefId="%AID%_P-%TT%%C%0128" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0140_R-%TT%%C%014001" RefId="%AID%_P-%TT%%C%0140" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0141_R-%TT%%C%014101" RefId="%AID%_P-%TT%%C%0141" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0142_R-%TT%%C%014201" RefId="%AID%_P-%TT%%C%0142" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0143_R-%TT%%C%014301" RefId="%AID%_P-%TT%%C%0143" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0144_R-%TT%%C%014401" RefId="%AID%_P-%TT%%C%0144" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0145_R-%TT%%C%014501" RefId="%AID%_P-%TT%%C%0145" SuffixText="L" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0146_R-%TT%%C%014601" RefId="%AID%_P-%TT%%C%0146" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0147_R-%TT%%C%014701" RefId="%AID%_P-%TT%%C%0147" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0148_R-%TT%%C%014801" RefId="%AID%_P-%TT%%C%0148" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0160_R-%TT%%C%016001" RefId="%AID%_P-%TT%%C%0160" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0161_R-%TT%%C%016101" RefId="%AID%_P-%TT%%C%0161" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0162_R-%TT%%C%016201" RefId="%AID%_P-%TT%%C%0162" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0163_R-%TT%%C%016301" RefId="%AID%_P-%TT%%C%0163" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0164_R-%TT%%C%016401" RefId="%AID%_P-%TT%%C%0164" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0165_R-%TT%%C%016501" RefId="%AID%_P-%TT%%C%0165" SuffixText="L" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0166_R-%TT%%C%016601" RefId="%AID%_P-%TT%%C%0166" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0167_R-%TT%%C%016701" RefId="%AID%_P-%TT%%C%0167" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0168_R-%TT%%C%016801" RefId="%AID%_P-%TT%%C%0168" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0180_R-%TT%%C%018001" RefId="%AID%_P-%TT%%C%0180" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0181_R-%TT%%C%018101" RefId="%AID%_P-%TT%%C%0181" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0182_R-%TT%%C%018201" RefId="%AID%_P-%TT%%C%0182" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0183_R-%TT%%C%018301" RefId="%AID%_P-%TT%%C%0183" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0184_R-%TT%%C%018401" RefId="%AID%_P-%TT%%C%0184" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0185_R-%TT%%C%018501" RefId="%AID%_P-%TT%%C%0185" SuffixText="L" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0186_R-%TT%%C%018601" RefId="%AID%_P-%TT%%C%0186" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0187_R-%TT%%C%018701" RefId="%AID%_P-%TT%%C%0187" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0188_R-%TT%%C%018801" RefId="%AID%_P-%TT%%C%0188" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0200_R-%TT%%C%020001" RefId="%AID%_P-%TT%%C%0200" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0201_R-%TT%%C%020101" RefId="%AID%_P-%TT%%C%0201" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0202_R-%TT%%C%020201" RefId="%AID%_P-%TT%%C%0202" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0203_R-%TT%%C%020301" RefId="%AID%_P-%TT%%C%0203" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0204_R-%TT%%C%020401" RefId="%AID%_P-%TT%%C%0204" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0205_R-%TT%%C%020501" RefId="%AID%_P-%TT%%C%0205" SuffixText="L" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0206_R-%TT%%C%020601" RefId="%AID%_P-%TT%%C%0206" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0207_R-%TT%%C%020701" RefId="%AID%_P-%TT%%C%0207" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0208_R-%TT%%C%020801" RefId="%AID%_P-%TT%%C%0208" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0220_R-%TT%%C%022001" RefId="%AID%_P-%TT%%C%0220" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0221_R-%TT%%C%022101" RefId="%AID%_P-%TT%%C%0221" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0222_R-%TT%%C%022201" RefId="%AID%_P-%TT%%C%0222" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0223_R-%TT%%C%022301" RefId="%AID%_P-%TT%%C%0223" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0224_R-%TT%%C%022401" RefId="%AID%_P-%TT%%C%0224" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0225_R-%TT%%C%022501" RefId="%AID%_P-%TT%%C%0225" SuffixText="L" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0226_R-%TT%%C%022601" RefId="%AID%_P-%TT%%C%0226" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0227_R-%TT%%C%022701" RefId="%AID%_P-%TT%%C%0227" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0228_R-%TT%%C%022801" RefId="%AID%_P-%TT%%C%0228" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0240_R-%TT%%C%024001" RefId="%AID%_P-%TT%%C%0240" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0241_R-%TT%%C%024101" RefId="%AID%_P-%TT%%C%0241" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0242_R-%TT%%C%024201" RefId="%AID%_P-%TT%%C%0242" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0243_R-%TT%%C%024301" RefId="%AID%_P-%TT%%C%0243" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0244_R-%TT%%C%024401" RefId="%AID%_P-%TT%%C%0244" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0245_R-%TT%%C%024501" RefId="%AID%_P-%TT%%C%0245" SuffixText="L" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0246_R-%TT%%C%024601" RefId="%AID%_P-%TT%%C%0246" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0247_R-%TT%%C%024701" RefId="%AID%_P-%TT%%C%0247" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0248_R-%TT%%C%024801" RefId="%AID%_P-%TT%%C%0248" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0260_R-%TT%%C%026001" RefId="%AID%_P-%TT%%C%0260" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0261_R-%TT%%C%026101" RefId="%AID%_P-%TT%%C%0261" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0262_R-%TT%%C%026201" RefId="%AID%_P-%TT%%C%0262" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0263_R-%TT%%C%026301" RefId="%AID%_P-%TT%%C%0263" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0264_R-%TT%%C%026401" RefId="%AID%_P-%TT%%C%0264" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0265_R-%TT%%C%026501" RefId="%AID%_P-%TT%%C%0265" SuffixText="L" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0266_R-%TT%%C%026601" RefId="%AID%_P-%TT%%C%0266" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0267_R-%TT%%C%026701" RefId="%AID%_P-%TT%%C%0267" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0268_R-%TT%%C%026801" RefId="%AID%_P-%TT%%C%0268" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0280_R-%TT%%C%028001" RefId="%AID%_P-%TT%%C%0280" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0281_R-%TT%%C%028101" RefId="%AID%_P-%TT%%C%0281" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0282_R-%TT%%C%028201" RefId="%AID%_P-%TT%%C%0282" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0283_R-%TT%%C%028301" RefId="%AID%_P-%TT%%C%0283" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0284_R-%TT%%C%028401" RefId="%AID%_P-%TT%%C%0284" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0285_R-%TT%%C%028501" RefId="%AID%_P-%TT%%C%0285" SuffixText="L" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0286_R-%TT%%C%028601" RefId="%AID%_P-%TT%%C%0286" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0287_R-%TT%%C%028701" RefId="%AID%_P-%TT%%C%0287" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0288_R-%TT%%C%028801" RefId="%AID%_P-%TT%%C%0288" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0300_R-%TT%%C%030001" RefId="%AID%_P-%TT%%C%0300" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0301_R-%TT%%C%030101" RefId="%AID%_P-%TT%%C%0301" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0302_R-%TT%%C%030201" RefId="%AID%_P-%TT%%C%0302" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0303_R-%TT%%C%030301" RefId="%AID%_P-%TT%%C%0303" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0304_R-%TT%%C%030401" RefId="%AID%_P-%TT%%C%0304" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0305_R-%TT%%C%030501" RefId="%AID%_P-%TT%%C%0305" SuffixText="L" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0306_R-%TT%%C%030601" RefId="%AID%_P-%TT%%C%0306" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0307_R-%TT%%C%030701" RefId="%AID%_P-%TT%%C%0307" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0308_R-%TT%%C%030801" RefId="%AID%_P-%TT%%C%0308" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0320_R-%TT%%C%032001" RefId="%AID%_P-%TT%%C%0320" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0321_R-%TT%%C%032101" RefId="%AID%_P-%TT%%C%0321" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0322_R-%TT%%C%032201" RefId="%AID%_P-%TT%%C%0322" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0323_R-%TT%%C%032301" RefId="%AID%_P-%TT%%C%0323" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0324_R-%TT%%C%032401" RefId="%AID%_P-%TT%%C%0324" SuffixText="s" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0325_R-%TT%%C%032501" RefId="%AID%_P-%TT%%C%0325" SuffixText="L" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0326_R-%TT%%C%032601" RefId="%AID%_P-%TT%%C%0326" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0327_R-%TT%%C%032701" RefId="%AID%_P-%TT%%C%0327" />
+      <ParameterRef Id="%AID%_P-%TT%%C%0328_R-%TT%%C%032801" RefId="%AID%_P-%TT%%C%0328" SuffixText="s" />
+        </ParameterRefs>
+        <ComObjectTable>
+      <ComObject Id="%AID%_O-%TT%%CC%000" Name="%C%_000_IotGwOffline" Text="IoT GW%C% [000] Gateway Offline" Number="%K0%" FunctionText="Störung" ObjectSize="1 Bit" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-1-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%001" Name="%C%_000_IotGwBattLow" Text="IoT GW%C% [000] Sammel-Batteriealarm" Number="%K1%" FunctionText="Batterie" ObjectSize="1 Bit" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-1-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%002" Name="%C%_000_IotAllStop" Text="IoT GW%C% [000] Alle Ventile Not-Aus" Number="%K2%" FunctionText="Not-Aus" ObjectSize="1 Bit" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%003" Name="%C%_000_IotTrigPoll" Text="IoT GW%C% [000] Sofort-Abfrage auslösen" Number="%K3%" FunctionText="Trigger" ObjectSize="1 Bit" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-1-17" />
+      <ComObject Id="%AID%_O-%TT%%CC%004" Name="%C%_000_IotGwIpStr" Text="IoT GW%C% [000] Aktive Gateway-IP (Lesen)" Number="%K4%" FunctionText="IP-Adresse" ObjectSize="14 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Disabled" DatapointType="DPST-16-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%005" Name="%C%_D01_Switch" Text="IoT GW%C% [D01] Schalten Ein/Aus" Number="%K5%" FunctionText="Schalten" ObjectSize="1 Bit" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%006" Name="%C%_D01_Status" Text="IoT GW%C% [D01] Status Ein/Aus" Number="%K6%" FunctionText="Status" ObjectSize="1 Bit" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%007" Name="%C%_D01_PctSet" Text="IoT GW%C% [D01] Öffnungsgrad Soll (%)" Number="%K7%" FunctionText="Sollwert %" ObjectSize="1 Byte" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%008" Name="%C%_D01_PctGet" Text="IoT GW%C% [D01] Öffnungsgrad Ist (%)" Number="%K8%" FunctionText="Status %" ObjectSize="1 Byte" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%009" Name="%C%_D01_TimeSet" Text="IoT GW%C% [D01] Vorgabe Laufzeit (s)" Number="%K9%" FunctionText="Vorgabe Zeit" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%010" Name="%C%_D01_LitSet" Text="IoT GW%C% [D01] Vorgabe Wassermenge (L)" Number="%K10%" FunctionText="Vorgabe Menge" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%011" Name="%C%_D01_TimeRem" Text="IoT GW%C% [D01] Restlaufzeit (s)" Number="%K11%" FunctionText="Restzeit" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%012" Name="%C%_D01_LitRem" Text="IoT GW%C% [D01] Restwassermenge (L)" Number="%K12%" FunctionText="Restmenge" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%013" Name="%C%_D01_PwrFlow" Text="IoT GW%C% [D01] Wirkleistung (W)" Number="%K13%" FunctionText="Leistung" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-14-56" />
+      <ComObject Id="%AID%_O-%TT%%CC%014" Name="%C%_D01_Total" Text="IoT GW%C% [D01] Gesamtverbrauch (Wh / L)" Number="%K14%" FunctionText="Zählerstand" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-12-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%015" Name="%C%_D01_VoltTmp" Text="IoT GW%C% [D01] Spannung (V)" Number="%K15%" FunctionText="Spannung" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-20" />
+      <ComObject Id="%AID%_O-%TT%%CC%016" Name="%C%_D01_CurAlm" Text="IoT GW%C% [D01] Stromstärke (mA)" Number="%K16%" FunctionText="Strom" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-21" />
+      <ComObject Id="%AID%_O-%TT%%CC%017" Name="%C%_D02_Switch" Text="IoT GW%C% [D02] Schalten Ein/Aus" Number="%K17%" FunctionText="Schalten" ObjectSize="1 Bit" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%018" Name="%C%_D02_Status" Text="IoT GW%C% [D02] Status Ein/Aus" Number="%K18%" FunctionText="Status" ObjectSize="1 Bit" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%019" Name="%C%_D02_PctSet" Text="IoT GW%C% [D02] Öffnungsgrad Soll (%)" Number="%K19%" FunctionText="Sollwert %" ObjectSize="1 Byte" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%020" Name="%C%_D02_PctGet" Text="IoT GW%C% [D02] Öffnungsgrad Ist (%)" Number="%K20%" FunctionText="Status %" ObjectSize="1 Byte" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%021" Name="%C%_D02_TimeSet" Text="IoT GW%C% [D02] Vorgabe Laufzeit (s)" Number="%K21%" FunctionText="Vorgabe Zeit" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%022" Name="%C%_D02_LitSet" Text="IoT GW%C% [D02] Vorgabe Wassermenge (L)" Number="%K22%" FunctionText="Vorgabe Menge" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%023" Name="%C%_D02_TimeRem" Text="IoT GW%C% [D02] Restlaufzeit (s)" Number="%K23%" FunctionText="Restzeit" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%024" Name="%C%_D02_LitRem" Text="IoT GW%C% [D02] Restwassermenge (L)" Number="%K24%" FunctionText="Restmenge" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%025" Name="%C%_D02_PwrFlow" Text="IoT GW%C% [D02] Wirkleistung (W)" Number="%K25%" FunctionText="Leistung" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-14-56" />
+      <ComObject Id="%AID%_O-%TT%%CC%026" Name="%C%_D02_Total" Text="IoT GW%C% [D02] Gesamtverbrauch (Wh / L)" Number="%K26%" FunctionText="Zählerstand" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-12-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%027" Name="%C%_D02_VoltTmp" Text="IoT GW%C% [D02] Spannung (V)" Number="%K27%" FunctionText="Spannung" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-20" />
+      <ComObject Id="%AID%_O-%TT%%CC%028" Name="%C%_D02_CurAlm" Text="IoT GW%C% [D02] Stromstärke (mA)" Number="%K28%" FunctionText="Strom" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-21" />
+      <ComObject Id="%AID%_O-%TT%%CC%029" Name="%C%_D03_Switch" Text="IoT GW%C% [D03] Schalten Ein/Aus" Number="%K29%" FunctionText="Schalten" ObjectSize="1 Bit" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%030" Name="%C%_D03_Status" Text="IoT GW%C% [D03] Status Ein/Aus" Number="%K30%" FunctionText="Status" ObjectSize="1 Bit" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%031" Name="%C%_D03_PctSet" Text="IoT GW%C% [D03] Öffnungsgrad Soll (%)" Number="%K31%" FunctionText="Sollwert %" ObjectSize="1 Byte" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%032" Name="%C%_D03_PctGet" Text="IoT GW%C% [D03] Öffnungsgrad Ist (%)" Number="%K32%" FunctionText="Status %" ObjectSize="1 Byte" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%033" Name="%C%_D03_TimeSet" Text="IoT GW%C% [D03] Vorgabe Laufzeit (s)" Number="%K33%" FunctionText="Vorgabe Zeit" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%034" Name="%C%_D03_LitSet" Text="IoT GW%C% [D03] Vorgabe Wassermenge (L)" Number="%K34%" FunctionText="Vorgabe Menge" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%035" Name="%C%_D03_TimeRem" Text="IoT GW%C% [D03] Restlaufzeit (s)" Number="%K35%" FunctionText="Restzeit" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%036" Name="%C%_D03_LitRem" Text="IoT GW%C% [D03] Restwassermenge (L)" Number="%K36%" FunctionText="Restmenge" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%037" Name="%C%_D03_PwrFlow" Text="IoT GW%C% [D03] Wirkleistung (W)" Number="%K37%" FunctionText="Leistung" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-14-56" />
+      <ComObject Id="%AID%_O-%TT%%CC%038" Name="%C%_D03_Total" Text="IoT GW%C% [D03] Gesamtverbrauch (Wh / L)" Number="%K38%" FunctionText="Zählerstand" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-12-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%039" Name="%C%_D03_VoltTmp" Text="IoT GW%C% [D03] Spannung (V)" Number="%K39%" FunctionText="Spannung" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-20" />
+      <ComObject Id="%AID%_O-%TT%%CC%040" Name="%C%_D03_CurAlm" Text="IoT GW%C% [D03] Stromstärke (mA)" Number="%K40%" FunctionText="Strom" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-21" />
+      <ComObject Id="%AID%_O-%TT%%CC%041" Name="%C%_D04_Switch" Text="IoT GW%C% [D04] Schalten Ein/Aus" Number="%K41%" FunctionText="Schalten" ObjectSize="1 Bit" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%042" Name="%C%_D04_Status" Text="IoT GW%C% [D04] Status Ein/Aus" Number="%K42%" FunctionText="Status" ObjectSize="1 Bit" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%043" Name="%C%_D04_PctSet" Text="IoT GW%C% [D04] Öffnungsgrad Soll (%)" Number="%K43%" FunctionText="Sollwert %" ObjectSize="1 Byte" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%044" Name="%C%_D04_PctGet" Text="IoT GW%C% [D04] Öffnungsgrad Ist (%)" Number="%K44%" FunctionText="Status %" ObjectSize="1 Byte" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%045" Name="%C%_D04_TimeSet" Text="IoT GW%C% [D04] Vorgabe Laufzeit (s)" Number="%K45%" FunctionText="Vorgabe Zeit" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%046" Name="%C%_D04_LitSet" Text="IoT GW%C% [D04] Vorgabe Wassermenge (L)" Number="%K46%" FunctionText="Vorgabe Menge" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%047" Name="%C%_D04_TimeRem" Text="IoT GW%C% [D04] Restlaufzeit (s)" Number="%K47%" FunctionText="Restzeit" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%048" Name="%C%_D04_LitRem" Text="IoT GW%C% [D04] Restwassermenge (L)" Number="%K48%" FunctionText="Restmenge" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%049" Name="%C%_D04_PwrFlow" Text="IoT GW%C% [D04] Wirkleistung (W)" Number="%K49%" FunctionText="Leistung" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-14-56" />
+      <ComObject Id="%AID%_O-%TT%%CC%050" Name="%C%_D04_Total" Text="IoT GW%C% [D04] Gesamtverbrauch (Wh / L)" Number="%K50%" FunctionText="Zählerstand" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-12-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%051" Name="%C%_D04_VoltTmp" Text="IoT GW%C% [D04] Spannung (V)" Number="%K51%" FunctionText="Spannung" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-20" />
+      <ComObject Id="%AID%_O-%TT%%CC%052" Name="%C%_D04_CurAlm" Text="IoT GW%C% [D04] Stromstärke (mA)" Number="%K52%" FunctionText="Strom" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-21" />
+      <ComObject Id="%AID%_O-%TT%%CC%053" Name="%C%_D05_Switch" Text="IoT GW%C% [D05] Schalten Ein/Aus" Number="%K53%" FunctionText="Schalten" ObjectSize="1 Bit" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%054" Name="%C%_D05_Status" Text="IoT GW%C% [D05] Status Ein/Aus" Number="%K54%" FunctionText="Status" ObjectSize="1 Bit" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%055" Name="%C%_D05_PctSet" Text="IoT GW%C% [D05] Öffnungsgrad Soll (%)" Number="%K55%" FunctionText="Sollwert %" ObjectSize="1 Byte" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%056" Name="%C%_D05_PctGet" Text="IoT GW%C% [D05] Öffnungsgrad Ist (%)" Number="%K56%" FunctionText="Status %" ObjectSize="1 Byte" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%057" Name="%C%_D05_TimeSet" Text="IoT GW%C% [D05] Vorgabe Laufzeit (s)" Number="%K57%" FunctionText="Vorgabe Zeit" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%058" Name="%C%_D05_LitSet" Text="IoT GW%C% [D05] Vorgabe Wassermenge (L)" Number="%K58%" FunctionText="Vorgabe Menge" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%059" Name="%C%_D05_TimeRem" Text="IoT GW%C% [D05] Restlaufzeit (s)" Number="%K59%" FunctionText="Restzeit" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%060" Name="%C%_D05_LitRem" Text="IoT GW%C% [D05] Restwassermenge (L)" Number="%K60%" FunctionText="Restmenge" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%061" Name="%C%_D05_PwrFlow" Text="IoT GW%C% [D05] Wirkleistung (W)" Number="%K61%" FunctionText="Leistung" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-14-56" />
+      <ComObject Id="%AID%_O-%TT%%CC%062" Name="%C%_D05_Total" Text="IoT GW%C% [D05] Gesamtverbrauch (Wh / L)" Number="%K62%" FunctionText="Zählerstand" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-12-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%063" Name="%C%_D05_VoltTmp" Text="IoT GW%C% [D05] Spannung (V)" Number="%K63%" FunctionText="Spannung" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-20" />
+      <ComObject Id="%AID%_O-%TT%%CC%064" Name="%C%_D05_CurAlm" Text="IoT GW%C% [D05] Stromstärke (mA)" Number="%K64%" FunctionText="Strom" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-21" />
+      <ComObject Id="%AID%_O-%TT%%CC%065" Name="%C%_D06_Switch" Text="IoT GW%C% [D06] Schalten Ein/Aus" Number="%K65%" FunctionText="Schalten" ObjectSize="1 Bit" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%066" Name="%C%_D06_Status" Text="IoT GW%C% [D06] Status Ein/Aus" Number="%K66%" FunctionText="Status" ObjectSize="1 Bit" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%067" Name="%C%_D06_PctSet" Text="IoT GW%C% [D06] Öffnungsgrad Soll (%)" Number="%K67%" FunctionText="Sollwert %" ObjectSize="1 Byte" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%068" Name="%C%_D06_PctGet" Text="IoT GW%C% [D06] Öffnungsgrad Ist (%)" Number="%K68%" FunctionText="Status %" ObjectSize="1 Byte" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%069" Name="%C%_D06_TimeSet" Text="IoT GW%C% [D06] Vorgabe Laufzeit (s)" Number="%K69%" FunctionText="Vorgabe Zeit" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%070" Name="%C%_D06_LitSet" Text="IoT GW%C% [D06] Vorgabe Wassermenge (L)" Number="%K70%" FunctionText="Vorgabe Menge" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%071" Name="%C%_D06_TimeRem" Text="IoT GW%C% [D06] Restlaufzeit (s)" Number="%K71%" FunctionText="Restzeit" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%072" Name="%C%_D06_LitRem" Text="IoT GW%C% [D06] Restwassermenge (L)" Number="%K72%" FunctionText="Restmenge" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%073" Name="%C%_D06_PwrFlow" Text="IoT GW%C% [D06] Wirkleistung (W)" Number="%K73%" FunctionText="Leistung" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-14-56" />
+      <ComObject Id="%AID%_O-%TT%%CC%074" Name="%C%_D06_Total" Text="IoT GW%C% [D06] Gesamtverbrauch (Wh / L)" Number="%K74%" FunctionText="Zählerstand" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-12-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%075" Name="%C%_D06_VoltTmp" Text="IoT GW%C% [D06] Spannung (V)" Number="%K75%" FunctionText="Spannung" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-20" />
+      <ComObject Id="%AID%_O-%TT%%CC%076" Name="%C%_D06_CurAlm" Text="IoT GW%C% [D06] Stromstärke (mA)" Number="%K76%" FunctionText="Strom" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-21" />
+      <ComObject Id="%AID%_O-%TT%%CC%077" Name="%C%_D07_Switch" Text="IoT GW%C% [D07] Schalten Ein/Aus" Number="%K77%" FunctionText="Schalten" ObjectSize="1 Bit" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%078" Name="%C%_D07_Status" Text="IoT GW%C% [D07] Status Ein/Aus" Number="%K78%" FunctionText="Status" ObjectSize="1 Bit" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%079" Name="%C%_D07_PctSet" Text="IoT GW%C% [D07] Öffnungsgrad Soll (%)" Number="%K79%" FunctionText="Sollwert %" ObjectSize="1 Byte" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%080" Name="%C%_D07_PctGet" Text="IoT GW%C% [D07] Öffnungsgrad Ist (%)" Number="%K80%" FunctionText="Status %" ObjectSize="1 Byte" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%081" Name="%C%_D07_TimeSet" Text="IoT GW%C% [D07] Vorgabe Laufzeit (s)" Number="%K81%" FunctionText="Vorgabe Zeit" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%082" Name="%C%_D07_LitSet" Text="IoT GW%C% [D07] Vorgabe Wassermenge (L)" Number="%K82%" FunctionText="Vorgabe Menge" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%083" Name="%C%_D07_TimeRem" Text="IoT GW%C% [D07] Restlaufzeit (s)" Number="%K83%" FunctionText="Restzeit" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%084" Name="%C%_D07_LitRem" Text="IoT GW%C% [D07] Restwassermenge (L)" Number="%K84%" FunctionText="Restmenge" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%085" Name="%C%_D07_PwrFlow" Text="IoT GW%C% [D07] Wirkleistung (W)" Number="%K85%" FunctionText="Leistung" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-14-56" />
+      <ComObject Id="%AID%_O-%TT%%CC%086" Name="%C%_D07_Total" Text="IoT GW%C% [D07] Gesamtverbrauch (Wh / L)" Number="%K86%" FunctionText="Zählerstand" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-12-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%087" Name="%C%_D07_VoltTmp" Text="IoT GW%C% [D07] Spannung (V)" Number="%K87%" FunctionText="Spannung" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-20" />
+      <ComObject Id="%AID%_O-%TT%%CC%088" Name="%C%_D07_CurAlm" Text="IoT GW%C% [D07] Stromstärke (mA)" Number="%K88%" FunctionText="Strom" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-21" />
+      <ComObject Id="%AID%_O-%TT%%CC%089" Name="%C%_D08_Switch" Text="IoT GW%C% [D08] Schalten Ein/Aus" Number="%K89%" FunctionText="Schalten" ObjectSize="1 Bit" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%090" Name="%C%_D08_Status" Text="IoT GW%C% [D08] Status Ein/Aus" Number="%K90%" FunctionText="Status" ObjectSize="1 Bit" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%091" Name="%C%_D08_PctSet" Text="IoT GW%C% [D08] Öffnungsgrad Soll (%)" Number="%K91%" FunctionText="Sollwert %" ObjectSize="1 Byte" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%092" Name="%C%_D08_PctGet" Text="IoT GW%C% [D08] Öffnungsgrad Ist (%)" Number="%K92%" FunctionText="Status %" ObjectSize="1 Byte" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%093" Name="%C%_D08_TimeSet" Text="IoT GW%C% [D08] Vorgabe Laufzeit (s)" Number="%K93%" FunctionText="Vorgabe Zeit" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%094" Name="%C%_D08_LitSet" Text="IoT GW%C% [D08] Vorgabe Wassermenge (L)" Number="%K94%" FunctionText="Vorgabe Menge" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%095" Name="%C%_D08_TimeRem" Text="IoT GW%C% [D08] Restlaufzeit (s)" Number="%K95%" FunctionText="Restzeit" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%096" Name="%C%_D08_LitRem" Text="IoT GW%C% [D08] Restwassermenge (L)" Number="%K96%" FunctionText="Restmenge" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%097" Name="%C%_D08_PwrFlow" Text="IoT GW%C% [D08] Wirkleistung (W)" Number="%K97%" FunctionText="Leistung" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-14-56" />
+      <ComObject Id="%AID%_O-%TT%%CC%098" Name="%C%_D08_Total" Text="IoT GW%C% [D08] Gesamtverbrauch (Wh / L)" Number="%K98%" FunctionText="Zählerstand" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-12-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%099" Name="%C%_D08_VoltTmp" Text="IoT GW%C% [D08] Spannung (V)" Number="%K99%" FunctionText="Spannung" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-20" />
+      <ComObject Id="%AID%_O-%TT%%CC%100" Name="%C%_D08_CurAlm" Text="IoT GW%C% [D08] Stromstärke (mA)" Number="%K100%" FunctionText="Strom" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-21" />
+      <ComObject Id="%AID%_O-%TT%%CC%101" Name="%C%_D09_Switch" Text="IoT GW%C% [D09] Schalten Ein/Aus" Number="%K101%" FunctionText="Schalten" ObjectSize="1 Bit" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%102" Name="%C%_D09_Status" Text="IoT GW%C% [D09] Status Ein/Aus" Number="%K102%" FunctionText="Status" ObjectSize="1 Bit" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%103" Name="%C%_D09_PctSet" Text="IoT GW%C% [D09] Öffnungsgrad Soll (%)" Number="%K103%" FunctionText="Sollwert %" ObjectSize="1 Byte" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%104" Name="%C%_D09_PctGet" Text="IoT GW%C% [D09] Öffnungsgrad Ist (%)" Number="%K104%" FunctionText="Status %" ObjectSize="1 Byte" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%105" Name="%C%_D09_TimeSet" Text="IoT GW%C% [D09] Vorgabe Laufzeit (s)" Number="%K105%" FunctionText="Vorgabe Zeit" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%106" Name="%C%_D09_LitSet" Text="IoT GW%C% [D09] Vorgabe Wassermenge (L)" Number="%K106%" FunctionText="Vorgabe Menge" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%107" Name="%C%_D09_TimeRem" Text="IoT GW%C% [D09] Restlaufzeit (s)" Number="%K107%" FunctionText="Restzeit" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%108" Name="%C%_D09_LitRem" Text="IoT GW%C% [D09] Restwassermenge (L)" Number="%K108%" FunctionText="Restmenge" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%109" Name="%C%_D09_PwrFlow" Text="IoT GW%C% [D09] Wirkleistung (W)" Number="%K109%" FunctionText="Leistung" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-14-56" />
+      <ComObject Id="%AID%_O-%TT%%CC%110" Name="%C%_D09_Total" Text="IoT GW%C% [D09] Gesamtverbrauch (Wh / L)" Number="%K110%" FunctionText="Zählerstand" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-12-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%111" Name="%C%_D09_VoltTmp" Text="IoT GW%C% [D09] Spannung (V)" Number="%K111%" FunctionText="Spannung" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-20" />
+      <ComObject Id="%AID%_O-%TT%%CC%112" Name="%C%_D09_CurAlm" Text="IoT GW%C% [D09] Stromstärke (mA)" Number="%K112%" FunctionText="Strom" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-21" />
+      <ComObject Id="%AID%_O-%TT%%CC%113" Name="%C%_D10_Switch" Text="IoT GW%C% [D10] Schalten Ein/Aus" Number="%K113%" FunctionText="Schalten" ObjectSize="1 Bit" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%114" Name="%C%_D10_Status" Text="IoT GW%C% [D10] Status Ein/Aus" Number="%K114%" FunctionText="Status" ObjectSize="1 Bit" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%115" Name="%C%_D10_PctSet" Text="IoT GW%C% [D10] Öffnungsgrad Soll (%)" Number="%K115%" FunctionText="Sollwert %" ObjectSize="1 Byte" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%116" Name="%C%_D10_PctGet" Text="IoT GW%C% [D10] Öffnungsgrad Ist (%)" Number="%K116%" FunctionText="Status %" ObjectSize="1 Byte" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%117" Name="%C%_D10_TimeSet" Text="IoT GW%C% [D10] Vorgabe Laufzeit (s)" Number="%K117%" FunctionText="Vorgabe Zeit" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%118" Name="%C%_D10_LitSet" Text="IoT GW%C% [D10] Vorgabe Wassermenge (L)" Number="%K118%" FunctionText="Vorgabe Menge" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%119" Name="%C%_D10_TimeRem" Text="IoT GW%C% [D10] Restlaufzeit (s)" Number="%K119%" FunctionText="Restzeit" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%120" Name="%C%_D10_LitRem" Text="IoT GW%C% [D10] Restwassermenge (L)" Number="%K120%" FunctionText="Restmenge" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%121" Name="%C%_D10_PwrFlow" Text="IoT GW%C% [D10] Wirkleistung (W)" Number="%K121%" FunctionText="Leistung" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-14-56" />
+      <ComObject Id="%AID%_O-%TT%%CC%122" Name="%C%_D10_Total" Text="IoT GW%C% [D10] Gesamtverbrauch (Wh / L)" Number="%K122%" FunctionText="Zählerstand" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-12-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%123" Name="%C%_D10_VoltTmp" Text="IoT GW%C% [D10] Spannung (V)" Number="%K123%" FunctionText="Spannung" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-20" />
+      <ComObject Id="%AID%_O-%TT%%CC%124" Name="%C%_D10_CurAlm" Text="IoT GW%C% [D10] Stromstärke (mA)" Number="%K124%" FunctionText="Strom" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-21" />
+      <ComObject Id="%AID%_O-%TT%%CC%125" Name="%C%_D11_Switch" Text="IoT GW%C% [D11] Schalten Ein/Aus" Number="%K125%" FunctionText="Schalten" ObjectSize="1 Bit" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%126" Name="%C%_D11_Status" Text="IoT GW%C% [D11] Status Ein/Aus" Number="%K126%" FunctionText="Status" ObjectSize="1 Bit" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%127" Name="%C%_D11_PctSet" Text="IoT GW%C% [D11] Öffnungsgrad Soll (%)" Number="%K127%" FunctionText="Sollwert %" ObjectSize="1 Byte" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%128" Name="%C%_D11_PctGet" Text="IoT GW%C% [D11] Öffnungsgrad Ist (%)" Number="%K128%" FunctionText="Status %" ObjectSize="1 Byte" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%129" Name="%C%_D11_TimeSet" Text="IoT GW%C% [D11] Vorgabe Laufzeit (s)" Number="%K129%" FunctionText="Vorgabe Zeit" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%130" Name="%C%_D11_LitSet" Text="IoT GW%C% [D11] Vorgabe Wassermenge (L)" Number="%K130%" FunctionText="Vorgabe Menge" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%131" Name="%C%_D11_TimeRem" Text="IoT GW%C% [D11] Restlaufzeit (s)" Number="%K131%" FunctionText="Restzeit" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%132" Name="%C%_D11_LitRem" Text="IoT GW%C% [D11] Restwassermenge (L)" Number="%K132%" FunctionText="Restmenge" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%133" Name="%C%_D11_PwrFlow" Text="IoT GW%C% [D11] Wirkleistung (W)" Number="%K133%" FunctionText="Leistung" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-14-56" />
+      <ComObject Id="%AID%_O-%TT%%CC%134" Name="%C%_D11_Total" Text="IoT GW%C% [D11] Gesamtverbrauch (Wh / L)" Number="%K134%" FunctionText="Zählerstand" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-12-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%135" Name="%C%_D11_VoltTmp" Text="IoT GW%C% [D11] Spannung (V)" Number="%K135%" FunctionText="Spannung" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-20" />
+      <ComObject Id="%AID%_O-%TT%%CC%136" Name="%C%_D11_CurAlm" Text="IoT GW%C% [D11] Stromstärke (mA)" Number="%K136%" FunctionText="Strom" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-21" />
+      <ComObject Id="%AID%_O-%TT%%CC%137" Name="%C%_D12_Switch" Text="IoT GW%C% [D12] Schalten Ein/Aus" Number="%K137%" FunctionText="Schalten" ObjectSize="1 Bit" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%138" Name="%C%_D12_Status" Text="IoT GW%C% [D12] Status Ein/Aus" Number="%K138%" FunctionText="Status" ObjectSize="1 Bit" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%139" Name="%C%_D12_PctSet" Text="IoT GW%C% [D12] Öffnungsgrad Soll (%)" Number="%K139%" FunctionText="Sollwert %" ObjectSize="1 Byte" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%140" Name="%C%_D12_PctGet" Text="IoT GW%C% [D12] Öffnungsgrad Ist (%)" Number="%K140%" FunctionText="Status %" ObjectSize="1 Byte" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%141" Name="%C%_D12_TimeSet" Text="IoT GW%C% [D12] Vorgabe Laufzeit (s)" Number="%K141%" FunctionText="Vorgabe Zeit" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%142" Name="%C%_D12_LitSet" Text="IoT GW%C% [D12] Vorgabe Wassermenge (L)" Number="%K142%" FunctionText="Vorgabe Menge" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%143" Name="%C%_D12_TimeRem" Text="IoT GW%C% [D12] Restlaufzeit (s)" Number="%K143%" FunctionText="Restzeit" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%144" Name="%C%_D12_LitRem" Text="IoT GW%C% [D12] Restwassermenge (L)" Number="%K144%" FunctionText="Restmenge" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%145" Name="%C%_D12_PwrFlow" Text="IoT GW%C% [D12] Wirkleistung (W)" Number="%K145%" FunctionText="Leistung" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-14-56" />
+      <ComObject Id="%AID%_O-%TT%%CC%146" Name="%C%_D12_Total" Text="IoT GW%C% [D12] Gesamtverbrauch (Wh / L)" Number="%K146%" FunctionText="Zählerstand" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-12-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%147" Name="%C%_D12_VoltTmp" Text="IoT GW%C% [D12] Spannung (V)" Number="%K147%" FunctionText="Spannung" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-20" />
+      <ComObject Id="%AID%_O-%TT%%CC%148" Name="%C%_D12_CurAlm" Text="IoT GW%C% [D12] Stromstärke (mA)" Number="%K148%" FunctionText="Strom" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-21" />
+      <ComObject Id="%AID%_O-%TT%%CC%149" Name="%C%_D13_Switch" Text="IoT GW%C% [D13] Schalten Ein/Aus" Number="%K149%" FunctionText="Schalten" ObjectSize="1 Bit" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%150" Name="%C%_D13_Status" Text="IoT GW%C% [D13] Status Ein/Aus" Number="%K150%" FunctionText="Status" ObjectSize="1 Bit" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%151" Name="%C%_D13_PctSet" Text="IoT GW%C% [D13] Öffnungsgrad Soll (%)" Number="%K151%" FunctionText="Sollwert %" ObjectSize="1 Byte" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%152" Name="%C%_D13_PctGet" Text="IoT GW%C% [D13] Öffnungsgrad Ist (%)" Number="%K152%" FunctionText="Status %" ObjectSize="1 Byte" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%153" Name="%C%_D13_TimeSet" Text="IoT GW%C% [D13] Vorgabe Laufzeit (s)" Number="%K153%" FunctionText="Vorgabe Zeit" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%154" Name="%C%_D13_LitSet" Text="IoT GW%C% [D13] Vorgabe Wassermenge (L)" Number="%K154%" FunctionText="Vorgabe Menge" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%155" Name="%C%_D13_TimeRem" Text="IoT GW%C% [D13] Restlaufzeit (s)" Number="%K155%" FunctionText="Restzeit" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%156" Name="%C%_D13_LitRem" Text="IoT GW%C% [D13] Restwassermenge (L)" Number="%K156%" FunctionText="Restmenge" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%157" Name="%C%_D13_PwrFlow" Text="IoT GW%C% [D13] Wirkleistung (W)" Number="%K157%" FunctionText="Leistung" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-14-56" />
+      <ComObject Id="%AID%_O-%TT%%CC%158" Name="%C%_D13_Total" Text="IoT GW%C% [D13] Gesamtverbrauch (Wh / L)" Number="%K158%" FunctionText="Zählerstand" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-12-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%159" Name="%C%_D13_VoltTmp" Text="IoT GW%C% [D13] Spannung (V)" Number="%K159%" FunctionText="Spannung" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-20" />
+      <ComObject Id="%AID%_O-%TT%%CC%160" Name="%C%_D13_CurAlm" Text="IoT GW%C% [D13] Stromstärke (mA)" Number="%K160%" FunctionText="Strom" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-21" />
+      <ComObject Id="%AID%_O-%TT%%CC%161" Name="%C%_D14_Switch" Text="IoT GW%C% [D14] Schalten Ein/Aus" Number="%K161%" FunctionText="Schalten" ObjectSize="1 Bit" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%162" Name="%C%_D14_Status" Text="IoT GW%C% [D14] Status Ein/Aus" Number="%K162%" FunctionText="Status" ObjectSize="1 Bit" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%163" Name="%C%_D14_PctSet" Text="IoT GW%C% [D14] Öffnungsgrad Soll (%)" Number="%K163%" FunctionText="Sollwert %" ObjectSize="1 Byte" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%164" Name="%C%_D14_PctGet" Text="IoT GW%C% [D14] Öffnungsgrad Ist (%)" Number="%K164%" FunctionText="Status %" ObjectSize="1 Byte" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%165" Name="%C%_D14_TimeSet" Text="IoT GW%C% [D14] Vorgabe Laufzeit (s)" Number="%K165%" FunctionText="Vorgabe Zeit" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%166" Name="%C%_D14_LitSet" Text="IoT GW%C% [D14] Vorgabe Wassermenge (L)" Number="%K166%" FunctionText="Vorgabe Menge" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%167" Name="%C%_D14_TimeRem" Text="IoT GW%C% [D14] Restlaufzeit (s)" Number="%K167%" FunctionText="Restzeit" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%168" Name="%C%_D14_LitRem" Text="IoT GW%C% [D14] Restwassermenge (L)" Number="%K168%" FunctionText="Restmenge" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%169" Name="%C%_D14_PwrFlow" Text="IoT GW%C% [D14] Wirkleistung (W)" Number="%K169%" FunctionText="Leistung" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-14-56" />
+      <ComObject Id="%AID%_O-%TT%%CC%170" Name="%C%_D14_Total" Text="IoT GW%C% [D14] Gesamtverbrauch (Wh / L)" Number="%K170%" FunctionText="Zählerstand" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-12-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%171" Name="%C%_D14_VoltTmp" Text="IoT GW%C% [D14] Spannung (V)" Number="%K171%" FunctionText="Spannung" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-20" />
+      <ComObject Id="%AID%_O-%TT%%CC%172" Name="%C%_D14_CurAlm" Text="IoT GW%C% [D14] Stromstärke (mA)" Number="%K172%" FunctionText="Strom" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-21" />
+      <ComObject Id="%AID%_O-%TT%%CC%173" Name="%C%_D15_Switch" Text="IoT GW%C% [D15] Schalten Ein/Aus" Number="%K173%" FunctionText="Schalten" ObjectSize="1 Bit" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%174" Name="%C%_D15_Status" Text="IoT GW%C% [D15] Status Ein/Aus" Number="%K174%" FunctionText="Status" ObjectSize="1 Bit" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%175" Name="%C%_D15_PctSet" Text="IoT GW%C% [D15] Öffnungsgrad Soll (%)" Number="%K175%" FunctionText="Sollwert %" ObjectSize="1 Byte" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%176" Name="%C%_D15_PctGet" Text="IoT GW%C% [D15] Öffnungsgrad Ist (%)" Number="%K176%" FunctionText="Status %" ObjectSize="1 Byte" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%177" Name="%C%_D15_TimeSet" Text="IoT GW%C% [D15] Vorgabe Laufzeit (s)" Number="%K177%" FunctionText="Vorgabe Zeit" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%178" Name="%C%_D15_LitSet" Text="IoT GW%C% [D15] Vorgabe Wassermenge (L)" Number="%K178%" FunctionText="Vorgabe Menge" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%179" Name="%C%_D15_TimeRem" Text="IoT GW%C% [D15] Restlaufzeit (s)" Number="%K179%" FunctionText="Restzeit" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%180" Name="%C%_D15_LitRem" Text="IoT GW%C% [D15] Restwassermenge (L)" Number="%K180%" FunctionText="Restmenge" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%181" Name="%C%_D15_PwrFlow" Text="IoT GW%C% [D15] Wirkleistung (W)" Number="%K181%" FunctionText="Leistung" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-14-56" />
+      <ComObject Id="%AID%_O-%TT%%CC%182" Name="%C%_D15_Total" Text="IoT GW%C% [D15] Gesamtverbrauch (Wh / L)" Number="%K182%" FunctionText="Zählerstand" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-12-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%183" Name="%C%_D15_VoltTmp" Text="IoT GW%C% [D15] Spannung (V)" Number="%K183%" FunctionText="Spannung" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-20" />
+      <ComObject Id="%AID%_O-%TT%%CC%184" Name="%C%_D15_CurAlm" Text="IoT GW%C% [D15] Stromstärke (mA)" Number="%K184%" FunctionText="Strom" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-21" />
+      <ComObject Id="%AID%_O-%TT%%CC%185" Name="%C%_D16_Switch" Text="IoT GW%C% [D16] Schalten Ein/Aus" Number="%K185%" FunctionText="Schalten" ObjectSize="1 Bit" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%186" Name="%C%_D16_Status" Text="IoT GW%C% [D16] Status Ein/Aus" Number="%K186%" FunctionText="Status" ObjectSize="1 Bit" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-1-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%187" Name="%C%_D16_PctSet" Text="IoT GW%C% [D16] Öffnungsgrad Soll (%)" Number="%K187%" FunctionText="Sollwert %" ObjectSize="1 Byte" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%188" Name="%C%_D16_PctGet" Text="IoT GW%C% [D16] Öffnungsgrad Ist (%)" Number="%K188%" FunctionText="Status %" ObjectSize="1 Byte" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-5-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%189" Name="%C%_D16_TimeSet" Text="IoT GW%C% [D16] Vorgabe Laufzeit (s)" Number="%K189%" FunctionText="Vorgabe Zeit" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%190" Name="%C%_D16_LitSet" Text="IoT GW%C% [D16] Vorgabe Wassermenge (L)" Number="%K190%" FunctionText="Vorgabe Menge" ObjectSize="2 Bytes" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%191" Name="%C%_D16_TimeRem" Text="IoT GW%C% [D16] Restlaufzeit (s)" Number="%K191%" FunctionText="Restzeit" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-5" />
+      <ComObject Id="%AID%_O-%TT%%CC%192" Name="%C%_D16_LitRem" Text="IoT GW%C% [D16] Restwassermenge (L)" Number="%K192%" FunctionText="Restmenge" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-7-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%193" Name="%C%_D16_PwrFlow" Text="IoT GW%C% [D16] Wirkleistung (W)" Number="%K193%" FunctionText="Leistung" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-14-56" />
+      <ComObject Id="%AID%_O-%TT%%CC%194" Name="%C%_D16_Total" Text="IoT GW%C% [D16] Gesamtverbrauch (Wh / L)" Number="%K194%" FunctionText="Zählerstand" ObjectSize="4 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-12-1" />
+      <ComObject Id="%AID%_O-%TT%%CC%195" Name="%C%_D16_VoltTmp" Text="IoT GW%C% [D16] Spannung (V)" Number="%K195%" FunctionText="Spannung" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-20" />
+      <ComObject Id="%AID%_O-%TT%%CC%196" Name="%C%_D16_CurAlm" Text="IoT GW%C% [D16] Stromstärke (mA)" Number="%K196%" FunctionText="Strom" ObjectSize="2 Bytes" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" DatapointType="DPST-9-21" />
+        </ComObjectTable>
+        <ComObjectRefs>
+      <ComObjectRef Id="%AID%_O-%TT%%CC%000_R-%TT%%CC%00001" RefId="%AID%_O-%TT%%CC%000" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%001_R-%TT%%CC%00101" RefId="%AID%_O-%TT%%CC%001" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%002_R-%TT%%CC%00201" RefId="%AID%_O-%TT%%CC%002" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%003_R-%TT%%CC%00301" RefId="%AID%_O-%TT%%CC%003" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%004_R-%TT%%CC%00401" RefId="%AID%_O-%TT%%CC%004" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%005_R-%TT%%CC%00501" RefId="%AID%_O-%TT%%CC%005" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%006_R-%TT%%CC%00601" RefId="%AID%_O-%TT%%CC%006" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%007_R-%TT%%CC%00701" RefId="%AID%_O-%TT%%CC%007" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%008_R-%TT%%CC%00801" RefId="%AID%_O-%TT%%CC%008" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%009_R-%TT%%CC%00901" RefId="%AID%_O-%TT%%CC%009" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%010_R-%TT%%CC%01001" RefId="%AID%_O-%TT%%CC%010" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%011_R-%TT%%CC%01101" RefId="%AID%_O-%TT%%CC%011" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%012_R-%TT%%CC%01201" RefId="%AID%_O-%TT%%CC%012" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%013_R-%TT%%CC%01301" RefId="%AID%_O-%TT%%CC%013" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%013_R-%TT%%CC%01302" RefId="%AID%_O-%TT%%CC%013" Text="IoT GW%C% [D01] Durchflussrate (L/min)" FunctionText="Durchfluss" ObjectSize="2 Bytes" DatapointType="DPST-9-25" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%014_R-%TT%%CC%01401" RefId="%AID%_O-%TT%%CC%014" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%015_R-%TT%%CC%01501" RefId="%AID%_O-%TT%%CC%015" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%015_R-%TT%%CC%01502" RefId="%AID%_O-%TT%%CC%015" Text="IoT GW%C% [D01] Wassertemperatur (°C)" FunctionText="Temperatur" ObjectSize="2 Bytes" DatapointType="DPST-9-1" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%016_R-%TT%%CC%01601" RefId="%AID%_O-%TT%%CC%016" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%016_R-%TT%%CC%01602" RefId="%AID%_O-%TT%%CC%016" Text="IoT GW%C% [D01] Batterie- / Geräte-Alarm" FunctionText="Alarm" ObjectSize="1 Bit" DatapointType="DPST-1-5" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%017_R-%TT%%CC%01701" RefId="%AID%_O-%TT%%CC%017" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%018_R-%TT%%CC%01801" RefId="%AID%_O-%TT%%CC%018" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%019_R-%TT%%CC%01901" RefId="%AID%_O-%TT%%CC%019" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%020_R-%TT%%CC%02001" RefId="%AID%_O-%TT%%CC%020" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%021_R-%TT%%CC%02101" RefId="%AID%_O-%TT%%CC%021" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%022_R-%TT%%CC%02201" RefId="%AID%_O-%TT%%CC%022" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%023_R-%TT%%CC%02301" RefId="%AID%_O-%TT%%CC%023" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%024_R-%TT%%CC%02401" RefId="%AID%_O-%TT%%CC%024" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%025_R-%TT%%CC%02501" RefId="%AID%_O-%TT%%CC%025" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%025_R-%TT%%CC%02502" RefId="%AID%_O-%TT%%CC%025" Text="IoT GW%C% [D02] Durchflussrate (L/min)" FunctionText="Durchfluss" ObjectSize="2 Bytes" DatapointType="DPST-9-25" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%026_R-%TT%%CC%02601" RefId="%AID%_O-%TT%%CC%026" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%027_R-%TT%%CC%02701" RefId="%AID%_O-%TT%%CC%027" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%027_R-%TT%%CC%02702" RefId="%AID%_O-%TT%%CC%027" Text="IoT GW%C% [D02] Wassertemperatur (°C)" FunctionText="Temperatur" ObjectSize="2 Bytes" DatapointType="DPST-9-1" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%028_R-%TT%%CC%02801" RefId="%AID%_O-%TT%%CC%028" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%028_R-%TT%%CC%02802" RefId="%AID%_O-%TT%%CC%028" Text="IoT GW%C% [D02] Batterie- / Geräte-Alarm" FunctionText="Alarm" ObjectSize="1 Bit" DatapointType="DPST-1-5" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%029_R-%TT%%CC%02901" RefId="%AID%_O-%TT%%CC%029" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%030_R-%TT%%CC%03001" RefId="%AID%_O-%TT%%CC%030" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%031_R-%TT%%CC%03101" RefId="%AID%_O-%TT%%CC%031" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%032_R-%TT%%CC%03201" RefId="%AID%_O-%TT%%CC%032" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%033_R-%TT%%CC%03301" RefId="%AID%_O-%TT%%CC%033" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%034_R-%TT%%CC%03401" RefId="%AID%_O-%TT%%CC%034" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%035_R-%TT%%CC%03501" RefId="%AID%_O-%TT%%CC%035" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%036_R-%TT%%CC%03601" RefId="%AID%_O-%TT%%CC%036" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%037_R-%TT%%CC%03701" RefId="%AID%_O-%TT%%CC%037" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%037_R-%TT%%CC%03702" RefId="%AID%_O-%TT%%CC%037" Text="IoT GW%C% [D03] Durchflussrate (L/min)" FunctionText="Durchfluss" ObjectSize="2 Bytes" DatapointType="DPST-9-25" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%038_R-%TT%%CC%03801" RefId="%AID%_O-%TT%%CC%038" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%039_R-%TT%%CC%03901" RefId="%AID%_O-%TT%%CC%039" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%039_R-%TT%%CC%03902" RefId="%AID%_O-%TT%%CC%039" Text="IoT GW%C% [D03] Wassertemperatur (°C)" FunctionText="Temperatur" ObjectSize="2 Bytes" DatapointType="DPST-9-1" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%040_R-%TT%%CC%04001" RefId="%AID%_O-%TT%%CC%040" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%040_R-%TT%%CC%04002" RefId="%AID%_O-%TT%%CC%040" Text="IoT GW%C% [D03] Batterie- / Geräte-Alarm" FunctionText="Alarm" ObjectSize="1 Bit" DatapointType="DPST-1-5" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%041_R-%TT%%CC%04101" RefId="%AID%_O-%TT%%CC%041" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%042_R-%TT%%CC%04201" RefId="%AID%_O-%TT%%CC%042" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%043_R-%TT%%CC%04301" RefId="%AID%_O-%TT%%CC%043" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%044_R-%TT%%CC%04401" RefId="%AID%_O-%TT%%CC%044" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%045_R-%TT%%CC%04501" RefId="%AID%_O-%TT%%CC%045" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%046_R-%TT%%CC%04601" RefId="%AID%_O-%TT%%CC%046" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%047_R-%TT%%CC%04701" RefId="%AID%_O-%TT%%CC%047" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%048_R-%TT%%CC%04801" RefId="%AID%_O-%TT%%CC%048" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%049_R-%TT%%CC%04901" RefId="%AID%_O-%TT%%CC%049" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%049_R-%TT%%CC%04902" RefId="%AID%_O-%TT%%CC%049" Text="IoT GW%C% [D04] Durchflussrate (L/min)" FunctionText="Durchfluss" ObjectSize="2 Bytes" DatapointType="DPST-9-25" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%050_R-%TT%%CC%05001" RefId="%AID%_O-%TT%%CC%050" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%051_R-%TT%%CC%05101" RefId="%AID%_O-%TT%%CC%051" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%051_R-%TT%%CC%05102" RefId="%AID%_O-%TT%%CC%051" Text="IoT GW%C% [D04] Wassertemperatur (°C)" FunctionText="Temperatur" ObjectSize="2 Bytes" DatapointType="DPST-9-1" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%052_R-%TT%%CC%05201" RefId="%AID%_O-%TT%%CC%052" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%052_R-%TT%%CC%05202" RefId="%AID%_O-%TT%%CC%052" Text="IoT GW%C% [D04] Batterie- / Geräte-Alarm" FunctionText="Alarm" ObjectSize="1 Bit" DatapointType="DPST-1-5" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%053_R-%TT%%CC%05301" RefId="%AID%_O-%TT%%CC%053" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%054_R-%TT%%CC%05401" RefId="%AID%_O-%TT%%CC%054" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%055_R-%TT%%CC%05501" RefId="%AID%_O-%TT%%CC%055" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%056_R-%TT%%CC%05601" RefId="%AID%_O-%TT%%CC%056" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%057_R-%TT%%CC%05701" RefId="%AID%_O-%TT%%CC%057" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%058_R-%TT%%CC%05801" RefId="%AID%_O-%TT%%CC%058" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%059_R-%TT%%CC%05901" RefId="%AID%_O-%TT%%CC%059" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%060_R-%TT%%CC%06001" RefId="%AID%_O-%TT%%CC%060" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%061_R-%TT%%CC%06101" RefId="%AID%_O-%TT%%CC%061" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%061_R-%TT%%CC%06102" RefId="%AID%_O-%TT%%CC%061" Text="IoT GW%C% [D05] Durchflussrate (L/min)" FunctionText="Durchfluss" ObjectSize="2 Bytes" DatapointType="DPST-9-25" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%062_R-%TT%%CC%06201" RefId="%AID%_O-%TT%%CC%062" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%063_R-%TT%%CC%06301" RefId="%AID%_O-%TT%%CC%063" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%063_R-%TT%%CC%06302" RefId="%AID%_O-%TT%%CC%063" Text="IoT GW%C% [D05] Wassertemperatur (°C)" FunctionText="Temperatur" ObjectSize="2 Bytes" DatapointType="DPST-9-1" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%064_R-%TT%%CC%06401" RefId="%AID%_O-%TT%%CC%064" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%064_R-%TT%%CC%06402" RefId="%AID%_O-%TT%%CC%064" Text="IoT GW%C% [D05] Batterie- / Geräte-Alarm" FunctionText="Alarm" ObjectSize="1 Bit" DatapointType="DPST-1-5" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%065_R-%TT%%CC%06501" RefId="%AID%_O-%TT%%CC%065" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%066_R-%TT%%CC%06601" RefId="%AID%_O-%TT%%CC%066" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%067_R-%TT%%CC%06701" RefId="%AID%_O-%TT%%CC%067" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%068_R-%TT%%CC%06801" RefId="%AID%_O-%TT%%CC%068" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%069_R-%TT%%CC%06901" RefId="%AID%_O-%TT%%CC%069" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%070_R-%TT%%CC%07001" RefId="%AID%_O-%TT%%CC%070" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%071_R-%TT%%CC%07101" RefId="%AID%_O-%TT%%CC%071" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%072_R-%TT%%CC%07201" RefId="%AID%_O-%TT%%CC%072" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%073_R-%TT%%CC%07301" RefId="%AID%_O-%TT%%CC%073" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%073_R-%TT%%CC%07302" RefId="%AID%_O-%TT%%CC%073" Text="IoT GW%C% [D06] Durchflussrate (L/min)" FunctionText="Durchfluss" ObjectSize="2 Bytes" DatapointType="DPST-9-25" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%074_R-%TT%%CC%07401" RefId="%AID%_O-%TT%%CC%074" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%075_R-%TT%%CC%07501" RefId="%AID%_O-%TT%%CC%075" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%075_R-%TT%%CC%07502" RefId="%AID%_O-%TT%%CC%075" Text="IoT GW%C% [D06] Wassertemperatur (°C)" FunctionText="Temperatur" ObjectSize="2 Bytes" DatapointType="DPST-9-1" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%076_R-%TT%%CC%07601" RefId="%AID%_O-%TT%%CC%076" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%076_R-%TT%%CC%07602" RefId="%AID%_O-%TT%%CC%076" Text="IoT GW%C% [D06] Batterie- / Geräte-Alarm" FunctionText="Alarm" ObjectSize="1 Bit" DatapointType="DPST-1-5" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%077_R-%TT%%CC%07701" RefId="%AID%_O-%TT%%CC%077" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%078_R-%TT%%CC%07801" RefId="%AID%_O-%TT%%CC%078" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%079_R-%TT%%CC%07901" RefId="%AID%_O-%TT%%CC%079" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%080_R-%TT%%CC%08001" RefId="%AID%_O-%TT%%CC%080" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%081_R-%TT%%CC%08101" RefId="%AID%_O-%TT%%CC%081" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%082_R-%TT%%CC%08201" RefId="%AID%_O-%TT%%CC%082" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%083_R-%TT%%CC%08301" RefId="%AID%_O-%TT%%CC%083" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%084_R-%TT%%CC%08401" RefId="%AID%_O-%TT%%CC%084" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%085_R-%TT%%CC%08501" RefId="%AID%_O-%TT%%CC%085" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%085_R-%TT%%CC%08502" RefId="%AID%_O-%TT%%CC%085" Text="IoT GW%C% [D07] Durchflussrate (L/min)" FunctionText="Durchfluss" ObjectSize="2 Bytes" DatapointType="DPST-9-25" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%086_R-%TT%%CC%08601" RefId="%AID%_O-%TT%%CC%086" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%087_R-%TT%%CC%08701" RefId="%AID%_O-%TT%%CC%087" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%087_R-%TT%%CC%08702" RefId="%AID%_O-%TT%%CC%087" Text="IoT GW%C% [D07] Wassertemperatur (°C)" FunctionText="Temperatur" ObjectSize="2 Bytes" DatapointType="DPST-9-1" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%088_R-%TT%%CC%08801" RefId="%AID%_O-%TT%%CC%088" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%088_R-%TT%%CC%08802" RefId="%AID%_O-%TT%%CC%088" Text="IoT GW%C% [D07] Batterie- / Geräte-Alarm" FunctionText="Alarm" ObjectSize="1 Bit" DatapointType="DPST-1-5" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%089_R-%TT%%CC%08901" RefId="%AID%_O-%TT%%CC%089" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%090_R-%TT%%CC%09001" RefId="%AID%_O-%TT%%CC%090" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%091_R-%TT%%CC%09101" RefId="%AID%_O-%TT%%CC%091" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%092_R-%TT%%CC%09201" RefId="%AID%_O-%TT%%CC%092" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%093_R-%TT%%CC%09301" RefId="%AID%_O-%TT%%CC%093" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%094_R-%TT%%CC%09401" RefId="%AID%_O-%TT%%CC%094" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%095_R-%TT%%CC%09501" RefId="%AID%_O-%TT%%CC%095" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%096_R-%TT%%CC%09601" RefId="%AID%_O-%TT%%CC%096" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%097_R-%TT%%CC%09701" RefId="%AID%_O-%TT%%CC%097" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%097_R-%TT%%CC%09702" RefId="%AID%_O-%TT%%CC%097" Text="IoT GW%C% [D08] Durchflussrate (L/min)" FunctionText="Durchfluss" ObjectSize="2 Bytes" DatapointType="DPST-9-25" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%098_R-%TT%%CC%09801" RefId="%AID%_O-%TT%%CC%098" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%099_R-%TT%%CC%09901" RefId="%AID%_O-%TT%%CC%099" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%099_R-%TT%%CC%09902" RefId="%AID%_O-%TT%%CC%099" Text="IoT GW%C% [D08] Wassertemperatur (°C)" FunctionText="Temperatur" ObjectSize="2 Bytes" DatapointType="DPST-9-1" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%100_R-%TT%%CC%10001" RefId="%AID%_O-%TT%%CC%100" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%100_R-%TT%%CC%10002" RefId="%AID%_O-%TT%%CC%100" Text="IoT GW%C% [D08] Batterie- / Geräte-Alarm" FunctionText="Alarm" ObjectSize="1 Bit" DatapointType="DPST-1-5" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%101_R-%TT%%CC%10101" RefId="%AID%_O-%TT%%CC%101" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%102_R-%TT%%CC%10201" RefId="%AID%_O-%TT%%CC%102" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%103_R-%TT%%CC%10301" RefId="%AID%_O-%TT%%CC%103" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%104_R-%TT%%CC%10401" RefId="%AID%_O-%TT%%CC%104" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%105_R-%TT%%CC%10501" RefId="%AID%_O-%TT%%CC%105" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%106_R-%TT%%CC%10601" RefId="%AID%_O-%TT%%CC%106" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%107_R-%TT%%CC%10701" RefId="%AID%_O-%TT%%CC%107" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%108_R-%TT%%CC%10801" RefId="%AID%_O-%TT%%CC%108" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%109_R-%TT%%CC%10901" RefId="%AID%_O-%TT%%CC%109" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%109_R-%TT%%CC%10902" RefId="%AID%_O-%TT%%CC%109" Text="IoT GW%C% [D09] Durchflussrate (L/min)" FunctionText="Durchfluss" ObjectSize="2 Bytes" DatapointType="DPST-9-25" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%110_R-%TT%%CC%11001" RefId="%AID%_O-%TT%%CC%110" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%111_R-%TT%%CC%11101" RefId="%AID%_O-%TT%%CC%111" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%111_R-%TT%%CC%11102" RefId="%AID%_O-%TT%%CC%111" Text="IoT GW%C% [D09] Wassertemperatur (°C)" FunctionText="Temperatur" ObjectSize="2 Bytes" DatapointType="DPST-9-1" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%112_R-%TT%%CC%11201" RefId="%AID%_O-%TT%%CC%112" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%112_R-%TT%%CC%11202" RefId="%AID%_O-%TT%%CC%112" Text="IoT GW%C% [D09] Batterie- / Geräte-Alarm" FunctionText="Alarm" ObjectSize="1 Bit" DatapointType="DPST-1-5" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%113_R-%TT%%CC%11301" RefId="%AID%_O-%TT%%CC%113" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%114_R-%TT%%CC%11401" RefId="%AID%_O-%TT%%CC%114" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%115_R-%TT%%CC%11501" RefId="%AID%_O-%TT%%CC%115" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%116_R-%TT%%CC%11601" RefId="%AID%_O-%TT%%CC%116" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%117_R-%TT%%CC%11701" RefId="%AID%_O-%TT%%CC%117" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%118_R-%TT%%CC%11801" RefId="%AID%_O-%TT%%CC%118" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%119_R-%TT%%CC%11901" RefId="%AID%_O-%TT%%CC%119" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%120_R-%TT%%CC%12001" RefId="%AID%_O-%TT%%CC%120" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%121_R-%TT%%CC%12101" RefId="%AID%_O-%TT%%CC%121" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%121_R-%TT%%CC%12102" RefId="%AID%_O-%TT%%CC%121" Text="IoT GW%C% [D10] Durchflussrate (L/min)" FunctionText="Durchfluss" ObjectSize="2 Bytes" DatapointType="DPST-9-25" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%122_R-%TT%%CC%12201" RefId="%AID%_O-%TT%%CC%122" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%123_R-%TT%%CC%12301" RefId="%AID%_O-%TT%%CC%123" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%123_R-%TT%%CC%12302" RefId="%AID%_O-%TT%%CC%123" Text="IoT GW%C% [D10] Wassertemperatur (°C)" FunctionText="Temperatur" ObjectSize="2 Bytes" DatapointType="DPST-9-1" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%124_R-%TT%%CC%12401" RefId="%AID%_O-%TT%%CC%124" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%124_R-%TT%%CC%12402" RefId="%AID%_O-%TT%%CC%124" Text="IoT GW%C% [D10] Batterie- / Geräte-Alarm" FunctionText="Alarm" ObjectSize="1 Bit" DatapointType="DPST-1-5" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%125_R-%TT%%CC%12501" RefId="%AID%_O-%TT%%CC%125" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%126_R-%TT%%CC%12601" RefId="%AID%_O-%TT%%CC%126" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%127_R-%TT%%CC%12701" RefId="%AID%_O-%TT%%CC%127" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%128_R-%TT%%CC%12801" RefId="%AID%_O-%TT%%CC%128" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%129_R-%TT%%CC%12901" RefId="%AID%_O-%TT%%CC%129" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%130_R-%TT%%CC%13001" RefId="%AID%_O-%TT%%CC%130" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%131_R-%TT%%CC%13101" RefId="%AID%_O-%TT%%CC%131" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%132_R-%TT%%CC%13201" RefId="%AID%_O-%TT%%CC%132" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%133_R-%TT%%CC%13301" RefId="%AID%_O-%TT%%CC%133" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%133_R-%TT%%CC%13302" RefId="%AID%_O-%TT%%CC%133" Text="IoT GW%C% [D11] Durchflussrate (L/min)" FunctionText="Durchfluss" ObjectSize="2 Bytes" DatapointType="DPST-9-25" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%134_R-%TT%%CC%13401" RefId="%AID%_O-%TT%%CC%134" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%135_R-%TT%%CC%13501" RefId="%AID%_O-%TT%%CC%135" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%135_R-%TT%%CC%13502" RefId="%AID%_O-%TT%%CC%135" Text="IoT GW%C% [D11] Wassertemperatur (°C)" FunctionText="Temperatur" ObjectSize="2 Bytes" DatapointType="DPST-9-1" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%136_R-%TT%%CC%13601" RefId="%AID%_O-%TT%%CC%136" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%136_R-%TT%%CC%13602" RefId="%AID%_O-%TT%%CC%136" Text="IoT GW%C% [D11] Batterie- / Geräte-Alarm" FunctionText="Alarm" ObjectSize="1 Bit" DatapointType="DPST-1-5" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%137_R-%TT%%CC%13701" RefId="%AID%_O-%TT%%CC%137" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%138_R-%TT%%CC%13801" RefId="%AID%_O-%TT%%CC%138" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%139_R-%TT%%CC%13901" RefId="%AID%_O-%TT%%CC%139" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%140_R-%TT%%CC%14001" RefId="%AID%_O-%TT%%CC%140" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%141_R-%TT%%CC%14101" RefId="%AID%_O-%TT%%CC%141" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%142_R-%TT%%CC%14201" RefId="%AID%_O-%TT%%CC%142" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%143_R-%TT%%CC%14301" RefId="%AID%_O-%TT%%CC%143" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%144_R-%TT%%CC%14401" RefId="%AID%_O-%TT%%CC%144" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%145_R-%TT%%CC%14501" RefId="%AID%_O-%TT%%CC%145" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%145_R-%TT%%CC%14502" RefId="%AID%_O-%TT%%CC%145" Text="IoT GW%C% [D12] Durchflussrate (L/min)" FunctionText="Durchfluss" ObjectSize="2 Bytes" DatapointType="DPST-9-25" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%146_R-%TT%%CC%14601" RefId="%AID%_O-%TT%%CC%146" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%147_R-%TT%%CC%14701" RefId="%AID%_O-%TT%%CC%147" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%147_R-%TT%%CC%14702" RefId="%AID%_O-%TT%%CC%147" Text="IoT GW%C% [D12] Wassertemperatur (°C)" FunctionText="Temperatur" ObjectSize="2 Bytes" DatapointType="DPST-9-1" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%148_R-%TT%%CC%14801" RefId="%AID%_O-%TT%%CC%148" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%148_R-%TT%%CC%14802" RefId="%AID%_O-%TT%%CC%148" Text="IoT GW%C% [D12] Batterie- / Geräte-Alarm" FunctionText="Alarm" ObjectSize="1 Bit" DatapointType="DPST-1-5" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%149_R-%TT%%CC%14901" RefId="%AID%_O-%TT%%CC%149" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%150_R-%TT%%CC%15001" RefId="%AID%_O-%TT%%CC%150" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%151_R-%TT%%CC%15101" RefId="%AID%_O-%TT%%CC%151" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%152_R-%TT%%CC%15201" RefId="%AID%_O-%TT%%CC%152" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%153_R-%TT%%CC%15301" RefId="%AID%_O-%TT%%CC%153" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%154_R-%TT%%CC%15401" RefId="%AID%_O-%TT%%CC%154" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%155_R-%TT%%CC%15501" RefId="%AID%_O-%TT%%CC%155" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%156_R-%TT%%CC%15601" RefId="%AID%_O-%TT%%CC%156" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%157_R-%TT%%CC%15701" RefId="%AID%_O-%TT%%CC%157" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%157_R-%TT%%CC%15702" RefId="%AID%_O-%TT%%CC%157" Text="IoT GW%C% [D13] Durchflussrate (L/min)" FunctionText="Durchfluss" ObjectSize="2 Bytes" DatapointType="DPST-9-25" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%158_R-%TT%%CC%15801" RefId="%AID%_O-%TT%%CC%158" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%159_R-%TT%%CC%15901" RefId="%AID%_O-%TT%%CC%159" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%159_R-%TT%%CC%15902" RefId="%AID%_O-%TT%%CC%159" Text="IoT GW%C% [D13] Wassertemperatur (°C)" FunctionText="Temperatur" ObjectSize="2 Bytes" DatapointType="DPST-9-1" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%160_R-%TT%%CC%16001" RefId="%AID%_O-%TT%%CC%160" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%160_R-%TT%%CC%16002" RefId="%AID%_O-%TT%%CC%160" Text="IoT GW%C% [D13] Batterie- / Geräte-Alarm" FunctionText="Alarm" ObjectSize="1 Bit" DatapointType="DPST-1-5" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%161_R-%TT%%CC%16101" RefId="%AID%_O-%TT%%CC%161" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%162_R-%TT%%CC%16201" RefId="%AID%_O-%TT%%CC%162" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%163_R-%TT%%CC%16301" RefId="%AID%_O-%TT%%CC%163" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%164_R-%TT%%CC%16401" RefId="%AID%_O-%TT%%CC%164" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%165_R-%TT%%CC%16501" RefId="%AID%_O-%TT%%CC%165" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%166_R-%TT%%CC%16601" RefId="%AID%_O-%TT%%CC%166" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%167_R-%TT%%CC%16701" RefId="%AID%_O-%TT%%CC%167" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%168_R-%TT%%CC%16801" RefId="%AID%_O-%TT%%CC%168" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%169_R-%TT%%CC%16901" RefId="%AID%_O-%TT%%CC%169" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%169_R-%TT%%CC%16902" RefId="%AID%_O-%TT%%CC%169" Text="IoT GW%C% [D14] Durchflussrate (L/min)" FunctionText="Durchfluss" ObjectSize="2 Bytes" DatapointType="DPST-9-25" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%170_R-%TT%%CC%17001" RefId="%AID%_O-%TT%%CC%170" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%171_R-%TT%%CC%17101" RefId="%AID%_O-%TT%%CC%171" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%171_R-%TT%%CC%17102" RefId="%AID%_O-%TT%%CC%171" Text="IoT GW%C% [D14] Wassertemperatur (°C)" FunctionText="Temperatur" ObjectSize="2 Bytes" DatapointType="DPST-9-1" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%172_R-%TT%%CC%17201" RefId="%AID%_O-%TT%%CC%172" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%172_R-%TT%%CC%17202" RefId="%AID%_O-%TT%%CC%172" Text="IoT GW%C% [D14] Batterie- / Geräte-Alarm" FunctionText="Alarm" ObjectSize="1 Bit" DatapointType="DPST-1-5" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%173_R-%TT%%CC%17301" RefId="%AID%_O-%TT%%CC%173" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%174_R-%TT%%CC%17401" RefId="%AID%_O-%TT%%CC%174" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%175_R-%TT%%CC%17501" RefId="%AID%_O-%TT%%CC%175" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%176_R-%TT%%CC%17601" RefId="%AID%_O-%TT%%CC%176" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%177_R-%TT%%CC%17701" RefId="%AID%_O-%TT%%CC%177" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%178_R-%TT%%CC%17801" RefId="%AID%_O-%TT%%CC%178" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%179_R-%TT%%CC%17901" RefId="%AID%_O-%TT%%CC%179" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%180_R-%TT%%CC%18001" RefId="%AID%_O-%TT%%CC%180" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%181_R-%TT%%CC%18101" RefId="%AID%_O-%TT%%CC%181" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%181_R-%TT%%CC%18102" RefId="%AID%_O-%TT%%CC%181" Text="IoT GW%C% [D15] Durchflussrate (L/min)" FunctionText="Durchfluss" ObjectSize="2 Bytes" DatapointType="DPST-9-25" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%182_R-%TT%%CC%18201" RefId="%AID%_O-%TT%%CC%182" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%183_R-%TT%%CC%18301" RefId="%AID%_O-%TT%%CC%183" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%183_R-%TT%%CC%18302" RefId="%AID%_O-%TT%%CC%183" Text="IoT GW%C% [D15] Wassertemperatur (°C)" FunctionText="Temperatur" ObjectSize="2 Bytes" DatapointType="DPST-9-1" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%184_R-%TT%%CC%18401" RefId="%AID%_O-%TT%%CC%184" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%184_R-%TT%%CC%18402" RefId="%AID%_O-%TT%%CC%184" Text="IoT GW%C% [D15] Batterie- / Geräte-Alarm" FunctionText="Alarm" ObjectSize="1 Bit" DatapointType="DPST-1-5" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%185_R-%TT%%CC%18501" RefId="%AID%_O-%TT%%CC%185" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%186_R-%TT%%CC%18601" RefId="%AID%_O-%TT%%CC%186" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%187_R-%TT%%CC%18701" RefId="%AID%_O-%TT%%CC%187" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%188_R-%TT%%CC%18801" RefId="%AID%_O-%TT%%CC%188" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%189_R-%TT%%CC%18901" RefId="%AID%_O-%TT%%CC%189" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%190_R-%TT%%CC%19001" RefId="%AID%_O-%TT%%CC%190" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%191_R-%TT%%CC%19101" RefId="%AID%_O-%TT%%CC%191" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%192_R-%TT%%CC%19201" RefId="%AID%_O-%TT%%CC%192" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%193_R-%TT%%CC%19301" RefId="%AID%_O-%TT%%CC%193" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%193_R-%TT%%CC%19302" RefId="%AID%_O-%TT%%CC%193" Text="IoT GW%C% [D16] Durchflussrate (L/min)" FunctionText="Durchfluss" ObjectSize="2 Bytes" DatapointType="DPST-9-25" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%194_R-%TT%%CC%19401" RefId="%AID%_O-%TT%%CC%194" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%195_R-%TT%%CC%19501" RefId="%AID%_O-%TT%%CC%195" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%195_R-%TT%%CC%19502" RefId="%AID%_O-%TT%%CC%195" Text="IoT GW%C% [D16] Wassertemperatur (°C)" FunctionText="Temperatur" ObjectSize="2 Bytes" DatapointType="DPST-9-1" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%196_R-%TT%%CC%19601" RefId="%AID%_O-%TT%%CC%196" />
+      <ComObjectRef Id="%AID%_O-%TT%%CC%196_R-%TT%%CC%19602" RefId="%AID%_O-%TT%%CC%196" Text="IoT GW%C% [D16] Batterie- / Geräte-Alarm" FunctionText="Alarm" ObjectSize="1 Bit" DatapointType="DPST-1-5" />
+        </ComObjectRefs>
+      </Static>
+      <Dynamic />
+    </ApplicationProgram></ApplicationPrograms></Manufacturer></ManufacturerData>
+</knx>
