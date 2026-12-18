@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- AUTO-GENERATED FILE by EcowittBridge-Generator - DO NOT EDIT DIRECTLY -->
 <knx xmlns:mc="http://openxmlformats.org" xmlns:xsi="http://w3.org" xsi:schemaLocation="http://openxmlformats.org ../../../knx.xsd" xmlns="http://openxmlformats.org">
   <ManufacturerData><Manufacturer RefId="M-00FA"><ApplicationPrograms>
     <ApplicationProgram Id="%AID%" ApplicationNumber="0" ApplicationVersion="0" ProgramType="ApplicationProgram" MaskVersion="MV-07B0" Name="WP-EcowittBridge" LoadProcedureStyle="MergedProcedure" PeiType="0" DefaultLanguage="de" DynamicTableManagement="false" Linkable="false" MinEtsVersion="4.0">

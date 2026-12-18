@@ -8,6 +8,7 @@
     #include "NetworkModule.h"
 #endif
 #include "EcowittBridgeModule.h"
+#include "EcowittIoTModule.h"
 
 
 void setup()
@@ -41,6 +42,7 @@ void setup()
     openknx.addModule(6, openknxLogic);
     openknx.addModule(7, openknxFunctionBlocksModule);
     openknx.addModule(8, openknxEcowittBridgeModule);
+    openknx.addModule(9, openknxEcowittIoTModule);
 
 openknx.setup();
 }

@@ -1,6 +1,6 @@
 {
     "name": "OAM-EcowittBridge",
-    "version": "0.0.1",
+    "version": "0.1.0",
     "description": "Ecowit Bridge-module for the knx stack, can be parametrized with ETS",
     "homepage": "",
     "authors": {

@@ -71,7 +71,7 @@ const EcoIotDeviceConfig* EcowittIoTModule::getDevConfig(uint8_t gwIdx, uint8_t 
 
 uint16_t EcowittIoTModule::getGwKoNum(uint8_t gwIdx, uint8_t relKo) const
 {
-    return ECO85_KoOffset + (static_cast<uint16_t>(gwIdx) * ECO85_KoSingleOffset) + relKo;
+    return ECO85_KoOffset + (static_cast<uint16_t>(gwIdx) * ECOIOT_KO_SINGLE_OFFSET) + relKo;
 }
 
 uint16_t EcowittIoTModule::getDevKoNum(uint8_t gwIdx, uint8_t devIdx, uint8_t subKo) const
@@ -199,13 +199,13 @@ void EcowittIoTModule::processInputKo(GroupObject& ko)
         return;
 
     uint16_t asap = ko.asap();
-    uint16_t endKo = ECO85_KoOffset + (static_cast<uint16_t>(_activeGateways) * ECO85_KoSingleOffset);
-    if (asap < ECO85_KoOffset || asap >= endKo)
+    uint16_t endKo = ECOIOT_KO_SINGLE_OFFSET + (static_cast<uint16_t>(_activeGateways) * ECOIOT_KO_SINGLE_OFFSET);
+    if (asap < ECOIOT_KO_SINGLE_OFFSET || asap >= endKo)
         return;
 
     uint16_t relToModule = asap - ECO85_KoOffset;
-    uint8_t gwIdx = relToModule / ECO85_KoSingleOffset;
-    uint16_t relGwKo = relToModule % ECO85_KoSingleOffset;
+    uint8_t gwIdx = relToModule / ECOIOT_KO_SINGLE_OFFSET;
+    uint16_t relGwKo = relToModule % ECOIOT_KO_SINGLE_OFFSET;
 
     if (gwIdx >= _activeGateways)
         return;
@@ -288,6 +288,22 @@ void EcowittIoTModule::processInputKo(GroupObject& ko)
             }
             break;
         }
+        case 14: // Min-Grenzwert Vorgabe (+14)
+            dSt.ovrMinVal = (dCfg->model == ECO_IOT_AC1100) ? (float)ko.value(DPT_Value_Power) : (float)ko.value(DPT_Value_Volume_Flow);
+            dSt.hasMinOvr = true;
+            break;
+        case 15: // Max-Grenzwert Vorgabe (+15)
+            dSt.ovrMaxVal = (dCfg->model == ECO_IOT_AC1100) ? (float)ko.value(DPT_Value_Power) : (float)ko.value(DPT_Value_Volume_Flow);
+            dSt.hasMaxOvr = true;
+            break;
+        case 16: // Gradienten-Schwelle Vorgabe (+16)
+            dSt.ovrRateVal = (dCfg->model == ECO_IOT_AC1100) ? (float)ko.value(DPT_Value_Power) : (float)ko.value(DPT_Value_Volume_Flow);
+            dSt.hasRateOvr = true;
+            break;
+        case 17: // Gradienten-Zeitfenster Vorgabe (+17, DPST-7-1)
+            dSt.ovrRWinMin = (uint16_t)ko.value(DPT_Value_2_Ucount);
+            dSt.hasRWinOvr = true;
+            break;
         default:
             break;
     }
@@ -773,7 +789,7 @@ void EcowittIoTModule::syncDeviceKnx(uint8_t gwIdx, uint8_t devIdx, uint32_t now
         EcowittKnxQueue::enqueueFloat(getDevKoNum(gwIdx, devIdx, 3), ECO_DPT_5, static_cast<float>(dSt.valvePct), ECO_PRIO_HIGH);
         dSt.lastSentPct = dSt.valvePct;
     }
-######
+
     if (dCfg->model != ECO_IOT_AC1100 && (!dSt.hasSentAlarm || dSt.alarmActive != dSt.lastSentAlarm))
     {
         EcowittKnxQueue::enqueueBool(getDevKoNum(gwIdx, devIdx, 11), dSt.alarmActive, ECO_PRIO_HIGH);
@@ -781,13 +797,64 @@ void EcowittIoTModule::syncDeviceKnx(uint8_t gwIdx, uint8_t devIdx, uint32_t now
         dSt.hasSentAlarm  = true;
     }
 
+    // Min/Max-Alarm (+12) auf pwrOrFlow (Leistung W bzw. Durchfluss L/min)
+    if (dCfg->almMode != 0)
+    {
+        float effMin = dSt.hasMinOvr ? dSt.ovrMinVal : dCfg->almMin;
+        float effMax = dSt.hasMaxOvr ? dSt.ovrMaxVal : dCfg->almMax;
+        bool nextAlm = dSt.minMaxAlarm;
+        bool lowTrig  = (dCfg->almMode == 1 || dCfg->almMode == 3) && (dSt.pwrOrFlow < effMin);
+        bool highTrig = (dCfg->almMode == 2 || dCfg->almMode == 3) && (dSt.pwrOrFlow > effMax);
+        bool lowClr   = (dCfg->almMode == 2) || (dSt.pwrOrFlow >= effMin + dCfg->almHyst);
+        bool highClr  = (dCfg->almMode == 1) || (dSt.pwrOrFlow <= effMax - dCfg->almHyst);
+        if (lowTrig || highTrig) nextAlm = true;
+        else if (lowClr && highClr) nextAlm = false;
+
+        dSt.minMaxAlarm = nextAlm;
+        if (!dSt.hasSentMinMax || dSt.minMaxAlarm != dSt.lastSentMinMax)
+        {
+            EcowittKnxQueue::enqueueBool(getDevKoNum(gwIdx, devIdx, 12), dSt.minMaxAlarm, ECO_PRIO_HIGH);
+            dSt.lastSentMinMax = dSt.minMaxAlarm;
+            dSt.hasSentMinMax  = true;
+        }
+    }
+
+    // Gradienten-Alarm (+13)
+    if (dCfg->rateMode != 0)
+    {
+        uint32_t nowSec = nowMs / 1000UL;
+        dSt.hist[dSt.histHead] = {nowSec, dSt.pwrOrFlow};
+        dSt.histHead = (dSt.histHead + 1) % 8;
+        if (dSt.histCount < 8) dSt.histCount++;
+
+        float effThr = dSt.hasRateOvr ? dSt.ovrRateVal : dCfg->rateThr;
+        uint32_t winSec = static_cast<uint32_t>(dSt.hasRWinOvr ? dSt.ovrRWinMin : dCfg->rateWinMin) * 60UL;
+        bool rateTrig = false;
+        for (uint8_t i = 0; i < dSt.histCount; i++)
+        {
+            if (nowSec - dSt.hist[i].tsSec <= winSec)
+            {
+                float diff = dSt.pwrOrFlow - dSt.hist[i].val;
+                if ((dCfg->rateMode == 1 || dCfg->rateMode == 3) && diff >= effThr) rateTrig = true;
+                if ((dCfg->rateMode == 2 || dCfg->rateMode == 3) && -diff >= effThr) rateTrig = true;
+            }
+        }
+        dSt.rateAlarm = rateTrig;
+        if (!dSt.hasSentRate || dSt.rateAlarm != dSt.lastSentRate)
+        {
+            EcowittKnxQueue::enqueueBool(getDevKoNum(gwIdx, devIdx, 13), dSt.rateAlarm, ECO_PRIO_HIGH);
+            dSt.lastSentRate = dSt.rateAlarm;
+            dSt.hasSentRate  = true;
+        }
+    }
+
     // 2. Normal-Priority: Restzeit (+6), Restmenge (+7) & Messwerte (+8..+11) zyklisch
     uint32_t cycMs = static_cast<uint32_t>(dCfg->measCycleSec < 5 ? 60 : dCfg->measCycleSec) * 1000UL;
     if (forceMeas || dSt.timerActive || dSt.lastMeasSentMs == 0 || (nowMs - dSt.lastMeasSentMs) >= cycMs)
     {
         dSt.lastMeasSentMs = nowMs;
-        EcowittKnxQueue::enqueueFloat(getDevKoNum(gwIdx, devIdx, 6), ECO_DPT_9, static_cast(dSt.remTimeSec), ECO_PRIO_NORMAL);
-        EcowittKnxQueue::enqueueFloat(getDevKoNum(gwIdx, devIdx, 9), ECO_DPT_12, static_cast(dSt.totalConsump), ECO_PRIO_NORMAL);
+        EcowittKnxQueue::enqueueFloat(getDevKoNum(gwIdx, devIdx, 6), ECO_DPT_9, static_cast<float>(dSt.remTimeSec), ECO_PRIO_NORMAL);
+        EcowittKnxQueue::enqueueFloat(getDevKoNum(gwIdx, devIdx, 9), ECO_DPT_12, static_cast<float>(dSt.totalConsump), ECO_PRIO_NORMAL);
         if (dCfg->model == ECO_IOT_AC1100)
         {
             EcowittKnxQueue::enqueueFloat(getDevKoNum(gwIdx, devIdx, 8),  ECO_DPT_14, dSt.pwrOrFlow,  ECO_PRIO_NORMAL);
@@ -796,7 +863,7 @@ void EcowittIoTModule::syncDeviceKnx(uint8_t gwIdx, uint8_t devIdx, uint32_t now
         }
         else
         {
-            EcowittKnxQueue::enqueueFloat(getDevKoNum(gwIdx, devIdx, 7),  ECO_DPT_9, static_cast(dSt.remLit), ECO_PRIO_NORMAL);
+            EcowittKnxQueue::enqueueFloat(getDevKoNum(gwIdx, devIdx, 7),  ECO_DPT_9, static_cast<float>(dSt.remLit), ECO_PRIO_NORMAL);
             EcowittKnxQueue::enqueueFloat(getDevKoNum(gwIdx, devIdx, 8),  ECO_DPT_9, dSt.pwrOrFlow,  ECO_PRIO_NORMAL);
             EcowittKnxQueue::enqueueFloat(getDevKoNum(gwIdx, devIdx, 10), ECO_DPT_9, dSt.voltOrTemp, ECO_PRIO_NORMAL);
         }

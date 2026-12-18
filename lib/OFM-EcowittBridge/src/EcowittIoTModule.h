@@ -5,7 +5,7 @@
 #include <freertos/FreeRTOS.h>
 #include <freertos/queue.h>
 #include <freertos/task.h>
-#include "EcowittTypes.h"
+#include "EcowittIoTTypes.h"
 
 class EcowittIoTModule : public OpenKNX::Module
 {
