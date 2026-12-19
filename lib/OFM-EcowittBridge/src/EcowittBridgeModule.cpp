@@ -598,6 +598,31 @@ void EcowittBridgeModule::parseAndDispatchPayload(uint8_t gwIdx, const String& b
                                     }
                                 }
                             }
+
+                            // Virtuelle LDS01-Volumensensoren (lds_vol_ch1..4 = depth_ch * m3_per_m)
+                            if (strncmp(entry.key, "depth_ch", 8) == 0)
+                            {
+                                uint8_t ch = static_cast<uint8_t>(entry.key[8] - '0');
+                                if (ch >= 1 && ch <= 4 && ECO_LDS_VOL_PARAMS[ch - 1].enableOff != 0)
+                                {
+                                    uint32_t ldsGwBase = getSlotGatewayBaseOffset(ECO_LDS_SLOT_IDX, gwIdx);
+                                    if (knx.paramBit(ldsGwBase + ECO_LDS_VOL_PARAMS[ch - 1].enableOff, 0))
+                                    {
+                                        uint16_t volIdx = static_cast<uint16_t>(sIdx + 1);
+                                        if (volIdx < ECO_SENSOR_COUNT && strncmp(ECO_SENSORS[volIdx].key, "lds_vol_ch", 10) == 0)
+                                        {
+                                            float factorM3PerM = knx.paramFloat(ldsGwBase + ECO_LDS_VOL_PARAMS[ch - 1].factorOff, Float_Enc_IEEE754Single);
+                                            const EcoSensorEntry& vEntry = ECO_SENSORS[volIdx];
+                                            const EcoSensorConfig* vCfg  = getSensorConfig(vEntry.slotIdx, gwIdx, vEntry);
+                                            if (factorM3PerM > 0.0f && vCfg != nullptr)
+                                            {
+                                                float volM3 = metricVal * factorM3PerM;
+                                                EcowittEvaluator::processValue(gwIdx, vEntry, *vCfg, gwState.sensors[volIdx], volM3, nowMs, muteKnx);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
                         }
                     }
                 }

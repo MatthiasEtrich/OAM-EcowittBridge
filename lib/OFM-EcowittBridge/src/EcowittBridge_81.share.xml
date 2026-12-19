@@ -48,6 +48,7 @@
       <ParameterType Id="%AID%_PT-EcoAbsLightningDist" Name="EcoAbsLightningDist"><TypeFloat Encoding="IEEE-754 Single" minInclusive="0.0" maxInclusive="50.0" /></ParameterType>
       <ParameterType Id="%AID%_PT-EcoAbsCount" Name="EcoAbsCount"><TypeFloat Encoding="IEEE-754 Single" minInclusive="0.0" maxInclusive="10000.0" /></ParameterType>
       <ParameterType Id="%AID%_PT-EcoAbsDefault" Name="EcoAbsDefault"><TypeFloat Encoding="IEEE-754 Single" minInclusive="0.0" maxInclusive="100000.0" /></ParameterType>
+      <ParameterType Id="%AID%_PT-EcoAbsVolume" Name="EcoAbsVolume"><TypeFloat Encoding="IEEE-754 Single" minInclusive="0.0" maxInclusive="10000.0" /></ParameterType>
         </ParameterTypes>
         <Parameters>
         </Parameters>
