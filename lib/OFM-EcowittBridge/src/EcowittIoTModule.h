@@ -81,6 +81,8 @@ class EcowittIoTModule : public OpenKNX::Module
     void        parseDeviceResponseObject(uint8_t gwIdx, const char* objStart, const char* objEnd, uint32_t nowMs);
     void        syncDeviceKnx(uint8_t gwIdx, uint8_t devIdx, uint32_t nowMs, bool forceMeas);
     void        syncGatewayAlarmKnx(uint8_t gwIdx);
+
+    void initDeviceParamKos(uint8_t gwIdx, uint8_t devIdx);
 };
 
 extern EcowittIoTModule openknxEcowittIoTModule;

@@ -125,6 +125,11 @@ void EcowittIoTModule::setup(bool configured)
     for (uint8_t gw = 0; gw < _activeGateways; gw++)
     {
         updateGwIpKo(gw);
+        for (uint8_t d = 0; d < ECOIOT_DEVS_PER_GW; d++)
+        {
+            initDeviceParamKos(gw, d);
+        }
+
     }
     startWorker();
 }
@@ -1027,4 +1032,30 @@ bool EcowittIoTModule::processCommand(const std::string cmd, bool diagnoseKo)
         return true;
     }
     return false;
+}
+
+void EcowittIoTModule::initDeviceParamKos(uint8_t gwIdx, uint8_t devIdx)
+{
+    const EcoIotDeviceConfig* dCfg = getDevConfig(gwIdx, devIdx);
+    if (dCfg->model == ECO_IOT_NONE || dCfg->deviceId == 0)
+        return;
+
+    const Dpt& measDpt = (dCfg->model == ECO_IOT_AC1100) ? DPT_Value_Power : DPT_Value_Volume_Flow;
+
+    if (dCfg->busMinEn && (dCfg->almMode == 1 || dCfg->almMode == 3))
+    {
+        knx.getGroupObject(getDevKoNum(gwIdx, devIdx, 14)).valueNoSend(dCfg->almMin, measDpt);
+    }
+    if (dCfg->busMaxEn && (dCfg->almMode == 2 || dCfg->almMode == 3))
+    {
+        knx.getGroupObject(getDevKoNum(gwIdx, devIdx, 15)).valueNoSend(dCfg->almMax, measDpt);
+    }
+    if (dCfg->busRateEn && dCfg->rateMode != 0)
+    {
+        knx.getGroupObject(getDevKoNum(gwIdx, devIdx, 16)).valueNoSend(dCfg->rateThr, measDpt);
+    }
+    if (dCfg->busRWinEn && dCfg->rateMode != 0)
+    {
+        knx.getGroupObject(getDevKoNum(gwIdx, devIdx, 17)).valueNoSend(dCfg->rateWinMin, DPT_Value_2_Ucount);
+    }
 }

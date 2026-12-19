@@ -20,7 +20,8 @@
     SerialNumber="0xA011"
     MediumTypes="MT-0 MT-5"
     DefaultLanguage="de"
-    HelpLanguages="de"
+    Languages="de en"
+    HelpLanguages="de en"
   />
 
   <op:define prefix="BASE"

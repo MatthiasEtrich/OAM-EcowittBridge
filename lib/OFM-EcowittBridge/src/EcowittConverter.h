@@ -45,7 +45,7 @@ class EcowittConverter
         }
 
         // 5. Laser-Distanz LDS01 (mm -> m für KNX DPST-14-39)
-        if (strncmp(key, "depth_ch", 8) == 0)
+        if (strncmp(key, "depth_ch", 8) == 0 || strncmp(key, "air_ch", 8) == 0)
         {
             return rawVal / 1000.0f;
         }
