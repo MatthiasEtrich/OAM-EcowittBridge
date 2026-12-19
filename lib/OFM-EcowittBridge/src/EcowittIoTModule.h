@@ -19,6 +19,9 @@ class EcowittIoTModule : public OpenKNX::Module
     void processInputKo(GroupObject& ko) override;
     void showHelp() override;
     bool processCommand(const std::string cmd, bool diagnoseKo) override;
+    
+    // Rückgabe: 0 = keine aktiv, 1 = alle OK (Grün), 2 = teilweise gestört (Gelb), 3 = alle gestört (Rot)
+    uint8_t getIoTLedState() const;
 
   private:
     enum IotCmdType : uint8_t

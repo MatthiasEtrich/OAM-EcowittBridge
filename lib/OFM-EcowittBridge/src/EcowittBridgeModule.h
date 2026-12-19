@@ -23,6 +23,8 @@ class EcowittBridgeModule : public OpenKNX::Module
     IPAddress getGatewayIp(uint8_t gwIdx) const;
     bool      isGatewayOnline(uint8_t gwIdx) const;
 
+    // Rückgabe: 0 = keine aktiv, 1 = alle OK (Grün), 2 = teilweise gestört (Gelb), 3 = alle gestört (Rot)
+    uint8_t getWeatherLedState() const;
 
   private:
     struct EcoForwardJob

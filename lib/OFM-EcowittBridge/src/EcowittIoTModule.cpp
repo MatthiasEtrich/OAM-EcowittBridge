@@ -1059,3 +1059,25 @@ void EcowittIoTModule::initDeviceParamKos(uint8_t gwIdx, uint8_t devIdx)
         knx.getGroupObject(getDevKoNum(gwIdx, devIdx, 17)).valueNoSend(dCfg->rateWinMin, DPT_Value_2_Ucount);
     }
 }
+
+uint8_t EcowittIoTModule::getIoTLedState() const
+{
+    if (!_configured || !_gateways || _activeGateways == 0)
+        return 0;
+
+    uint8_t enabledCnt = 0;
+    uint8_t onlineCnt  = 0;
+    for (uint8_t gw = 0; gw < _activeGateways; gw++)
+    {
+        const EcoIotGwConfig* cfg = getGwConfig(gw);
+        if (cfg->ipSource == ECO_IOT_GW_DISABLED)
+            continue;
+        enabledCnt++;
+        if (_gateways[gw].online)
+            onlineCnt++;
+    }
+    if (enabledCnt == 0)          return 0; // Keines konfiguriert -> Aus
+    if (onlineCnt == enabledCnt)  return 1; // Alle OK -> Grün
+    if (onlineCnt == 0)           return 3; // Alle gestört -> Rot
+    return 2;                               // Teilweise gestört -> Gelb
+}

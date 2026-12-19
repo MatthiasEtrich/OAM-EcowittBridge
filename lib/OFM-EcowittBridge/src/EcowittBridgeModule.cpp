@@ -885,3 +885,19 @@ bool EcowittBridgeModule::processCommand(const std::string cmd, bool diagnoseKo)
     logWarningP("Unbekannter Befehl. Nutze: eco | eco gw <1..4> | eco sensors <1..4> | eco batt");
     return true;
 }
+
+uint8_t EcowittBridgeModule::getWeatherLedState() const
+{
+    if (!_gateways || _activeGateways == 0)
+        return 0;
+
+    uint8_t onlineCnt = 0;
+    for (uint8_t gw = 0; gw < _activeGateways; gw++)
+    {
+        if (isGatewayOnline(gw))
+            onlineCnt++;
+    }
+    if (onlineCnt == _activeGateways) return 1; // Alle OK -> Grün
+    if (onlineCnt == 0)               return 3; // Alle gestört -> Rot
+    return 2;                                   // Teilweise gestört -> Gelb
+}

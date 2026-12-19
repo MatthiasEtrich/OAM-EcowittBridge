@@ -56,6 +56,17 @@ To send weather data to the OpenKNX device:
 
 ---
 
+### Status LEDs (REG1-LAN-TP-Base)
+
+The three onboard info LEDs indicate the current operating status directly on the device:
+
+| LED | Function | State & Meaning |
+| :--- | :--- | :--- |
+| **Info LED 1** | Weather Gateways (`0..4`) | **Off:** None active · **Green:** All active online · **Yellow:** Partially offline/fault · **Red:** All offline/fault |
+| **Info LED 2** | IoT Gateways (`0..8`) | **Off:** None active · **Green:** All active online · **Yellow:** Partially offline/fault · **Red:** All offline/fault |
+| **Info LED 3** | Network Connection | **Green:** Connection established · **Blinking Red:** No network connection |
+
+
 ## Console Diagnostics (USB-Serial / ETS Diagnostics)
 
 The module provides diagnostic and test commands via the OpenKNX console:
