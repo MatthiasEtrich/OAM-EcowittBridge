@@ -15,3 +15,4 @@ include/versions.h
 src/*.baggages/*
 release-collection/*
 platformio.ini.full.txt
+test.txt
