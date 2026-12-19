@@ -50,7 +50,7 @@
       <ParameterType Id="%AID%_PT-EcoAbsDefault" Name="EcoAbsDefault"><TypeFloat Encoding="IEEE-754 Single" minInclusive="0.0" maxInclusive="100000.0" /></ParameterType>
         </ParameterTypes>
         <Parameters>
-          <Parameter Id="%AID%_P-%TT%00001" Name="ECO_NumGateways" ParameterType="%AID%_PT-EcoNumGw" Text="Anzahl aktiver Ecowitt Gateways" Value="1"><Memory CodeSegment="%AID%_RS-04-00000" Offset="0" BitOffset="0" /></Parameter>
+          <Parameter Id="%AID%_P-%TT%00001" Name="ECO_NumGateways" ParameterType="%AID%_PT-EcoNumGw" Text="Anzahl aktiver Ecowitt Gateways" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="0" BitOffset="0" /></Parameter>
           <Parameter Id="%AID%_P-%TT%00002" Name="ECO_HttpPort" ParameterType="%AID%_PT-EcoPort" Text="Lokaler HTTP-Server Port" Value="8080"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1" BitOffset="0" /></Parameter>
           <Parameter Id="%AID%_P-%TT%00003" Name="ECO_StartupDelay" ParameterType="%AID%_PT-EcoStartDelay" Text="Sendeverzögerung nach Neustart (0=Sofort)" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="3" BitOffset="0" /></Parameter>
           <Parameter Id="%AID%_P-%TT%00004" Name="ECO_RateLimit" ParameterType="%AID%_PT-EcoRateLimit" Text="Max. KNX-Telegramme pro Sekunde (0=Unbegrenzt)" Value="10"><Memory CodeSegment="%AID%_RS-04-00000" Offset="5" BitOffset="0" /></Parameter>
