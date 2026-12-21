@@ -20,10 +20,9 @@
       <Parameter Id="%AID%_P-%TT%%C%0023" Name="%C%_D01_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="78" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0024" Name="%C%_D01_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="79" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0025" Name="%C%_D01_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="83" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0026" Name="%C%_D01_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit / Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="85" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0026" Name="%C%_D01_BusMode" ParameterType="%AID%_PT-EcoIotBusMode" Text="Bus-Vorgabe (Zeit/Menge) &amp; Rest-KOs" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="85" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0027" Name="%C%_D01_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="86" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0028" Name="%C%_D01_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="87" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0029" Name="%C%_D01_EnTimer" ParameterType="%AID%_PT-EcoBool" Text="Bus-Vorgaben &amp; Restzeit/-menge KOs aktiv" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="89" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0030" Name="%C%_D01_EnMeas" ParameterType="%AID%_PT-EcoBool" Text="Messwerte &amp; Zählerstände einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="90" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0031" Name="%C%_D01_EnBatt" ParameterType="%AID%_PT-EcoBool" Text="Einzel-Batterie-/Gerätealarm einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="91" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0032" Name="%C%_D01_AlmMode" ParameterType="%AID%_PT-EcoAlmMode" Text="Min/Max-Alarm (Leistung / Durchfluss)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="92" BitOffset="0" /></Parameter>
@@ -43,10 +42,9 @@
       <Parameter Id="%AID%_P-%TT%%C%0048" Name="%C%_D02_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="154" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0049" Name="%C%_D02_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="155" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0050" Name="%C%_D02_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="159" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0051" Name="%C%_D02_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit / Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="161" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0051" Name="%C%_D02_BusMode" ParameterType="%AID%_PT-EcoIotBusMode" Text="Bus-Vorgabe (Zeit/Menge) &amp; Rest-KOs" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="161" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0052" Name="%C%_D02_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="162" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0053" Name="%C%_D02_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="163" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0054" Name="%C%_D02_EnTimer" ParameterType="%AID%_PT-EcoBool" Text="Bus-Vorgaben &amp; Restzeit/-menge KOs aktiv" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="165" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0055" Name="%C%_D02_EnMeas" ParameterType="%AID%_PT-EcoBool" Text="Messwerte &amp; Zählerstände einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="166" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0056" Name="%C%_D02_EnBatt" ParameterType="%AID%_PT-EcoBool" Text="Einzel-Batterie-/Gerätealarm einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="167" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0057" Name="%C%_D02_AlmMode" ParameterType="%AID%_PT-EcoAlmMode" Text="Min/Max-Alarm (Leistung / Durchfluss)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="168" BitOffset="0" /></Parameter>
@@ -66,10 +64,9 @@
       <Parameter Id="%AID%_P-%TT%%C%0073" Name="%C%_D03_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="230" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0074" Name="%C%_D03_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="231" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0075" Name="%C%_D03_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="235" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0076" Name="%C%_D03_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit / Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="237" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0076" Name="%C%_D03_BusMode" ParameterType="%AID%_PT-EcoIotBusMode" Text="Bus-Vorgabe (Zeit/Menge) &amp; Rest-KOs" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="237" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0077" Name="%C%_D03_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="238" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0078" Name="%C%_D03_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="239" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0079" Name="%C%_D03_EnTimer" ParameterType="%AID%_PT-EcoBool" Text="Bus-Vorgaben &amp; Restzeit/-menge KOs aktiv" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="241" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0080" Name="%C%_D03_EnMeas" ParameterType="%AID%_PT-EcoBool" Text="Messwerte &amp; Zählerstände einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="242" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0081" Name="%C%_D03_EnBatt" ParameterType="%AID%_PT-EcoBool" Text="Einzel-Batterie-/Gerätealarm einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="243" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0082" Name="%C%_D03_AlmMode" ParameterType="%AID%_PT-EcoAlmMode" Text="Min/Max-Alarm (Leistung / Durchfluss)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="244" BitOffset="0" /></Parameter>
@@ -89,10 +86,9 @@
       <Parameter Id="%AID%_P-%TT%%C%0098" Name="%C%_D04_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="306" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0099" Name="%C%_D04_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="307" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0100" Name="%C%_D04_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="311" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0101" Name="%C%_D04_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit / Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="313" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0101" Name="%C%_D04_BusMode" ParameterType="%AID%_PT-EcoIotBusMode" Text="Bus-Vorgabe (Zeit/Menge) &amp; Rest-KOs" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="313" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0102" Name="%C%_D04_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="314" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0103" Name="%C%_D04_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="315" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0104" Name="%C%_D04_EnTimer" ParameterType="%AID%_PT-EcoBool" Text="Bus-Vorgaben &amp; Restzeit/-menge KOs aktiv" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="317" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0105" Name="%C%_D04_EnMeas" ParameterType="%AID%_PT-EcoBool" Text="Messwerte &amp; Zählerstände einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="318" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0106" Name="%C%_D04_EnBatt" ParameterType="%AID%_PT-EcoBool" Text="Einzel-Batterie-/Gerätealarm einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="319" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0107" Name="%C%_D04_AlmMode" ParameterType="%AID%_PT-EcoAlmMode" Text="Min/Max-Alarm (Leistung / Durchfluss)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="320" BitOffset="0" /></Parameter>
@@ -112,10 +108,9 @@
       <Parameter Id="%AID%_P-%TT%%C%0123" Name="%C%_D05_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="382" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0124" Name="%C%_D05_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="383" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0125" Name="%C%_D05_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="387" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0126" Name="%C%_D05_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit / Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="389" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0126" Name="%C%_D05_BusMode" ParameterType="%AID%_PT-EcoIotBusMode" Text="Bus-Vorgabe (Zeit/Menge) &amp; Rest-KOs" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="389" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0127" Name="%C%_D05_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="390" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0128" Name="%C%_D05_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="391" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0129" Name="%C%_D05_EnTimer" ParameterType="%AID%_PT-EcoBool" Text="Bus-Vorgaben &amp; Restzeit/-menge KOs aktiv" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="393" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0130" Name="%C%_D05_EnMeas" ParameterType="%AID%_PT-EcoBool" Text="Messwerte &amp; Zählerstände einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="394" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0131" Name="%C%_D05_EnBatt" ParameterType="%AID%_PT-EcoBool" Text="Einzel-Batterie-/Gerätealarm einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="395" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0132" Name="%C%_D05_AlmMode" ParameterType="%AID%_PT-EcoAlmMode" Text="Min/Max-Alarm (Leistung / Durchfluss)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="396" BitOffset="0" /></Parameter>
@@ -135,10 +130,9 @@
       <Parameter Id="%AID%_P-%TT%%C%0148" Name="%C%_D06_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="458" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0149" Name="%C%_D06_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="459" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0150" Name="%C%_D06_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="463" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0151" Name="%C%_D06_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit / Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="465" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0151" Name="%C%_D06_BusMode" ParameterType="%AID%_PT-EcoIotBusMode" Text="Bus-Vorgabe (Zeit/Menge) &amp; Rest-KOs" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="465" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0152" Name="%C%_D06_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="466" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0153" Name="%C%_D06_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="467" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0154" Name="%C%_D06_EnTimer" ParameterType="%AID%_PT-EcoBool" Text="Bus-Vorgaben &amp; Restzeit/-menge KOs aktiv" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="469" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0155" Name="%C%_D06_EnMeas" ParameterType="%AID%_PT-EcoBool" Text="Messwerte &amp; Zählerstände einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="470" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0156" Name="%C%_D06_EnBatt" ParameterType="%AID%_PT-EcoBool" Text="Einzel-Batterie-/Gerätealarm einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="471" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0157" Name="%C%_D06_AlmMode" ParameterType="%AID%_PT-EcoAlmMode" Text="Min/Max-Alarm (Leistung / Durchfluss)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="472" BitOffset="0" /></Parameter>
@@ -158,10 +152,9 @@
       <Parameter Id="%AID%_P-%TT%%C%0173" Name="%C%_D07_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="534" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0174" Name="%C%_D07_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="535" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0175" Name="%C%_D07_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="539" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0176" Name="%C%_D07_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit / Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="541" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0176" Name="%C%_D07_BusMode" ParameterType="%AID%_PT-EcoIotBusMode" Text="Bus-Vorgabe (Zeit/Menge) &amp; Rest-KOs" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="541" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0177" Name="%C%_D07_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="542" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0178" Name="%C%_D07_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="543" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0179" Name="%C%_D07_EnTimer" ParameterType="%AID%_PT-EcoBool" Text="Bus-Vorgaben &amp; Restzeit/-menge KOs aktiv" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="545" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0180" Name="%C%_D07_EnMeas" ParameterType="%AID%_PT-EcoBool" Text="Messwerte &amp; Zählerstände einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="546" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0181" Name="%C%_D07_EnBatt" ParameterType="%AID%_PT-EcoBool" Text="Einzel-Batterie-/Gerätealarm einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="547" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0182" Name="%C%_D07_AlmMode" ParameterType="%AID%_PT-EcoAlmMode" Text="Min/Max-Alarm (Leistung / Durchfluss)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="548" BitOffset="0" /></Parameter>
@@ -181,10 +174,9 @@
       <Parameter Id="%AID%_P-%TT%%C%0198" Name="%C%_D08_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="610" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0199" Name="%C%_D08_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="611" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0200" Name="%C%_D08_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="615" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0201" Name="%C%_D08_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit / Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="617" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0201" Name="%C%_D08_BusMode" ParameterType="%AID%_PT-EcoIotBusMode" Text="Bus-Vorgabe (Zeit/Menge) &amp; Rest-KOs" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="617" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0202" Name="%C%_D08_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="618" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0203" Name="%C%_D08_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="619" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0204" Name="%C%_D08_EnTimer" ParameterType="%AID%_PT-EcoBool" Text="Bus-Vorgaben &amp; Restzeit/-menge KOs aktiv" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="621" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0205" Name="%C%_D08_EnMeas" ParameterType="%AID%_PT-EcoBool" Text="Messwerte &amp; Zählerstände einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="622" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0206" Name="%C%_D08_EnBatt" ParameterType="%AID%_PT-EcoBool" Text="Einzel-Batterie-/Gerätealarm einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="623" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0207" Name="%C%_D08_AlmMode" ParameterType="%AID%_PT-EcoAlmMode" Text="Min/Max-Alarm (Leistung / Durchfluss)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="624" BitOffset="0" /></Parameter>
@@ -204,10 +196,9 @@
       <Parameter Id="%AID%_P-%TT%%C%0223" Name="%C%_D09_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="686" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0224" Name="%C%_D09_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="687" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0225" Name="%C%_D09_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="691" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0226" Name="%C%_D09_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit / Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="693" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0226" Name="%C%_D09_BusMode" ParameterType="%AID%_PT-EcoIotBusMode" Text="Bus-Vorgabe (Zeit/Menge) &amp; Rest-KOs" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="693" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0227" Name="%C%_D09_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="694" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0228" Name="%C%_D09_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="695" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0229" Name="%C%_D09_EnTimer" ParameterType="%AID%_PT-EcoBool" Text="Bus-Vorgaben &amp; Restzeit/-menge KOs aktiv" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="697" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0230" Name="%C%_D09_EnMeas" ParameterType="%AID%_PT-EcoBool" Text="Messwerte &amp; Zählerstände einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="698" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0231" Name="%C%_D09_EnBatt" ParameterType="%AID%_PT-EcoBool" Text="Einzel-Batterie-/Gerätealarm einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="699" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0232" Name="%C%_D09_AlmMode" ParameterType="%AID%_PT-EcoAlmMode" Text="Min/Max-Alarm (Leistung / Durchfluss)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="700" BitOffset="0" /></Parameter>
@@ -227,10 +218,9 @@
       <Parameter Id="%AID%_P-%TT%%C%0248" Name="%C%_D10_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="762" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0249" Name="%C%_D10_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="763" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0250" Name="%C%_D10_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="767" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0251" Name="%C%_D10_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit / Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="769" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0251" Name="%C%_D10_BusMode" ParameterType="%AID%_PT-EcoIotBusMode" Text="Bus-Vorgabe (Zeit/Menge) &amp; Rest-KOs" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="769" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0252" Name="%C%_D10_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="770" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0253" Name="%C%_D10_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="771" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0254" Name="%C%_D10_EnTimer" ParameterType="%AID%_PT-EcoBool" Text="Bus-Vorgaben &amp; Restzeit/-menge KOs aktiv" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="773" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0255" Name="%C%_D10_EnMeas" ParameterType="%AID%_PT-EcoBool" Text="Messwerte &amp; Zählerstände einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="774" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0256" Name="%C%_D10_EnBatt" ParameterType="%AID%_PT-EcoBool" Text="Einzel-Batterie-/Gerätealarm einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="775" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0257" Name="%C%_D10_AlmMode" ParameterType="%AID%_PT-EcoAlmMode" Text="Min/Max-Alarm (Leistung / Durchfluss)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="776" BitOffset="0" /></Parameter>
@@ -250,10 +240,9 @@
       <Parameter Id="%AID%_P-%TT%%C%0273" Name="%C%_D11_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="838" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0274" Name="%C%_D11_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="839" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0275" Name="%C%_D11_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="843" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0276" Name="%C%_D11_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit / Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="845" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0276" Name="%C%_D11_BusMode" ParameterType="%AID%_PT-EcoIotBusMode" Text="Bus-Vorgabe (Zeit/Menge) &amp; Rest-KOs" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="845" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0277" Name="%C%_D11_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="846" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0278" Name="%C%_D11_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="847" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0279" Name="%C%_D11_EnTimer" ParameterType="%AID%_PT-EcoBool" Text="Bus-Vorgaben &amp; Restzeit/-menge KOs aktiv" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="849" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0280" Name="%C%_D11_EnMeas" ParameterType="%AID%_PT-EcoBool" Text="Messwerte &amp; Zählerstände einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="850" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0281" Name="%C%_D11_EnBatt" ParameterType="%AID%_PT-EcoBool" Text="Einzel-Batterie-/Gerätealarm einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="851" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0282" Name="%C%_D11_AlmMode" ParameterType="%AID%_PT-EcoAlmMode" Text="Min/Max-Alarm (Leistung / Durchfluss)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="852" BitOffset="0" /></Parameter>
@@ -273,10 +262,9 @@
       <Parameter Id="%AID%_P-%TT%%C%0298" Name="%C%_D12_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="914" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0299" Name="%C%_D12_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="915" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0300" Name="%C%_D12_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="919" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0301" Name="%C%_D12_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit / Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="921" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0301" Name="%C%_D12_BusMode" ParameterType="%AID%_PT-EcoIotBusMode" Text="Bus-Vorgabe (Zeit/Menge) &amp; Rest-KOs" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="921" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0302" Name="%C%_D12_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="922" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0303" Name="%C%_D12_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="923" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0304" Name="%C%_D12_EnTimer" ParameterType="%AID%_PT-EcoBool" Text="Bus-Vorgaben &amp; Restzeit/-menge KOs aktiv" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="925" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0305" Name="%C%_D12_EnMeas" ParameterType="%AID%_PT-EcoBool" Text="Messwerte &amp; Zählerstände einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="926" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0306" Name="%C%_D12_EnBatt" ParameterType="%AID%_PT-EcoBool" Text="Einzel-Batterie-/Gerätealarm einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="927" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0307" Name="%C%_D12_AlmMode" ParameterType="%AID%_PT-EcoAlmMode" Text="Min/Max-Alarm (Leistung / Durchfluss)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="928" BitOffset="0" /></Parameter>
@@ -296,10 +284,9 @@
       <Parameter Id="%AID%_P-%TT%%C%0323" Name="%C%_D13_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="990" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0324" Name="%C%_D13_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="991" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0325" Name="%C%_D13_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="995" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0326" Name="%C%_D13_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit / Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="997" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0326" Name="%C%_D13_BusMode" ParameterType="%AID%_PT-EcoIotBusMode" Text="Bus-Vorgabe (Zeit/Menge) &amp; Rest-KOs" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="997" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0327" Name="%C%_D13_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="998" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0328" Name="%C%_D13_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="999" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0329" Name="%C%_D13_EnTimer" ParameterType="%AID%_PT-EcoBool" Text="Bus-Vorgaben &amp; Restzeit/-menge KOs aktiv" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1001" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0330" Name="%C%_D13_EnMeas" ParameterType="%AID%_PT-EcoBool" Text="Messwerte &amp; Zählerstände einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1002" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0331" Name="%C%_D13_EnBatt" ParameterType="%AID%_PT-EcoBool" Text="Einzel-Batterie-/Gerätealarm einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1003" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0332" Name="%C%_D13_AlmMode" ParameterType="%AID%_PT-EcoAlmMode" Text="Min/Max-Alarm (Leistung / Durchfluss)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1004" BitOffset="0" /></Parameter>
@@ -319,10 +306,9 @@
       <Parameter Id="%AID%_P-%TT%%C%0348" Name="%C%_D14_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1066" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0349" Name="%C%_D14_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1067" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0350" Name="%C%_D14_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1071" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0351" Name="%C%_D14_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit / Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1073" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0351" Name="%C%_D14_BusMode" ParameterType="%AID%_PT-EcoIotBusMode" Text="Bus-Vorgabe (Zeit/Menge) &amp; Rest-KOs" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1073" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0352" Name="%C%_D14_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1074" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0353" Name="%C%_D14_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1075" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0354" Name="%C%_D14_EnTimer" ParameterType="%AID%_PT-EcoBool" Text="Bus-Vorgaben &amp; Restzeit/-menge KOs aktiv" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1077" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0355" Name="%C%_D14_EnMeas" ParameterType="%AID%_PT-EcoBool" Text="Messwerte &amp; Zählerstände einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1078" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0356" Name="%C%_D14_EnBatt" ParameterType="%AID%_PT-EcoBool" Text="Einzel-Batterie-/Gerätealarm einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1079" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0357" Name="%C%_D14_AlmMode" ParameterType="%AID%_PT-EcoAlmMode" Text="Min/Max-Alarm (Leistung / Durchfluss)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1080" BitOffset="0" /></Parameter>
@@ -342,10 +328,9 @@
       <Parameter Id="%AID%_P-%TT%%C%0373" Name="%C%_D15_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1142" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0374" Name="%C%_D15_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1143" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0375" Name="%C%_D15_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1147" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0376" Name="%C%_D15_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit / Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1149" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0376" Name="%C%_D15_BusMode" ParameterType="%AID%_PT-EcoIotBusMode" Text="Bus-Vorgabe (Zeit/Menge) &amp; Rest-KOs" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1149" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0377" Name="%C%_D15_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1150" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0378" Name="%C%_D15_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1151" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0379" Name="%C%_D15_EnTimer" ParameterType="%AID%_PT-EcoBool" Text="Bus-Vorgaben &amp; Restzeit/-menge KOs aktiv" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1153" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0380" Name="%C%_D15_EnMeas" ParameterType="%AID%_PT-EcoBool" Text="Messwerte &amp; Zählerstände einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1154" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0381" Name="%C%_D15_EnBatt" ParameterType="%AID%_PT-EcoBool" Text="Einzel-Batterie-/Gerätealarm einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1155" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0382" Name="%C%_D15_AlmMode" ParameterType="%AID%_PT-EcoAlmMode" Text="Min/Max-Alarm (Leistung / Durchfluss)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1156" BitOffset="0" /></Parameter>
@@ -365,10 +350,9 @@
       <Parameter Id="%AID%_P-%TT%%C%0398" Name="%C%_D16_LimMode" ParameterType="%AID%_PT-EcoIotLimitMode" Text="Standard-Begrenzung bei EIN" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1218" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0399" Name="%C%_D16_LimSec" ParameterType="%AID%_PT-EcoIotLimitSec" Text="Standard-Laufzeit" Value="900"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1219" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0400" Name="%C%_D16_LimLit" ParameterType="%AID%_PT-EcoIotLimitLit" Text="Standard-Wassermenge" Value="100"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1223" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0401" Name="%C%_D16_BusAct" ParameterType="%AID%_PT-EcoIotBusAct" Text="Verhalten bei Bus-Vorgabe (Zeit / Menge)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1225" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0401" Name="%C%_D16_BusMode" ParameterType="%AID%_PT-EcoIotBusMode" Text="Bus-Vorgabe (Zeit/Menge) &amp; Rest-KOs" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1225" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0402" Name="%C%_D16_TempUnit" ParameterType="%AID%_PT-EcoIotTempUnit" Text="Einheit Wassertemperatur" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1226" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0403" Name="%C%_D16_MeasCyc" ParameterType="%AID%_PT-EcoCycle" Text="Messwerte zyklisch senden" Value="60"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1227" BitOffset="0" /></Parameter>
-      <Parameter Id="%AID%_P-%TT%%C%0404" Name="%C%_D16_EnTimer" ParameterType="%AID%_PT-EcoBool" Text="Bus-Vorgaben &amp; Restzeit/-menge KOs aktiv" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1229" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0405" Name="%C%_D16_EnMeas" ParameterType="%AID%_PT-EcoBool" Text="Messwerte &amp; Zählerstände einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1230" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0406" Name="%C%_D16_EnBatt" ParameterType="%AID%_PT-EcoBool" Text="Einzel-Batterie-/Gerätealarm einblenden" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1231" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0407" Name="%C%_D16_AlmMode" ParameterType="%AID%_PT-EcoAlmMode" Text="Min/Max-Alarm (Leistung / Durchfluss)" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1232" BitOffset="0" /></Parameter>
@@ -402,7 +386,6 @@
       <ParameterRef Id="%AID%_P-%TT%%C%0026_R-%TT%%C%002601" RefId="%AID%_P-%TT%%C%0026" />
       <ParameterRef Id="%AID%_P-%TT%%C%0027_R-%TT%%C%002701" RefId="%AID%_P-%TT%%C%0027" />
       <ParameterRef Id="%AID%_P-%TT%%C%0028_R-%TT%%C%002801" RefId="%AID%_P-%TT%%C%0028" SuffixText="s" />
-      <ParameterRef Id="%AID%_P-%TT%%C%0029_R-%TT%%C%002901" RefId="%AID%_P-%TT%%C%0029" />
       <ParameterRef Id="%AID%_P-%TT%%C%0030_R-%TT%%C%003001" RefId="%AID%_P-%TT%%C%0030" />
       <ParameterRef Id="%AID%_P-%TT%%C%0031_R-%TT%%C%003101" RefId="%AID%_P-%TT%%C%0031" />
       <ParameterRef Id="%AID%_P-%TT%%C%0032_R-%TT%%C%003201" RefId="%AID%_P-%TT%%C%0032" />
@@ -425,7 +408,6 @@
       <ParameterRef Id="%AID%_P-%TT%%C%0051_R-%TT%%C%005101" RefId="%AID%_P-%TT%%C%0051" />
       <ParameterRef Id="%AID%_P-%TT%%C%0052_R-%TT%%C%005201" RefId="%AID%_P-%TT%%C%0052" />
       <ParameterRef Id="%AID%_P-%TT%%C%0053_R-%TT%%C%005301" RefId="%AID%_P-%TT%%C%0053" SuffixText="s" />
-      <ParameterRef Id="%AID%_P-%TT%%C%0054_R-%TT%%C%005401" RefId="%AID%_P-%TT%%C%0054" />
       <ParameterRef Id="%AID%_P-%TT%%C%0055_R-%TT%%C%005501" RefId="%AID%_P-%TT%%C%0055" />
       <ParameterRef Id="%AID%_P-%TT%%C%0056_R-%TT%%C%005601" RefId="%AID%_P-%TT%%C%0056" />
       <ParameterRef Id="%AID%_P-%TT%%C%0057_R-%TT%%C%005701" RefId="%AID%_P-%TT%%C%0057" />
@@ -448,7 +430,6 @@
       <ParameterRef Id="%AID%_P-%TT%%C%0076_R-%TT%%C%007601" RefId="%AID%_P-%TT%%C%0076" />
       <ParameterRef Id="%AID%_P-%TT%%C%0077_R-%TT%%C%007701" RefId="%AID%_P-%TT%%C%0077" />
       <ParameterRef Id="%AID%_P-%TT%%C%0078_R-%TT%%C%007801" RefId="%AID%_P-%TT%%C%0078" SuffixText="s" />
-      <ParameterRef Id="%AID%_P-%TT%%C%0079_R-%TT%%C%007901" RefId="%AID%_P-%TT%%C%0079" />
       <ParameterRef Id="%AID%_P-%TT%%C%0080_R-%TT%%C%008001" RefId="%AID%_P-%TT%%C%0080" />
       <ParameterRef Id="%AID%_P-%TT%%C%0081_R-%TT%%C%008101" RefId="%AID%_P-%TT%%C%0081" />
       <ParameterRef Id="%AID%_P-%TT%%C%0082_R-%TT%%C%008201" RefId="%AID%_P-%TT%%C%0082" />
@@ -471,7 +452,6 @@
       <ParameterRef Id="%AID%_P-%TT%%C%0101_R-%TT%%C%010101" RefId="%AID%_P-%TT%%C%0101" />
       <ParameterRef Id="%AID%_P-%TT%%C%0102_R-%TT%%C%010201" RefId="%AID%_P-%TT%%C%0102" />
       <ParameterRef Id="%AID%_P-%TT%%C%0103_R-%TT%%C%010301" RefId="%AID%_P-%TT%%C%0103" SuffixText="s" />
-      <ParameterRef Id="%AID%_P-%TT%%C%0104_R-%TT%%C%010401" RefId="%AID%_P-%TT%%C%0104" />
       <ParameterRef Id="%AID%_P-%TT%%C%0105_R-%TT%%C%010501" RefId="%AID%_P-%TT%%C%0105" />
       <ParameterRef Id="%AID%_P-%TT%%C%0106_R-%TT%%C%010601" RefId="%AID%_P-%TT%%C%0106" />
       <ParameterRef Id="%AID%_P-%TT%%C%0107_R-%TT%%C%010701" RefId="%AID%_P-%TT%%C%0107" />
@@ -494,7 +474,6 @@
       <ParameterRef Id="%AID%_P-%TT%%C%0126_R-%TT%%C%012601" RefId="%AID%_P-%TT%%C%0126" />
       <ParameterRef Id="%AID%_P-%TT%%C%0127_R-%TT%%C%012701" RefId="%AID%_P-%TT%%C%0127" />
       <ParameterRef Id="%AID%_P-%TT%%C%0128_R-%TT%%C%012801" RefId="%AID%_P-%TT%%C%0128" SuffixText="s" />
-      <ParameterRef Id="%AID%_P-%TT%%C%0129_R-%TT%%C%012901" RefId="%AID%_P-%TT%%C%0129" />
       <ParameterRef Id="%AID%_P-%TT%%C%0130_R-%TT%%C%013001" RefId="%AID%_P-%TT%%C%0130" />
       <ParameterRef Id="%AID%_P-%TT%%C%0131_R-%TT%%C%013101" RefId="%AID%_P-%TT%%C%0131" />
       <ParameterRef Id="%AID%_P-%TT%%C%0132_R-%TT%%C%013201" RefId="%AID%_P-%TT%%C%0132" />
@@ -517,7 +496,6 @@
       <ParameterRef Id="%AID%_P-%TT%%C%0151_R-%TT%%C%015101" RefId="%AID%_P-%TT%%C%0151" />
       <ParameterRef Id="%AID%_P-%TT%%C%0152_R-%TT%%C%015201" RefId="%AID%_P-%TT%%C%0152" />
       <ParameterRef Id="%AID%_P-%TT%%C%0153_R-%TT%%C%015301" RefId="%AID%_P-%TT%%C%0153" SuffixText="s" />
-      <ParameterRef Id="%AID%_P-%TT%%C%0154_R-%TT%%C%015401" RefId="%AID%_P-%TT%%C%0154" />
       <ParameterRef Id="%AID%_P-%TT%%C%0155_R-%TT%%C%015501" RefId="%AID%_P-%TT%%C%0155" />
       <ParameterRef Id="%AID%_P-%TT%%C%0156_R-%TT%%C%015601" RefId="%AID%_P-%TT%%C%0156" />
       <ParameterRef Id="%AID%_P-%TT%%C%0157_R-%TT%%C%015701" RefId="%AID%_P-%TT%%C%0157" />
@@ -540,7 +518,6 @@
       <ParameterRef Id="%AID%_P-%TT%%C%0176_R-%TT%%C%017601" RefId="%AID%_P-%TT%%C%0176" />
       <ParameterRef Id="%AID%_P-%TT%%C%0177_R-%TT%%C%017701" RefId="%AID%_P-%TT%%C%0177" />
       <ParameterRef Id="%AID%_P-%TT%%C%0178_R-%TT%%C%017801" RefId="%AID%_P-%TT%%C%0178" SuffixText="s" />
-      <ParameterRef Id="%AID%_P-%TT%%C%0179_R-%TT%%C%017901" RefId="%AID%_P-%TT%%C%0179" />
       <ParameterRef Id="%AID%_P-%TT%%C%0180_R-%TT%%C%018001" RefId="%AID%_P-%TT%%C%0180" />
       <ParameterRef Id="%AID%_P-%TT%%C%0181_R-%TT%%C%018101" RefId="%AID%_P-%TT%%C%0181" />
       <ParameterRef Id="%AID%_P-%TT%%C%0182_R-%TT%%C%018201" RefId="%AID%_P-%TT%%C%0182" />
@@ -563,7 +540,6 @@
       <ParameterRef Id="%AID%_P-%TT%%C%0201_R-%TT%%C%020101" RefId="%AID%_P-%TT%%C%0201" />
       <ParameterRef Id="%AID%_P-%TT%%C%0202_R-%TT%%C%020201" RefId="%AID%_P-%TT%%C%0202" />
       <ParameterRef Id="%AID%_P-%TT%%C%0203_R-%TT%%C%020301" RefId="%AID%_P-%TT%%C%0203" SuffixText="s" />
-      <ParameterRef Id="%AID%_P-%TT%%C%0204_R-%TT%%C%020401" RefId="%AID%_P-%TT%%C%0204" />
       <ParameterRef Id="%AID%_P-%TT%%C%0205_R-%TT%%C%020501" RefId="%AID%_P-%TT%%C%0205" />
       <ParameterRef Id="%AID%_P-%TT%%C%0206_R-%TT%%C%020601" RefId="%AID%_P-%TT%%C%0206" />
       <ParameterRef Id="%AID%_P-%TT%%C%0207_R-%TT%%C%020701" RefId="%AID%_P-%TT%%C%0207" />
@@ -586,7 +562,6 @@
       <ParameterRef Id="%AID%_P-%TT%%C%0226_R-%TT%%C%022601" RefId="%AID%_P-%TT%%C%0226" />
       <ParameterRef Id="%AID%_P-%TT%%C%0227_R-%TT%%C%022701" RefId="%AID%_P-%TT%%C%0227" />
       <ParameterRef Id="%AID%_P-%TT%%C%0228_R-%TT%%C%022801" RefId="%AID%_P-%TT%%C%0228" SuffixText="s" />
-      <ParameterRef Id="%AID%_P-%TT%%C%0229_R-%TT%%C%022901" RefId="%AID%_P-%TT%%C%0229" />
       <ParameterRef Id="%AID%_P-%TT%%C%0230_R-%TT%%C%023001" RefId="%AID%_P-%TT%%C%0230" />
       <ParameterRef Id="%AID%_P-%TT%%C%0231_R-%TT%%C%023101" RefId="%AID%_P-%TT%%C%0231" />
       <ParameterRef Id="%AID%_P-%TT%%C%0232_R-%TT%%C%023201" RefId="%AID%_P-%TT%%C%0232" />
@@ -609,7 +584,6 @@
       <ParameterRef Id="%AID%_P-%TT%%C%0251_R-%TT%%C%025101" RefId="%AID%_P-%TT%%C%0251" />
       <ParameterRef Id="%AID%_P-%TT%%C%0252_R-%TT%%C%025201" RefId="%AID%_P-%TT%%C%0252" />
       <ParameterRef Id="%AID%_P-%TT%%C%0253_R-%TT%%C%025301" RefId="%AID%_P-%TT%%C%0253" SuffixText="s" />
-      <ParameterRef Id="%AID%_P-%TT%%C%0254_R-%TT%%C%025401" RefId="%AID%_P-%TT%%C%0254" />
       <ParameterRef Id="%AID%_P-%TT%%C%0255_R-%TT%%C%025501" RefId="%AID%_P-%TT%%C%0255" />
       <ParameterRef Id="%AID%_P-%TT%%C%0256_R-%TT%%C%025601" RefId="%AID%_P-%TT%%C%0256" />
       <ParameterRef Id="%AID%_P-%TT%%C%0257_R-%TT%%C%025701" RefId="%AID%_P-%TT%%C%0257" />
@@ -632,7 +606,6 @@
       <ParameterRef Id="%AID%_P-%TT%%C%0276_R-%TT%%C%027601" RefId="%AID%_P-%TT%%C%0276" />
       <ParameterRef Id="%AID%_P-%TT%%C%0277_R-%TT%%C%027701" RefId="%AID%_P-%TT%%C%0277" />
       <ParameterRef Id="%AID%_P-%TT%%C%0278_R-%TT%%C%027801" RefId="%AID%_P-%TT%%C%0278" SuffixText="s" />
-      <ParameterRef Id="%AID%_P-%TT%%C%0279_R-%TT%%C%027901" RefId="%AID%_P-%TT%%C%0279" />
       <ParameterRef Id="%AID%_P-%TT%%C%0280_R-%TT%%C%028001" RefId="%AID%_P-%TT%%C%0280" />
       <ParameterRef Id="%AID%_P-%TT%%C%0281_R-%TT%%C%028101" RefId="%AID%_P-%TT%%C%0281" />
       <ParameterRef Id="%AID%_P-%TT%%C%0282_R-%TT%%C%028201" RefId="%AID%_P-%TT%%C%0282" />
@@ -655,7 +628,6 @@
       <ParameterRef Id="%AID%_P-%TT%%C%0301_R-%TT%%C%030101" RefId="%AID%_P-%TT%%C%0301" />
       <ParameterRef Id="%AID%_P-%TT%%C%0302_R-%TT%%C%030201" RefId="%AID%_P-%TT%%C%0302" />
       <ParameterRef Id="%AID%_P-%TT%%C%0303_R-%TT%%C%030301" RefId="%AID%_P-%TT%%C%0303" SuffixText="s" />
-      <ParameterRef Id="%AID%_P-%TT%%C%0304_R-%TT%%C%030401" RefId="%AID%_P-%TT%%C%0304" />
       <ParameterRef Id="%AID%_P-%TT%%C%0305_R-%TT%%C%030501" RefId="%AID%_P-%TT%%C%0305" />
       <ParameterRef Id="%AID%_P-%TT%%C%0306_R-%TT%%C%030601" RefId="%AID%_P-%TT%%C%0306" />
       <ParameterRef Id="%AID%_P-%TT%%C%0307_R-%TT%%C%030701" RefId="%AID%_P-%TT%%C%0307" />
@@ -678,7 +650,6 @@
       <ParameterRef Id="%AID%_P-%TT%%C%0326_R-%TT%%C%032601" RefId="%AID%_P-%TT%%C%0326" />
       <ParameterRef Id="%AID%_P-%TT%%C%0327_R-%TT%%C%032701" RefId="%AID%_P-%TT%%C%0327" />
       <ParameterRef Id="%AID%_P-%TT%%C%0328_R-%TT%%C%032801" RefId="%AID%_P-%TT%%C%0328" SuffixText="s" />
-      <ParameterRef Id="%AID%_P-%TT%%C%0329_R-%TT%%C%032901" RefId="%AID%_P-%TT%%C%0329" />
       <ParameterRef Id="%AID%_P-%TT%%C%0330_R-%TT%%C%033001" RefId="%AID%_P-%TT%%C%0330" />
       <ParameterRef Id="%AID%_P-%TT%%C%0331_R-%TT%%C%033101" RefId="%AID%_P-%TT%%C%0331" />
       <ParameterRef Id="%AID%_P-%TT%%C%0332_R-%TT%%C%033201" RefId="%AID%_P-%TT%%C%0332" />
@@ -701,7 +672,6 @@
       <ParameterRef Id="%AID%_P-%TT%%C%0351_R-%TT%%C%035101" RefId="%AID%_P-%TT%%C%0351" />
       <ParameterRef Id="%AID%_P-%TT%%C%0352_R-%TT%%C%035201" RefId="%AID%_P-%TT%%C%0352" />
       <ParameterRef Id="%AID%_P-%TT%%C%0353_R-%TT%%C%035301" RefId="%AID%_P-%TT%%C%0353" SuffixText="s" />
-      <ParameterRef Id="%AID%_P-%TT%%C%0354_R-%TT%%C%035401" RefId="%AID%_P-%TT%%C%0354" />
       <ParameterRef Id="%AID%_P-%TT%%C%0355_R-%TT%%C%035501" RefId="%AID%_P-%TT%%C%0355" />
       <ParameterRef Id="%AID%_P-%TT%%C%0356_R-%TT%%C%035601" RefId="%AID%_P-%TT%%C%0356" />
       <ParameterRef Id="%AID%_P-%TT%%C%0357_R-%TT%%C%035701" RefId="%AID%_P-%TT%%C%0357" />
@@ -724,7 +694,6 @@
       <ParameterRef Id="%AID%_P-%TT%%C%0376_R-%TT%%C%037601" RefId="%AID%_P-%TT%%C%0376" />
       <ParameterRef Id="%AID%_P-%TT%%C%0377_R-%TT%%C%037701" RefId="%AID%_P-%TT%%C%0377" />
       <ParameterRef Id="%AID%_P-%TT%%C%0378_R-%TT%%C%037801" RefId="%AID%_P-%TT%%C%0378" SuffixText="s" />
-      <ParameterRef Id="%AID%_P-%TT%%C%0379_R-%TT%%C%037901" RefId="%AID%_P-%TT%%C%0379" />
       <ParameterRef Id="%AID%_P-%TT%%C%0380_R-%TT%%C%038001" RefId="%AID%_P-%TT%%C%0380" />
       <ParameterRef Id="%AID%_P-%TT%%C%0381_R-%TT%%C%038101" RefId="%AID%_P-%TT%%C%0381" />
       <ParameterRef Id="%AID%_P-%TT%%C%0382_R-%TT%%C%038201" RefId="%AID%_P-%TT%%C%0382" />
@@ -747,7 +716,6 @@
       <ParameterRef Id="%AID%_P-%TT%%C%0401_R-%TT%%C%040101" RefId="%AID%_P-%TT%%C%0401" />
       <ParameterRef Id="%AID%_P-%TT%%C%0402_R-%TT%%C%040201" RefId="%AID%_P-%TT%%C%0402" />
       <ParameterRef Id="%AID%_P-%TT%%C%0403_R-%TT%%C%040301" RefId="%AID%_P-%TT%%C%0403" SuffixText="s" />
-      <ParameterRef Id="%AID%_P-%TT%%C%0404_R-%TT%%C%040401" RefId="%AID%_P-%TT%%C%0404" />
       <ParameterRef Id="%AID%_P-%TT%%C%0405_R-%TT%%C%040501" RefId="%AID%_P-%TT%%C%0405" />
       <ParameterRef Id="%AID%_P-%TT%%C%0406_R-%TT%%C%040601" RefId="%AID%_P-%TT%%C%0406" />
       <ParameterRef Id="%AID%_P-%TT%%C%0407_R-%TT%%C%040701" RefId="%AID%_P-%TT%%C%0407" />

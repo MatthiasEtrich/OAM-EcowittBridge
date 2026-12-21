@@ -277,6 +277,9 @@ constexpr EcoClimatePair ECO_CLIMATE_PAIRS[] = {
     {"wh31_8", "temp8f", "humidity8", "wh31_8_dewpoint", "wh31_8_abshum", "wh31_8_vpd", 1, 29},
 };
 
+constexpr uint8_t  ECO_SUB_CH_PER_GW    = 3;
+constexpr uint32_t ECO_BYTES_PER_SUB_CH = 6317;
+
 inline const EcoSlotInfo* getEcoSlots() {
     static const EcoSlotInfo slots[] = {
         {80, ECO80_KoOffset, ECO80_ParamBlockOffset, 667, 4951},

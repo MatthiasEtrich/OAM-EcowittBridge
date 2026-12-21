@@ -126,14 +126,14 @@
     share="../lib/OFM-EcowittBridge/src/EcowittBridge_81.share.xml"
     template="../lib/OFM-EcowittBridge/src/EcowittBridge_81.templ.xml"
     NumChannels="4"
-    KoOffset="5000"
+    KoOffset="4000"
     KoSingleOffset="1000" />
   <op:define prefix="ECO82"
     ModuleType="82"
     share="../lib/OFM-EcowittBridge/src/EcowittBridge_82.share.xml"
     template="../lib/OFM-EcowittBridge/src/EcowittBridge_82.templ.xml"
     NumChannels="4"
-    KoOffset="9000"
+    KoOffset="7000"
     KoSingleOffset="1000" />
   <op:define prefix="ECO85"
     ModuleType="85"
@@ -141,7 +141,7 @@
     template="../lib/OFM-EcowittBridge/src/EcowittBridge_85.templ.xml"
     NumChannels="8"
     KoOffset="13000"
-    KoSingleOffset="200" />
+    KoSingleOffset="300" />
 
   <generate />
 </KNX>

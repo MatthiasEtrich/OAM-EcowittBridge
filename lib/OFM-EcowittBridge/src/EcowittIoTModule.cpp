@@ -276,7 +276,7 @@ void EcowittIoTModule::processInputKo(GroupObject& ko)
             dSt.busTimeSec = sec;
             if (sec > 0)
                 dSt.busLit = 0; // Zeitvorgabe hat Vorrang vor älterer Mengenvorgabe
-            if (dCfg->busActMode == 1 && sec > 0)
+            if (dCfg->busActMode == 2 && sec > 0)
                 enqueueDeviceStart(gwIdx, devIdx);
             break;
         }
@@ -288,7 +288,7 @@ void EcowittIoTModule::processInputKo(GroupObject& ko)
                 dSt.busLit = lit;
                 if (lit > 0)
                     dSt.busTimeSec = 0;
-                if (dCfg->busActMode == 1 && lit > 0)
+                if (dCfg->busActMode == 2 && lit > 0)
                     enqueueDeviceStart(gwIdx, devIdx);
             }
             break;
