@@ -14,12 +14,10 @@
 
   <op:config name="%LOG_VerifyVersion%" value="4.5" />
   <op:config name="%LOG_EnableSave%" value="1" />
-  <op:config name="%LOG_NumChannels%" value="99" />
   <op:config name="%LOG_NumChannelsDefault%" value="20" />
 
   <op:config name="%ECO_ApplicationVersion_Dev%" value="0.0.0" />
   <op:config name="%ECO_ApplicationVersion%" value="0.0.0" />
-  <op:config name="%ECO_NumChannelsDefault%" value="4" />
 
 </KNX>
 <!-- this is an example for a config file, in productive use -->
