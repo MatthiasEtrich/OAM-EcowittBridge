@@ -133,36 +133,6 @@ void EcowittEvaluator::handleParamKo(uint8_t gwIdx,
     }
 }
 
-/*
-void EcowittEvaluator::sendValueToKnx(uint16_t koNum, EcoDptType dptType, float value)
-{
-    GroupObject& ko = knx.getGroupObject(koNum);
-    switch (dptType)
-    {
-        case ECO_DPT_1:
-            ko.value(value >= 0.5f, DPT_Alarm);
-            break;
-        case ECO_DPT_5:
-            ko.value(static_cast<uint8_t>(constrain(value, 0.0f, 255.0f)), DPT_Value_1_Ucount);
-            break;
-        case ECO_DPT_12:
-            ko.value(static_cast<uint32_t>(max(0.0f, value)), DPT_Value_4_Ucount);
-            break;
-        case ECO_DPT_14:
-            ko.value(value, DPT_Value_Electric_Current); // 4-Byte IEEE-754 Float (DPT 14.xxx)
-            break;
-        case ECO_DPT_9:
-        default:
-            ko.value(value, DPT_Value_Temp); // 2-Byte Float (DPT 9.xxx)
-            break;
-    }
-}
-
-void EcowittEvaluator::sendAlarmToKnx(uint16_t koNum, bool active)
-{
-    knx.getGroupObject(koNum).value(active, DPT_Alarm);
-}
-*/
 // Nun mit Queue
 void EcowittEvaluator::sendValueToKnx(uint16_t koNum, EcoDptType dptType, float value)
 {
@@ -211,17 +181,6 @@ void EcowittEvaluator::processValue(uint8_t gwIdx,
     state.currentValue = value;
     state.lastRxMs     = nowMs;
     state.hasValue     = true;
-
-    // 1. Falls ein Sensor-Timeout aktiv war -> sofort Entwarnung senden
-    if (state.timeoutActive)
-    {
-        state.timeoutActive = false;
-        if (cfg.timeoutMin > 0)
-        {
-            if (!muteKnx)
-                sendAlarmToKnx(getKoNumber(entry.slotIdx, gwIdx, entry.relBaseKo, KO_TIMEOUT), false);
-        }
-    }
 
     // 2. Messwert auf den Bus senden? (sendMode: 0=Aus, 1=Zyklisch, 2=Änderung, 3=Beides, 4=nur hören)
     if (cfg.sendMode == 4)
@@ -322,16 +281,16 @@ void EcowittEvaluator::processLoop(uint8_t gwIdx,
     }
 
     // 2. Sensor-Ausfall-Überwachung (Timeout in Minuten)
-    if (cfg.timeoutMin > 0 && !state.timeoutActive)
-    {
-        uint32_t timeoutMs = static_cast<uint32_t>(cfg.timeoutMin) * 60000UL;
-        if (nowMs - state.lastRxMs >= timeoutMs)
-        {
-            state.timeoutActive = true;
-            if (!muteKnx)
-                sendAlarmToKnx(getKoNumber(entry.slotIdx, gwIdx, entry.relBaseKo, KO_TIMEOUT), true);
-        }
-    }
+//    if (cfg.timeoutMin > 0 && !state.timeoutActive)
+//    {
+//        uint32_t timeoutMs = static_cast<uint32_t>(cfg.timeoutMin) * 60000UL;
+//        if (nowMs - state.lastRxMs >= timeoutMs)
+//        {
+//            state.timeoutActive = true;
+//            if (!muteKnx)
+//                sendAlarmToKnx(getKoNumber(entry.slotIdx, gwIdx, entry.relBaseKo, KO_TIMEOUT), true);
+//        }
+//    }
     
     // 3. Verzögerungstimer & zyklisches Senden der Schwellwerte (Modus 2)
     if (cfg.funcMode == 2)

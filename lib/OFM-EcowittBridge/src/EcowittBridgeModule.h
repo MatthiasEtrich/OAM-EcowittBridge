@@ -66,6 +66,7 @@ class EcowittBridgeModule : public OpenKNX::Module
     void        forwardPayload(uint8_t gwIdx, const String& rawBody);
     void        parseAndDispatchPayload(uint8_t gwIdx, const String& body, uint32_t nowMs);
     int         findSensorIndex(const char* key) const;
+    void        markDeviceSeen(uint8_t gwIdx, uint16_t dIdx, uint32_t nowMs);
     void        handleBatteryKey(uint8_t gwIdx, const char* keyStr, float bVal);
     bool        isEcowittBatteryKey(const char* key);
     bool        evaluateBatteryLow(const char* key, float val);

@@ -1,8 +1,5 @@
-# Grenzwert-, Gradienten-, Batterie- & Störungsalarme
+# Grenzwert-, Gradienten-, Batterie- & Ausfall-Alarme
 
-Im Modus **Grenzwert- & Gradienten-Alarme** stehen pro Messwert bis zu 4 eigene 1-Bit-Alarmobjekte (`DPST-1-5`) bereit:
-
-* **Min- / Max-Alarm:** Schaltet auf `1` bei Unter- bzw. Überschreitung des Grenzwerts und erst nach Rückkehr um die eingestellte **Hysterese** wieder auf `0`. Die Grenzwerte können optional über eigene Bus-Objekte (`Vorgabe`) im Betrieb angepasst werden.
-* **Gradienten-Alarm:** Überwacht die Änderungsgeschwindigkeit (Anstieg `+` oder Abfall `-`) innerhalb des definierten Zeitfensters in Minuten. Auch die Änderungs-Schwelle ist optional über den Bus anpassbar.
-* **Sensor-Ausfall Timeout:** Sendet `1`, falls ein einzelner Funksensor über die eingestellte Zeit in Minuten keine neuen Werte mehr im Gateway-Paket liefert.
-* **Batterie-Überwachung:** Überwacht wahlweise pro Sensor (`+8`) und/oder als Gateway-Sammelalarm (inkl. optionaler 14-Byte-Klartextmeldung) die Batteriespannung bzw. den WS90-Goldcap.
+* **Geräte-Überwachung (Batterie & Ausfall-Timeout):** Batterie-Status und Funk-Ausfall-Timeout werden einmalig pro physischem Sensor bzw. Sensor-Array überwacht (inkl. WS90-Goldcap und optionalem Gateway-Sammel-Batteriealarm samt 14-Byte-Klartextmeldung).
+* **Min / Max-Alarm:** Schaltet bei Unter- oder Überschreitung des Grenzwerts auf `1` und kehrt erst nach Erholung um die eingestellte **Hysterese** auf `0` zurück. Die Grenzwerte sind optional im laufenden Betrieb über eigene Bus-Vorgabe-KOs anpassbar.
+* **Gradienten-Alarm:** Überwacht die Änderungsgeschwindigkeit (Anstieg `+` oder Abfall `-`) innerhalb des definierten Zeitfensters in Minuten. Änderungsschwelle und Zeitfenster sind ebenfalls optional über den Bus anpassbar.

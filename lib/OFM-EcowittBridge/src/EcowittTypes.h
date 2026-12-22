@@ -24,44 +24,71 @@ struct EcoLockConfig
     uint8_t onUnlockAct;  // +2: 0=Aktuellen SW senden, 1=Unverändert, 2=Aus(0), 3=Ein(1)
 };
 
+#pragma pack(push, 1)
 struct EcoSensorConfig
 {
-    uint8_t            sendMode;      // +0
-    uint32_t           cycleSec;      // +1
-    float              absChange;     // +5
-    uint8_t            relChange;     // +9
-    uint8_t            almMode;       // +10
-    float              minVal;        // +11
-    float              maxVal;        // +15
-    float              hystVal;       // +19
-    uint8_t            rateMode;      // +23
-    float              rateThr;       // +24
-    uint16_t           rateWinMin;    // +28
-    uint16_t           timeoutMin;    // +30
-    uint8_t            funcMode;      // +32: 0=Aus, 1=Alarme, 2=2 Schwellwerte
-    EcoThresholdConfig sw1;           // +33 .. +48 (16 Bytes)
-    EcoThresholdConfig sw2;           // +49 .. +64 (16 Bytes)
-    EcoLockConfig sw1Lock;            // +65 .. +67
-    EcoLockConfig sw2Lock;            // +68 .. +70
-    uint8_t            emaEnabled;    // +71: 0=Aus, 1=Aktiv
-    uint8_t            emaSamples;    // +72: N Messwerte (2..100)
-    uint16_t           emaCycleSec;   // +73: Zykluszeit EMA (0=bei Änderung)
-    uint8_t            avgMode;       // +75: 0=Aus, 1=Laufend, 2=Intervall-Ende
-    uint16_t           avgWinMin;     // +76: Zeitfenster in Minuten
-    uint16_t           avgCycleSec;   // +78: Zykluszeit Avg (0=bei Änderung/Ende)
-    uint8_t            battEnabled;   // +80: 0=Aus, 1=Einzel-Batterie-KO aktiv
-    // Etappe 3: Bus-Anpassung für Grenzwerte & Schwellwerte (+81 .. +84)
-    uint8_t            busParamMinEn;  // +81: Min-Grenzwert / SW1 über Bus anpassbar
-    uint8_t            busParamMaxEn;  // +82: Max-Grenzwert / SW2 über Bus anpassbar
-    uint8_t            busParamRateEn; // +83: Gradienten-Schwelle über Bus anpassbar
-    uint8_t            busParamRWinEn; // +84: Gradienten-Zeitfenster über Bus anpassbar
-    uint8_t            extUiDummy;
-    uint8_t            useMaster;     // +86: 0=Eigene Werte, 1=Aus Sammel-Profil übernehmen
+    uint8_t            sendMode;          // +0
+    uint32_t           cycleSec;          // +1..4
+    float              absChange;          // +5..8
+    uint8_t            relChange;          // +9
+    uint8_t            almMode;           // +10
+    float              minVal;            // +11..14
+    float              maxVal;            // +15..18
+    float              hystVal;              // +19..22
+    uint8_t            rateMode;          // +23
+    float              rateThr;           // +24..27
+    uint16_t           rateWinMin;        // +28..29
+    uint8_t            funcMode;          // +30
+    EcoThresholdConfig sw1;               // +31..46 (16 Bytes)
+    EcoThresholdConfig sw2;               // +47..62 (16 Bytes)
+    EcoLockConfig      sw1Lock;            // +63 .. +65
+    EcoLockConfig      sw2Lock;            // +66 .. +68
+    uint8_t            emaEnabled;             // +69
+    uint8_t            emaSamples;        // +70
+    uint16_t           emaCycleSec;       // +71..72
+    uint8_t            avgMode;           // +73
+    uint16_t           avgWinMin;         // +74..75
+    uint16_t           avgCycleSec;         // +76..77
+    uint8_t            busParamMinEn;     // +78
+    uint8_t            busParamMaxEn;     // +79
+    uint8_t            busParamRateEn;    // +80
+    uint8_t            busParamRWinEn;    // +81
+    uint8_t            extUiEn;           // +82
+    uint8_t            useMaster;         // +83
+    uint8_t            ovrSend;           // +84
+    uint8_t            ovrLogic;          // +85
+    uint8_t            ovrStats;          // +86
 };
 #pragma pack(pop)
 
 static_assert(sizeof(EcoSensorConfig) == 87, "EcoSensorConfig muss exakt 87 Bytes gross sein!");
 
+#pragma pack(push, 1)
+struct EcoDeviceConfig
+{
+    uint8_t  battEn;         // +0: Batterie-Überwachung aktiv
+    uint16_t timeoutMin;     // +1..2: Sensor-Ausfall-Timeout (Minuten, 0=Aus)
+    uint8_t  capVoltEn;      // +3: WS90 Goldcap-Spannung (V) senden
+};
+#pragma pack(pop)
+
+static_assert(sizeof(EcoDeviceConfig) == 4, "EcoDeviceConfig muss exakt 4 Bytes gross sein!");
+
+struct EcoDeviceState
+{
+    uint32_t lastSeenMs      = 0;
+    bool     hasSeen         = false;
+    bool     timeoutAlarm    = false;
+    bool     lastSentTimeout = false;
+    bool     hasSentTimeout  = false;
+
+    bool     battLow         = false;
+    bool     lastSentBatt    = false;
+    bool     hasSentBatt     = false;
+
+    float    capVolt         = 0.0f;
+    float    lastSentCap     = -1.0f;
+};
 struct EcoRuntimeOverrides
 {
     bool     hasMinOverride  = false;
@@ -180,6 +207,7 @@ struct EcoGatewayState
     bool           everReceived = false;
     bool           offlineAlarm = false;
     EcoSensorState sensors[ECO_SENSOR_COUNT];
+    EcoDeviceState devices[ECO_DEVICE_COUNT];    
 
     // Batterie-Sammelüberwachung pro Gateway
     static constexpr uint8_t MAX_LOW_BATT_KEYS = 24;

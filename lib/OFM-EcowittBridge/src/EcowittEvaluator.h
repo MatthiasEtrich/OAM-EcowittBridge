@@ -50,12 +50,12 @@ class EcowittEvaluator
                               GroupObject& inKo,
                               uint32_t nowMs,
                               bool muteKnx);
-
-  private:
     static uint16_t getKoNumber(uint8_t slotIdx, 
                                 uint8_t gwIdx, 
                                 uint16_t relBaseKo, 
                                 uint8_t koOffset);
+
+  private:
     static void sendValueToKnx(uint16_t koNum, 
                                EcoDptType dptType, 
                                float value);

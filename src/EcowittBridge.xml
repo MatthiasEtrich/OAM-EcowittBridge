@@ -19,9 +19,9 @@
     OrderNumber="OpenKnxEcowittBridge"
     SerialNumber="0xA011"
     MediumTypes="MT-0 MT-5"
-    DefaultLanguage="de"
-    Languages="de en"
-    HelpLanguages="de en"
+    DefaultLanguage="de-DE"
+    Languages="de-DE en-US"
+    HelpLanguages="de-DE en-US"
   />
 
   <op:define prefix="BASE"

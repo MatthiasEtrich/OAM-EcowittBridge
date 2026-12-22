@@ -13,14 +13,14 @@
     share="../lib/OFM-EcowittBridge/src/EcowittBridge_81.share.xml"
     template="../lib/OFM-EcowittBridge/src/EcowittBridge_81.templ.xml"
     NumChannels="4"
-    KoOffset="4000"
+    KoOffset="5000"
     KoSingleOffset="1000" />
   <op:define prefix="ECO82"
     ModuleType="82"
     share="../lib/OFM-EcowittBridge/src/EcowittBridge_82.share.xml"
     template="../lib/OFM-EcowittBridge/src/EcowittBridge_82.templ.xml"
     NumChannels="4"
-    KoOffset="7000"
+    KoOffset="9000"
     KoSingleOffset="1000" />
   <op:define prefix="ECO85"
     ModuleType="85"

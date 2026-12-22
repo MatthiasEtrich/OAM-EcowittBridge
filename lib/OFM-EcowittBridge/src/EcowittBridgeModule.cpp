@@ -236,6 +236,14 @@ void EcowittBridgeModule::loop(bool configured)
         _server->handleClient();
 
     uint32_t nowMs = millis();
+    static uint32_t lastEvalMs = 0;
+    if (nowMs - lastEvalMs < 250)
+    {
+        EcowittKnxQueue::loop(nowMs);
+        return;
+    }
+    lastEvalMs = nowMs;
+
     const EcoSlotInfo& primSlot = getEcoSlots()[0];
 
     for (uint8_t gw = 0; gw < _activeGateways; gw++)
@@ -253,6 +261,27 @@ void EcowittBridgeModule::loop(bool configured)
                 //knx.getGroupObject(wdKo).value(true, DPT_Alarm);
                 EcowittKnxQueue::enqueueBool(wdKo, true, ECO_PRIO_HIGH);
                 logWarningP("Gateway %u Verbindungsstörung (Timeout > %u s)", gw + 1, wdSec);
+            }
+        }
+        // 1b. Physische Geräte-Timeouts (ECO_DEVICES) prüfen
+        for (uint16_t dIdx = 0; dIdx < ECO_DEVICE_COUNT; dIdx++)
+        {
+            const EcoDeviceEntry& dEnt = ECO_DEVICES[dIdx];
+            uint32_t devMemOff = getSlotGatewayBaseOffset(dEnt.slotIdx, gw) + dEnt.relMemOffset;
+            const EcoDeviceConfig* dCfg = reinterpret_cast<const EcoDeviceConfig*>(knx.paramData(devMemOff));
+            EcoDeviceState& dSt = gwState.devices[dIdx];
+
+            if (dCfg->timeoutMin > 0 && dSt.hasSeen && !dSt.timeoutAlarm)
+            {
+                if (nowMs - dSt.lastSeenMs >= static_cast<uint32_t>(dCfg->timeoutMin) * 60000UL)
+                {
+                    dSt.timeoutAlarm = true;
+                    uint16_t toutKo = EcowittEvaluator::getKoNumber(dEnt.slotIdx, gw, dEnt.koTimeout, 0);
+                    EcowittKnxQueue::enqueueBool(toutKo, true, ECO_PRIO_HIGH);
+                    dSt.lastSentTimeout = true;
+                    dSt.hasSentTimeout  = true;
+                    logWarningP("GW%u Geraet '%s' Ausfall-Timeout (> %u Min)", gw + 1, dEnt.name, dCfg->timeoutMin);
+                }
             }
         }
 
@@ -378,72 +407,106 @@ int EcowittBridgeModule::findSensorIndex(const char* key) const
 
 bool EcowittBridgeModule::isEcowittBatteryKey(const char* key)
 {
-    return (strstr(key, "batt") != nullptr || strcmp(key, "ws90cap_volt") == 0);
+    return (strstr(key, "batt") != nullptr || 
+            strcmp(key, "ws90cap_volt") == 0 || 
+            strcmp(key, "wqtbatt") == 0 || 
+            strcmp(key, "wh85batt") == 0 || 
+            strcmp(key, "wh69batt") == 0 || 
+            strcmp(key, "wn64batt") == 0);
 }
 
 bool EcowittBridgeModule::evaluateBatteryLow(const char* key, float val)
 {
     // Balkenstufen 0..5 (WH41/43, WH45/46; 6 = Netzteil)
-    if (strncmp(key, "pm25batt", 8) == 0 || strcmp(key, "co2_batt") == 0)
+    if (strncmp(key, "pm25batt", 8) == 0 || 
+        strncmp(key, "co2_batt", 8) == 0)
         return (val <= 1.0f);
 
     // WS90 Superkondensator / Goldcap (kritisch unter 3.2 V)
-    if (strcmp(key, "ws90cap_volt") == 0)
+    if (strncmp(key, "ws90cap_volt", 12) == 0)
         return (val > 0.1f && val <= 3.2f);
 
     // 2x AA in Reihe (WS80 / WS90 Backup-Batterien)
-    if (strcmp(key, "wh80batt") == 0 || strcmp(key, "ws90batt") == 0)
+    if (strncmp(key, "wh90batt", 8) == 0 || 
+        strncmp(key, "ws90batt", 8) == 0 || 
+        strncmp(key, "wh80batt", 8) == 0 || 
+        strncmp(key, "wh85batt", 8) == 0 || 
+        strncmp(key, "wh68batt", 8) == 0 || 
+        strncmp(key, "wh69batt", 8) == 0 ||
+        strncmp(key, "ldsbatt", 7) == 0)
         return (val > 0.1f && val <= 2.4f);
 
     // 1x AA / AAA in Volt (WH51/52, WN34, WN35, WS68)
     if (strncmp(key, "soilbatt", 8) == 0 ||
-        strncmp(key, "tf_batt", 7) == 0 ||
-        strncmp(key, "leaf_batt", 9) == 0 ||
-        strcmp(key, "wh68batt") == 0)
+        strncmp(key, "tf_batt",  7) == 0 ||
+        strncmp(key, "leaf_batt",9) == 0 ||
+        strncmp(key, "wh68batt", 8) == 0)
         return (val > 0.1f && val <= 1.2f);
 
     // Klassische Ecowitt-Flags: 0 = OK, 1 = Batterie schwach
     return (val >= 0.5f);
 }
 
-void EcowittBridgeModule::handleBatteryKey(uint8_t gwIdx, const char* keyStr, float bVal)
+void EcowittBridgeModule::markDeviceSeen(uint8_t gwIdx, uint16_t dIdx, uint32_t nowMs)
 {
-    EcoGatewayState& gwState = _gateways[gwIdx];
-    const EcoSlotInfo* slots = getEcoSlots();
-    bool isLow = evaluateBatteryLow(keyStr, bVal);
-
-    // 1. Alle physischen Sensoren mit passendem battKey aktualisieren (Einzel-KO +8)
-    for (uint16_t i = 0; i < ECO_SENSOR_COUNT; i++)
+    if (dIdx >= ECO_DEVICE_COUNT)
+        return;
+    EcoDeviceState& dSt = _gateways[gwIdx].devices[dIdx];
+    dSt.lastSeenMs = nowMs;
+    dSt.hasSeen    = true;
+    if (dSt.timeoutAlarm)
     {
-        const EcoSensorEntry& entry = ECO_SENSORS[i];
-        if (entry.isVirtual || entry.battKey[0] == '\0')
-            continue;
-        if (strcmp(entry.battKey, keyStr) != 0)
-            continue;
+        dSt.timeoutAlarm = false;
+        const EcoDeviceEntry& dEnt = ECO_DEVICES[dIdx];
+        uint16_t toutKo = EcowittEvaluator::getKoNumber(dEnt.slotIdx, gwIdx, dEnt.koTimeout, 0);
+        EcowittKnxQueue::enqueueBool(toutKo, false, ECO_PRIO_HIGH);
+        dSt.lastSentTimeout = false;
+        dSt.hasSentTimeout  = true;
+    }
+}
 
-        uint8_t grpMode = knx.paramByte(getSlotGatewayBaseOffset(entry.slotIdx, gwIdx) + entry.groupEnableOffset);
-        if (grpMode == 0)
-            continue;
+void EcowittBridgeModule::handleBatteryKey(uint8_t gwIdx, const char* keyStr, float val)
+{
+    uint32_t nowMs = millis();
+    EcoGatewayState& gwState = _gateways[gwIdx];
+    bool isLow = false;
+    
+    // 1. Pruefen, ob der Key zu einem physischen Geraet in ECO_DEVICES gehoert (battKey oder ws90cap_volt)
+    for (uint16_t dIdx = 0; dIdx < ECO_DEVICE_COUNT; dIdx++)
+    {
+        const EcoDeviceEntry& dEnt = ECO_DEVICES[dIdx];
+        uint32_t devMemOff = getSlotGatewayBaseOffset(dEnt.slotIdx, gwIdx) + dEnt.relMemOffset;
+        const EcoDeviceConfig* dCfg = reinterpret_cast<const EcoDeviceConfig*>(knx.paramData(devMemOff));
+        EcoDeviceState& dSt = gwState.devices[dIdx];
 
-        const EcoSensorConfig* cfg = getSensorConfig(entry.slotIdx, gwIdx, entry);
-        if (cfg == nullptr || !cfg->battEnabled)
-            continue;
-
-        EcoSensorState& sState = gwState.sensors[i];
-        if (!sState.battSent || sState.battLow != isLow)
+        if (dEnt.battKey[0] != '\0' && strcmp(keyStr, dEnt.battKey) == 0)
         {
-            sState.battLow  = isLow;
-            sState.battSent = true;
-            const EcoSlotInfo& sInfo = slots[entry.slotIdx];
-            uint16_t battKo = sInfo.koOffset + (gwIdx * sInfo.kosPerGw) + entry.relBaseKo + KO_BATT;
+            dSt.lastSeenMs = nowMs;
+            dSt.hasSeen    = true;
 
-            if (grpMode == 2)
-                knx.getGroupObject(battKo).valueNoSend(isLow, DPT_Alarm);
-            else
-                EcowittKnxQueue::enqueueBool(battKo, isLow, ECO_PRIO_HIGH);
-                // knx.getGroupObject(battKo).value(isLow, DPT_Alarm);
+            isLow = evaluateBatteryLow(keyStr, val);
 
+            dSt.battLow = isLow;
+            if (dCfg->battEn && (!dSt.hasSentBatt || dSt.battLow != dSt.lastSentBatt))
+            {
+                uint16_t koNum = EcowittEvaluator::getKoNumber(dEnt.slotIdx, gwIdx, dEnt.koBatt, 0);
+                EcowittKnxQueue::enqueueBool(koNum, dSt.battLow, ECO_PRIO_HIGH);
+                dSt.lastSentBatt = dSt.battLow;
+                dSt.hasSentBatt  = true;
+            }
+            markDeviceSeen(gwIdx, dIdx, nowMs);
         }
+        else if (dEnt.hasCapVolt && strcmp(keyStr, "ws90cap_volt") == 0)
+        {
+            dSt.capVolt = val;
+            if (dCfg->capVoltEn && fabsf(dSt.capVolt - dSt.lastSentCap) >= 0.1f)
+            {
+                uint16_t koNum = EcowittEvaluator::getKoNumber(dEnt.slotIdx, gwIdx, dEnt.koCapVolt, 0);
+                EcowittKnxQueue::enqueueFloat(koNum, ECO_DPT_9, dSt.capVolt, ECO_PRIO_NORMAL);
+                dSt.lastSentCap = dSt.capVolt;
+            }
+            markDeviceSeen(gwIdx, dIdx, nowMs);
+        }        
     }
 
     // 2. Liste der schwachen Keys pro Gateway pflegen (für Sammelalarm & 14-Byte-Text)
@@ -476,6 +539,7 @@ void EcowittBridgeModule::handleBatteryKey(uint8_t gwIdx, const char* keyStr, fl
     uint32_t gwBase0 = getSlotGatewayBaseOffset(0, gwIdx);
     bool sumEnabled = (knx.paramByte(gwBase0 + 70) != 0);
     bool txtEnabled = (knx.paramByte(gwBase0 + 71) != 0);
+    const EcoSlotInfo* slots = getEcoSlots();
     const EcoSlotInfo& primSlot = slots[0];
 
     bool anyLow = (gwState.lowBattCount > 0);
@@ -533,7 +597,23 @@ void EcowittBridgeModule::parseAndDispatchPayload(uint8_t gwIdx, const String& b
             int sIdx = findSensorIndex(keyStr);
             if (sIdx >= 0)
             {
+
                 const EcoSensorEntry& entry = ECO_SENSORS[sIdx];
+                if (entry.deviceIdx >= 0 && entry.deviceIdx < ECO_DEVICE_COUNT)
+                {
+                    gwState.devices[entry.deviceIdx].lastSeenMs = nowMs;
+                    gwState.devices[entry.deviceIdx].hasSeen    = true;
+                }
+                for (uint16_t dIdx = 0; dIdx < ECO_DEVICE_COUNT; dIdx++)
+                {
+                    if (ECO_DEVICES[dIdx].watchKey[0] != '\0' && strcmp(ECO_DEVICES[dIdx].watchKey, keyStr) == 0)
+                    {
+                        gwState.devices[dIdx].lastSeenMs = nowMs;
+                        gwState.devices[dIdx].hasSeen    = true;
+                        markDeviceSeen(gwIdx, dIdx, nowMs);
+                    }
+                }
+
                 uint8_t grpMode = knx.paramByte(getSlotGatewayBaseOffset(entry.slotIdx, gwIdx) + entry.groupEnableOffset);
                 if (grpMode != 0)
                 {
@@ -691,10 +771,10 @@ void EcowittBridgeModule::processInputKo(GroupObject& ko)
                 continue;
 
             uint16_t base = entry.relBaseKo;
-            if (gwRelKo >= base && gwRelKo < base + 13)
+            if (gwRelKo >= base && gwRelKo < base + 11)
             {
                 uint8_t sensorSub = gwRelKo - base;
-                if (sensorSub != 3 && sensorSub != 5 && (sensorSub < 9 || sensorSub > 12))
+                if (sensorSub != 3 && sensorSub != 4 && (sensorSub < 7 || sensorSub > 10))
                     return;
 
                 uint8_t grpMode = knx.paramByte(getSlotGatewayBaseOffset(sSlot, gwIdx) + entry.groupEnableOffset);
@@ -708,7 +788,7 @@ void EcowittBridgeModule::processInputKo(GroupObject& ko)
                 bool muteKnx = (grpMode == 2);
                 EcoSensorState& sState = _gateways[gwIdx].sensors[i];
 
-                if (sensorSub >= 9 && sensorSub <= 12)
+                if (sensorSub >= 7 && sensorSub <= 10)
                 {
                     EcowittEvaluator::handleParamKo(gwIdx, entry, *cfg, sState, sensorSub, ko, millis(), muteKnx);
                 }
@@ -718,9 +798,9 @@ void EcowittBridgeModule::processInputKo(GroupObject& ko)
                                                    cfg->sw1, getEffSw1Thr(*cfg, sState),
                                                    cfg->sw1Lock, sState.sw1State,
                                                    sState.currentValue, sState.hasValue,
-                                                  (cfg->sw1Lock.lockMode == 2), ko, muteKnx);
+                                                   (cfg->sw1Lock.lockMode == 2), ko, muteKnx);
                 }
-                else if (cfg->funcMode == 2 && sensorSub == 5)
+                else if (cfg->funcMode == 2 && sensorSub == 4)
                 {
                     EcowittEvaluator::handleLockKo(sSlot, gwIdx, entry.relBaseKo + KO_MAX_ALM,
                                                    cfg->sw2, getEffSw2Thr(*cfg, sState),
