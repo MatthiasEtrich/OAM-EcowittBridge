@@ -77352,12 +77352,12 @@
                     <ParameterRefRef RefId="%AID%_P-8510007_R-851000701" />
                     <choose ParamRefId="%AID%_P-8510007_R-851000701"><when test="1"><ComObjectRefRef RefId="%AID%_O-8501000_R-850100001" /></when></choose>
                     <ParameterRefRef RefId="%AID%_P-8510008_R-851000801" />
-                    <choose ParamRefId="%AID%_P-8510008_R-851000801"><when test="1"><ComObjectRefRef RefId="%AID%_O-8501001_R-850100101" /></when></choose>
+                    <choose ParamRefId="%AID%_P-8510008_R-851000801"><when test="1"><ComObjectRefRef RefId="%AID%_O-8501004_R-850100401" /></when></choose>
                     <ParameterRefRef RefId="%AID%_P-8510010_R-851001001" />
                     <choose ParamRefId="%AID%_P-8510010_R-851001001"><when test="1"><ComObjectRefRef RefId="%AID%_O-8501005_R-850100501" /></when></choose>
                     <ComObjectRefRef RefId="%AID%_O-8501002_R-850100201" />
                     <ComObjectRefRef RefId="%AID%_O-8501003_R-850100301" />
-                    <ComObjectRefRef RefId="%AID%_O-8501004_R-850100401" />
+                    <ComObjectRefRef RefId="%AID%_O-8501001_R-850100101" />
                     <ParameterSeparator Id="%AID%_PS-%TT%%CC%001" Text="Angelernte IoT-Geräte (max. 16 pro Gateway)" UIHint="Headline" />
                     <ParameterRefRef RefId="%AID%_P-8510020_R-851002001" />
                     <choose ParamRefId="%AID%_P-8510020_R-851002001"><when test="!=0"><ParameterRefRef RefId="%AID%_P-8510022_R-851002201" /></when></choose>
@@ -79380,12 +79380,12 @@
                     <ParameterRefRef RefId="%AID%_P-8520007_R-852000701" />
                     <choose ParamRefId="%AID%_P-8520007_R-852000701"><when test="1"><ComObjectRefRef RefId="%AID%_O-8502000_R-850200001" /></when></choose>
                     <ParameterRefRef RefId="%AID%_P-8520008_R-852000801" />
-                    <choose ParamRefId="%AID%_P-8520008_R-852000801"><when test="1"><ComObjectRefRef RefId="%AID%_O-8502001_R-850200101" /></when></choose>
+                    <choose ParamRefId="%AID%_P-8520008_R-852000801"><when test="1"><ComObjectRefRef RefId="%AID%_O-8502004_R-850200401" /></when></choose>
                     <ParameterRefRef RefId="%AID%_P-8520010_R-852001001" />
                     <choose ParamRefId="%AID%_P-8520010_R-852001001"><when test="1"><ComObjectRefRef RefId="%AID%_O-8502005_R-850200501" /></when></choose>
                     <ComObjectRefRef RefId="%AID%_O-8502002_R-850200201" />
                     <ComObjectRefRef RefId="%AID%_O-8502003_R-850200301" />
-                    <ComObjectRefRef RefId="%AID%_O-8502004_R-850200401" />
+                    <ComObjectRefRef RefId="%AID%_O-8502001_R-850200101" />
                     <ParameterSeparator Id="%AID%_PS-%TT%%CC%002" Text="Angelernte IoT-Geräte (max. 16 pro Gateway)" UIHint="Headline" />
                     <ParameterRefRef RefId="%AID%_P-8520020_R-852002001" />
                     <choose ParamRefId="%AID%_P-8520020_R-852002001"><when test="!=0"><ParameterRefRef RefId="%AID%_P-8520022_R-852002201" /></when></choose>
@@ -81408,12 +81408,12 @@
                     <ParameterRefRef RefId="%AID%_P-8530007_R-853000701" />
                     <choose ParamRefId="%AID%_P-8530007_R-853000701"><when test="1"><ComObjectRefRef RefId="%AID%_O-8503000_R-850300001" /></when></choose>
                     <ParameterRefRef RefId="%AID%_P-8530008_R-853000801" />
-                    <choose ParamRefId="%AID%_P-8530008_R-853000801"><when test="1"><ComObjectRefRef RefId="%AID%_O-8503001_R-850300101" /></when></choose>
+                    <choose ParamRefId="%AID%_P-8530008_R-853000801"><when test="1"><ComObjectRefRef RefId="%AID%_O-8503004_R-850300401" /></when></choose>
                     <ParameterRefRef RefId="%AID%_P-8530010_R-853001001" />
                     <choose ParamRefId="%AID%_P-8530010_R-853001001"><when test="1"><ComObjectRefRef RefId="%AID%_O-8503005_R-850300501" /></when></choose>
                     <ComObjectRefRef RefId="%AID%_O-8503002_R-850300201" />
                     <ComObjectRefRef RefId="%AID%_O-8503003_R-850300301" />
-                    <ComObjectRefRef RefId="%AID%_O-8503004_R-850300401" />
+                    <ComObjectRefRef RefId="%AID%_O-8503001_R-850300101" />
                     <ParameterSeparator Id="%AID%_PS-%TT%%CC%003" Text="Angelernte IoT-Geräte (max. 16 pro Gateway)" UIHint="Headline" />
                     <ParameterRefRef RefId="%AID%_P-8530020_R-853002001" />
                     <choose ParamRefId="%AID%_P-8530020_R-853002001"><when test="!=0"><ParameterRefRef RefId="%AID%_P-8530022_R-853002201" /></when></choose>
@@ -83436,12 +83436,12 @@
                     <ParameterRefRef RefId="%AID%_P-8540007_R-854000701" />
                     <choose ParamRefId="%AID%_P-8540007_R-854000701"><when test="1"><ComObjectRefRef RefId="%AID%_O-8504000_R-850400001" /></when></choose>
                     <ParameterRefRef RefId="%AID%_P-8540008_R-854000801" />
-                    <choose ParamRefId="%AID%_P-8540008_R-854000801"><when test="1"><ComObjectRefRef RefId="%AID%_O-8504001_R-850400101" /></when></choose>
+                    <choose ParamRefId="%AID%_P-8540008_R-854000801"><when test="1"><ComObjectRefRef RefId="%AID%_O-8504004_R-850400401" /></when></choose>
                     <ParameterRefRef RefId="%AID%_P-8540010_R-854001001" />
                     <choose ParamRefId="%AID%_P-8540010_R-854001001"><when test="1"><ComObjectRefRef RefId="%AID%_O-8504005_R-850400501" /></when></choose>
                     <ComObjectRefRef RefId="%AID%_O-8504002_R-850400201" />
                     <ComObjectRefRef RefId="%AID%_O-8504003_R-850400301" />
-                    <ComObjectRefRef RefId="%AID%_O-8504004_R-850400401" />
+                    <ComObjectRefRef RefId="%AID%_O-8504001_R-850400101" />
                     <ParameterSeparator Id="%AID%_PS-%TT%%CC%004" Text="Angelernte IoT-Geräte (max. 16 pro Gateway)" UIHint="Headline" />
                     <ParameterRefRef RefId="%AID%_P-8540020_R-854002001" />
                     <choose ParamRefId="%AID%_P-8540020_R-854002001"><when test="!=0"><ParameterRefRef RefId="%AID%_P-8540022_R-854002201" /></when></choose>
@@ -85464,12 +85464,12 @@
                     <ParameterRefRef RefId="%AID%_P-8550007_R-855000701" />
                     <choose ParamRefId="%AID%_P-8550007_R-855000701"><when test="1"><ComObjectRefRef RefId="%AID%_O-8505000_R-850500001" /></when></choose>
                     <ParameterRefRef RefId="%AID%_P-8550008_R-855000801" />
-                    <choose ParamRefId="%AID%_P-8550008_R-855000801"><when test="1"><ComObjectRefRef RefId="%AID%_O-8505001_R-850500101" /></when></choose>
+                    <choose ParamRefId="%AID%_P-8550008_R-855000801"><when test="1"><ComObjectRefRef RefId="%AID%_O-8505004_R-850500401" /></when></choose>
                     <ParameterRefRef RefId="%AID%_P-8550010_R-855001001" />
                     <choose ParamRefId="%AID%_P-8550010_R-855001001"><when test="1"><ComObjectRefRef RefId="%AID%_O-8505005_R-850500501" /></when></choose>
                     <ComObjectRefRef RefId="%AID%_O-8505002_R-850500201" />
                     <ComObjectRefRef RefId="%AID%_O-8505003_R-850500301" />
-                    <ComObjectRefRef RefId="%AID%_O-8505004_R-850500401" />
+                    <ComObjectRefRef RefId="%AID%_O-8505001_R-850500101" />
                     <ParameterSeparator Id="%AID%_PS-%TT%%CC%005" Text="Angelernte IoT-Geräte (max. 16 pro Gateway)" UIHint="Headline" />
                     <ParameterRefRef RefId="%AID%_P-8550020_R-855002001" />
                     <choose ParamRefId="%AID%_P-8550020_R-855002001"><when test="!=0"><ParameterRefRef RefId="%AID%_P-8550022_R-855002201" /></when></choose>
@@ -87492,12 +87492,12 @@
                     <ParameterRefRef RefId="%AID%_P-8560007_R-856000701" />
                     <choose ParamRefId="%AID%_P-8560007_R-856000701"><when test="1"><ComObjectRefRef RefId="%AID%_O-8506000_R-850600001" /></when></choose>
                     <ParameterRefRef RefId="%AID%_P-8560008_R-856000801" />
-                    <choose ParamRefId="%AID%_P-8560008_R-856000801"><when test="1"><ComObjectRefRef RefId="%AID%_O-8506001_R-850600101" /></when></choose>
+                    <choose ParamRefId="%AID%_P-8560008_R-856000801"><when test="1"><ComObjectRefRef RefId="%AID%_O-8506004_R-850600401" /></when></choose>
                     <ParameterRefRef RefId="%AID%_P-8560010_R-856001001" />
                     <choose ParamRefId="%AID%_P-8560010_R-856001001"><when test="1"><ComObjectRefRef RefId="%AID%_O-8506005_R-850600501" /></when></choose>
                     <ComObjectRefRef RefId="%AID%_O-8506002_R-850600201" />
                     <ComObjectRefRef RefId="%AID%_O-8506003_R-850600301" />
-                    <ComObjectRefRef RefId="%AID%_O-8506004_R-850600401" />
+                    <ComObjectRefRef RefId="%AID%_O-8506001_R-850600101" />
                     <ParameterSeparator Id="%AID%_PS-%TT%%CC%006" Text="Angelernte IoT-Geräte (max. 16 pro Gateway)" UIHint="Headline" />
                     <ParameterRefRef RefId="%AID%_P-8560020_R-856002001" />
                     <choose ParamRefId="%AID%_P-8560020_R-856002001"><when test="!=0"><ParameterRefRef RefId="%AID%_P-8560022_R-856002201" /></when></choose>
@@ -89520,12 +89520,12 @@
                     <ParameterRefRef RefId="%AID%_P-8570007_R-857000701" />
                     <choose ParamRefId="%AID%_P-8570007_R-857000701"><when test="1"><ComObjectRefRef RefId="%AID%_O-8507000_R-850700001" /></when></choose>
                     <ParameterRefRef RefId="%AID%_P-8570008_R-857000801" />
-                    <choose ParamRefId="%AID%_P-8570008_R-857000801"><when test="1"><ComObjectRefRef RefId="%AID%_O-8507001_R-850700101" /></when></choose>
+                    <choose ParamRefId="%AID%_P-8570008_R-857000801"><when test="1"><ComObjectRefRef RefId="%AID%_O-8507004_R-850700401" /></when></choose>
                     <ParameterRefRef RefId="%AID%_P-8570010_R-857001001" />
                     <choose ParamRefId="%AID%_P-8570010_R-857001001"><when test="1"><ComObjectRefRef RefId="%AID%_O-8507005_R-850700501" /></when></choose>
                     <ComObjectRefRef RefId="%AID%_O-8507002_R-850700201" />
                     <ComObjectRefRef RefId="%AID%_O-8507003_R-850700301" />
-                    <ComObjectRefRef RefId="%AID%_O-8507004_R-850700401" />
+                    <ComObjectRefRef RefId="%AID%_O-8507001_R-850700101" />
                     <ParameterSeparator Id="%AID%_PS-%TT%%CC%007" Text="Angelernte IoT-Geräte (max. 16 pro Gateway)" UIHint="Headline" />
                     <ParameterRefRef RefId="%AID%_P-8570020_R-857002001" />
                     <choose ParamRefId="%AID%_P-8570020_R-857002001"><when test="!=0"><ParameterRefRef RefId="%AID%_P-8570022_R-857002201" /></when></choose>
@@ -91548,12 +91548,12 @@
                     <ParameterRefRef RefId="%AID%_P-8580007_R-858000701" />
                     <choose ParamRefId="%AID%_P-8580007_R-858000701"><when test="1"><ComObjectRefRef RefId="%AID%_O-8508000_R-850800001" /></when></choose>
                     <ParameterRefRef RefId="%AID%_P-8580008_R-858000801" />
-                    <choose ParamRefId="%AID%_P-8580008_R-858000801"><when test="1"><ComObjectRefRef RefId="%AID%_O-8508001_R-850800101" /></when></choose>
+                    <choose ParamRefId="%AID%_P-8580008_R-858000801"><when test="1"><ComObjectRefRef RefId="%AID%_O-8508004_R-850800401" /></when></choose>
                     <ParameterRefRef RefId="%AID%_P-8580010_R-858001001" />
                     <choose ParamRefId="%AID%_P-8580010_R-858001001"><when test="1"><ComObjectRefRef RefId="%AID%_O-8508005_R-850800501" /></when></choose>
                     <ComObjectRefRef RefId="%AID%_O-8508002_R-850800201" />
                     <ComObjectRefRef RefId="%AID%_O-8508003_R-850800301" />
-                    <ComObjectRefRef RefId="%AID%_O-8508004_R-850800401" />
+                    <ComObjectRefRef RefId="%AID%_O-8508001_R-850800101" />
                     <ParameterSeparator Id="%AID%_PS-%TT%%CC%008" Text="Angelernte IoT-Geräte (max. 16 pro Gateway)" UIHint="Headline" />
                     <ParameterRefRef RefId="%AID%_P-8580020_R-858002001" />
                     <choose ParamRefId="%AID%_P-8580020_R-858002001"><when test="!=0"><ParameterRefRef RefId="%AID%_P-8580022_R-858002201" /></when></choose>
@@ -122806,6 +122806,12 @@
           <TranslationElement RefId="%AID%_PS-8001905">
             <Translation AttributeName="Text" Text="Enable sensor groups" />
           </TranslationElement>
+          <TranslationElement RefId="%AID%_PB-8001002">
+            <Translation AttributeName="Text" Text="Outdoor sensor arrays" />
+          </TranslationElement>
+          <TranslationElement RefId="%AID%_PB-8001003">
+            <Translation AttributeName="Text" Text="Standalone outdoor sensors" />
+          </TranslationElement>
           <TranslationElement RefId="%AID%_PS-8001024">
             <Translation AttributeName="Text" Text="Indoor temperature" />
           </TranslationElement>
@@ -123009,6 +123015,9 @@
           </TranslationElement>
           <TranslationElement RefId="%AID%_PB-8001742">
             <Translation AttributeName="Text" Text="Schwellwerte: WH45 Absolute humidity" />
+          </TranslationElement>
+          <TranslationElement RefId="%AID%_PB-8001015">
+            <Translation AttributeName="Text" Text="Water quality (WQT01)" />
           </TranslationElement>
           <TranslationElement RefId="%AID%_PS-8101005">
             <Translation AttributeName="Text" Text="Sammel-Profil: Dew point" />
@@ -123331,6 +123340,12 @@
           <TranslationElement RefId="%AID%_PS-8002905">
             <Translation AttributeName="Text" Text="Enable sensor groups" />
           </TranslationElement>
+          <TranslationElement RefId="%AID%_PB-8002002">
+            <Translation AttributeName="Text" Text="Outdoor sensor arrays" />
+          </TranslationElement>
+          <TranslationElement RefId="%AID%_PB-8002003">
+            <Translation AttributeName="Text" Text="Standalone outdoor sensors" />
+          </TranslationElement>
           <TranslationElement RefId="%AID%_PS-8002024">
             <Translation AttributeName="Text" Text="Indoor temperature" />
           </TranslationElement>
@@ -123534,6 +123549,9 @@
           </TranslationElement>
           <TranslationElement RefId="%AID%_PB-8002742">
             <Translation AttributeName="Text" Text="Schwellwerte: WH45 Absolute humidity" />
+          </TranslationElement>
+          <TranslationElement RefId="%AID%_PB-8002015">
+            <Translation AttributeName="Text" Text="Water quality (WQT01)" />
           </TranslationElement>
           <TranslationElement RefId="%AID%_PS-8102005">
             <Translation AttributeName="Text" Text="Sammel-Profil: Dew point" />
@@ -123856,6 +123874,12 @@
           <TranslationElement RefId="%AID%_PS-8003905">
             <Translation AttributeName="Text" Text="Enable sensor groups" />
           </TranslationElement>
+          <TranslationElement RefId="%AID%_PB-8003002">
+            <Translation AttributeName="Text" Text="Outdoor sensor arrays" />
+          </TranslationElement>
+          <TranslationElement RefId="%AID%_PB-8003003">
+            <Translation AttributeName="Text" Text="Standalone outdoor sensors" />
+          </TranslationElement>
           <TranslationElement RefId="%AID%_PS-8003024">
             <Translation AttributeName="Text" Text="Indoor temperature" />
           </TranslationElement>
@@ -124059,6 +124083,9 @@
           </TranslationElement>
           <TranslationElement RefId="%AID%_PB-8003742">
             <Translation AttributeName="Text" Text="Schwellwerte: WH45 Absolute humidity" />
+          </TranslationElement>
+          <TranslationElement RefId="%AID%_PB-8003015">
+            <Translation AttributeName="Text" Text="Water quality (WQT01)" />
           </TranslationElement>
           <TranslationElement RefId="%AID%_PS-8103005">
             <Translation AttributeName="Text" Text="Sammel-Profil: Dew point" />
@@ -124381,6 +124408,12 @@
           <TranslationElement RefId="%AID%_PS-8004905">
             <Translation AttributeName="Text" Text="Enable sensor groups" />
           </TranslationElement>
+          <TranslationElement RefId="%AID%_PB-8004002">
+            <Translation AttributeName="Text" Text="Outdoor sensor arrays" />
+          </TranslationElement>
+          <TranslationElement RefId="%AID%_PB-8004003">
+            <Translation AttributeName="Text" Text="Standalone outdoor sensors" />
+          </TranslationElement>
           <TranslationElement RefId="%AID%_PS-8004024">
             <Translation AttributeName="Text" Text="Indoor temperature" />
           </TranslationElement>
@@ -124584,6 +124617,9 @@
           </TranslationElement>
           <TranslationElement RefId="%AID%_PB-8004742">
             <Translation AttributeName="Text" Text="Schwellwerte: WH45 Absolute humidity" />
+          </TranslationElement>
+          <TranslationElement RefId="%AID%_PB-8004015">
+            <Translation AttributeName="Text" Text="Water quality (WQT01)" />
           </TranslationElement>
           <TranslationElement RefId="%AID%_PS-8104005">
             <Translation AttributeName="Text" Text="Sammel-Profil: Dew point" />

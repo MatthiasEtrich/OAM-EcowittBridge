@@ -601,6 +601,7 @@ void EcowittBridgeModule::parseAndDispatchPayload(uint8_t gwIdx, const String& b
                 const EcoSensorEntry& entry = ECO_SENSORS[sIdx];
                 if (entry.deviceIdx >= 0 && entry.deviceIdx < ECO_DEVICE_COUNT)
                 {
+                    markDeviceSeen(gwIdx, static_cast<uint16_t>(entry.deviceIdx), nowMs);                    
                     gwState.devices[entry.deviceIdx].lastSeenMs = nowMs;
                     gwState.devices[entry.deviceIdx].hasSeen    = true;
                 }

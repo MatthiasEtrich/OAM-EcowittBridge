@@ -215,7 +215,7 @@ void EcowittKnxQueue::enqueueString14(uint16_t koNum, const char* text, EcoSendP
     EcoQueueEntry e{};
     e.koNum   = koNum;
     e.kind    = KIND_STR14;
-    e.dptType = ECO_DPT_1;
+    e.dptType = ECO_DPT_16;
     strncpy(e.data.sVal, text, 14);
     e.data.sVal[14] = '\0';
     enqueueInternal(e, prio);

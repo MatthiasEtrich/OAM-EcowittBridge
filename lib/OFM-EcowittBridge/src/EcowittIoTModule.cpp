@@ -24,7 +24,7 @@ uint32_t EcowittIoTModule::getGlobalBaseOffset() const
 
 uint32_t EcowittIoTModule::getGwBaseOffset(uint8_t gwIdx) const
 {
-    // 8 globale Bytes + gwIdx * 839 Bytes (39 Header + 16 * 50 Devices)
+    // 8 globale Bytes + gwIdx * 839 Bytes (41 Header + 16 * 50 Devices)
     return ECO85_ParamBlockOffset + 8 + (static_cast<uint32_t>(gwIdx) * ECOIOT_BYTES_PER_GW);
 }
 
@@ -110,7 +110,7 @@ void EcowittIoTModule::updateGwIpKo(uint8_t gwIdx)
         strncpy(ipBuf, "0.0.0.0", sizeof(ipBuf) - 1);
 
     // Nur KO-Speicher aktualisieren (TransmitFlag=Disabled -> kein Bus-Spam, nur auf ETS-Leseanfrage)
-    GroupObject& ko = knx.getGroupObject(getGwKoNum(gwIdx, 4));
+    GroupObject& ko = knx.getGroupObject(getGwKoNum(gwIdx, 1));
     ko.valueNoSend(ipBuf, DPT_String_8859_1);
 }
 
@@ -207,8 +207,8 @@ void EcowittIoTModule::processInputKo(GroupObject& ko)
         return;
 
     uint16_t asap = ko.asap();
-    uint16_t endKo = ECOIOT_KO_SINGLE_OFFSET + (static_cast<uint16_t>(_activeGateways) * ECOIOT_KO_SINGLE_OFFSET);
-    if (asap < ECOIOT_KO_SINGLE_OFFSET || asap >= endKo)
+    uint16_t endKo = ECO85_KoOffset + (static_cast<uint16_t>(_activeGateways) * ECO85_KoOffset);
+    if (asap < ECO85_KoOffset || asap >= endKo)
         return;
 
     uint16_t relToModule = asap - ECO85_KoOffset;

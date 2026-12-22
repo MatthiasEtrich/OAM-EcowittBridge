@@ -309,15 +309,19 @@ void EcowittEvaluator::evaluateMinMax(uint8_t gwIdx,
                                       float value, 
                                       bool muteKnx)
 {
+    float effMin = getEffMin(cfg, state);
+    float effMax = getEffMax(cfg, state);
+
     // Min-Alarm (almMode 1 = Min, 3 = Min+Max)
     if (cfg.almMode == 1 || cfg.almMode == 3)
     {
+
         bool nextMin = state.minAlarmActive;
-        if (!state.minAlarmActive && value <= cfg.minVal)
+        if (!state.minAlarmActive && value <= effMin)
         {
             nextMin = true;
         }
-        else if (state.minAlarmActive && value >= (cfg.minVal + cfg.hystVal))
+        else if (state.minAlarmActive && value >= (effMin + cfg.hystVal))
         {
             nextMin = false;
         }
@@ -334,11 +338,11 @@ void EcowittEvaluator::evaluateMinMax(uint8_t gwIdx,
     if (cfg.almMode == 2 || cfg.almMode == 3)
     {
         bool nextMax = state.maxAlarmActive;
-        if (!state.maxAlarmActive && value >= cfg.maxVal)
+        if (!state.maxAlarmActive && value >= effMax)
         {
             nextMax = true;
         }
-        else if (state.maxAlarmActive && value <= (cfg.maxVal - cfg.hystVal))
+        else if (state.maxAlarmActive && value <= (effMax - cfg.hystVal))
         {
             nextMax = false;
         }
@@ -360,12 +364,14 @@ void EcowittEvaluator::evaluateRate(uint8_t gwIdx,
                                     uint32_t nowMs, 
                                     bool muteKnx)
 {
-    if (cfg.rateMode == 0 || cfg.rateWinMin == 0 || cfg.rateThr <= 0.0f)
+    float    effRateThr = getEffRateThr(cfg, state);
+    uint16_t effRateWin = getEffRateWin(cfg, state);
+
+    if (cfg.rateMode == 0 || effRateWin == 0 || effRateThr <= 0.0f)
         return;
-
+    uint32_t winSec = static_cast<uint32_t>(effRateWin) * 60UL;
     uint32_t nowSec = nowMs / 1000UL;
-    uint32_t winSec = static_cast<uint32_t>(cfg.rateWinMin) * 60UL;
-
+ 
     // Sample in Ringpuffer schreiben (mindestens alle winSec/8 Sekunden ein neues Sample)
     uint32_t minStepSec = max(1UL, winSec / ECO_RATE_HISTORY_LEN);
     if (state.historyCount == 0 ||
@@ -401,9 +407,9 @@ void EcowittEvaluator::evaluateRate(uint8_t gwIdx,
     bool  nextRate = false;
 
     // 1 = Schneller Anstieg (+), 2 = Schneller Abfall (-), 3 = Beides (+/-)
-    if ((cfg.rateMode == 1 || cfg.rateMode == 3) && delta >= cfg.rateThr)
+    if ((cfg.rateMode == 1 || cfg.rateMode == 3) && delta >= effRateThr)
         nextRate = true;
-    if ((cfg.rateMode == 2 || cfg.rateMode == 3) && delta <= -cfg.rateThr)
+    if ((cfg.rateMode == 2 || cfg.rateMode == 3) && delta <= -effRateThr)
         nextRate = true;
 
     if (nextRate != state.rateAlarmActive)

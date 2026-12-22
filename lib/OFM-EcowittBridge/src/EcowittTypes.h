@@ -24,7 +24,6 @@ struct EcoLockConfig
     uint8_t onUnlockAct;  // +2: 0=Aktuellen SW senden, 1=Unverändert, 2=Aus(0), 3=Ein(1)
 };
 
-#pragma pack(push, 1)
 struct EcoSensorConfig
 {
     uint8_t            sendMode;          // +0
