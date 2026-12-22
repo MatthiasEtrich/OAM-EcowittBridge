@@ -27,14 +27,19 @@ enum EcoIotLimitMode : uint8_t
 #pragma pack(push, 1)
 struct EcoIotGwConfig
 {
-    uint8_t  ipSource;      // +0: 0=Aus, 1=Von Bridge (GW 1..4), 2=Statische IP
-    uint8_t  ipOctets[4];   // +1..+4: Statische IP
-    char     name[32];      // +5..+36: Gateway-Name
-    uint8_t  offlineAlmEn;  // +37: Gateway Offline-Alarm aktiv
-    uint8_t  battAlmEn;     // +38: Gateway Sammel-Batteriealarm aktiv
-    uint16_t pollSec;       // +39..+40: Polling-Intervall (0 = Globalen Standard übernehmen)
+    uint8_t  ipSource;      // +0
+    uint8_t  weatherGwIdx;  // +1
+    char     staticIp[32];  // +2..33
+    uint16_t pollSec;       // +34..35
+    uint32_t gwToken;       // +36..39
+    uint8_t  battSumEn;     // +40
+    uint8_t  battTxtEn;     // +41
 };
+#pragma pack(pop)
 
+static_assert(sizeof(EcoIotGwConfig) == 42, "EcoIotGwConfig muss 42 Bytes gross sein");
+
+#pragma pack(push, 1)
 struct EcoIotDeviceConfig
 {
     uint8_t  model;          // +0: EcoIotModel (0=Aus, 1=WFC01, 2=AC1100, 3=WFC02)
@@ -64,7 +69,6 @@ struct EcoIotDeviceConfig
 };
 #pragma pack(pop)
 
-static_assert(sizeof(EcoIotGwConfig) == 41, "EcoIotGwConfig muss exakt 41 Bytes gross sein!");
 static_assert(sizeof(EcoIotDeviceConfig) == 76, "EcoIotDeviceConfig muss exakt 76 Bytes gross sein!");
 
 struct EcoIotRateSample
@@ -76,6 +80,7 @@ struct EcoIotRateSample
 struct EcoIotDeviceState
 {
     bool     hasData         = false;
+    bool     battLow        = false;
     bool     isOn            = false;
     bool     lastSentIsOn    = false;
     bool     hasSentIsOn     = false;

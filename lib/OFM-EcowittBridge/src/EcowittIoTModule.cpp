@@ -92,7 +92,10 @@ IPAddress EcowittIoTModule::resolveGatewayIp(uint8_t gwIdx) const
     }
     if (cfg->ipSource == ECO_IOT_GW_STATIC)
     {
-        return IPAddress(cfg->ipOctets[0], cfg->ipOctets[1], cfg->ipOctets[2], cfg->ipOctets[3]);
+        IPAddress ip;
+        if (cfg->staticIp[0] != '\0' && ip.fromString(cfg->staticIp))
+            return ip;
+        return IPAddress(0, 0, 0, 0);
     }
     return IPAddress(0, 0, 0, 0);
 }
@@ -668,17 +671,35 @@ void EcowittIoTModule::pollGatewayDevices(uint8_t gwIdx, char* buf, size_t bufSi
             _gateways[gwIdx].online = false;
     }
 
-    // Sammel-Batterie- & Offline-Status des Gateways prüfen
+    // Sammel-Batterie-, Klartext- & Offline-Status des Gateways prüfen
+    const EcoIotGwConfig* gwCfg = getGwConfig(gwIdx);
     bool gwBattLow = false;
     uint8_t battThr = getBattThreshold();
+
     for (uint8_t d = 0; d < ECOIOT_DEVS_PER_GW; d++)
     {
         const EcoIotDeviceConfig* dCfg = getDevConfig(gwIdx, d);
         if ((dCfg->model == ECO_IOT_WFC01 || dCfg->model == ECO_IOT_WFC02) && dCfg->deviceId != 0)
         {
-            const EcoIotDeviceState& dSt = _gateways[gwIdx].devices[d];
-            if (dSt.hasData && dSt.battery <= battThr)
-                gwBattLow = true;
+            EcoIotDeviceState& dSt = _gateways[gwIdx].devices[d];
+            if (dSt.hasData)
+            {
+                bool isLow = (dSt.battery <= battThr);
+                if (isLow)
+                {
+                    gwBattLow = true;
+                    // Wenn Batterie neu unter Schwelle fällt -> 14-Byte-Klartext senden (Rel-KO 5)
+                    if (!dSt.battLow && gwCfg != nullptr && gwCfg->battTxtEn)
+                    {
+                        char txt14[15] = {};
+                        const char* modelStr = (dCfg->model == ECO_IOT_WFC02) ? "WFC02" : "WFC01";
+                        snprintf(txt14, sizeof(txt14), "D%02u:%s", d + 1, modelStr);
+                        uint16_t txtKo = ECOIOT_KO_OFFSET + (gwIdx * ECOIOT_KO_SINGLE_OFFSET) + 5;
+                        EcowittKnxQueue::enqueueString14(txtKo, txt14, ECO_PRIO_NORMAL);
+                    }
+                }
+                dSt.battLow = isLow;
+            }
         }
     }
     _gateways[gwIdx].battLow = gwBattLow;
@@ -877,25 +898,29 @@ void EcowittIoTModule::syncDeviceKnx(uint8_t gwIdx, uint8_t devIdx, uint32_t now
 
 void EcowittIoTModule::syncGatewayAlarmKnx(uint8_t gwIdx)
 {
-    const EcoIotGwConfig* gCfg = getGwConfig(gwIdx);
-    EcoIotGwRuntime& gRt = _gateways[gwIdx];
-    if (gCfg->offlineAlmEn)
+    if (_gateways == nullptr || gwIdx >= _activeGateways)
+        return;
+
+    const EcoIotGwConfig* gwCfg = getGwConfig(gwIdx);
+    EcoIotGwRuntime& gwState = _gateways[gwIdx];
+    uint16_t gwKoBase = ECOIOT_KO_OFFSET + (gwIdx * ECOIOT_KO_SINGLE_OFFSET);
+
+    // 1. Gateway-Verbindungsstörung (Rel-KO 0: true = gestört/offline, false = online)
+    if (!gwState.hasSentOnline || gwState.lastSentOnline != gwState.online)
     {
-        bool offline = !gRt.online;
-        if (!gRt.hasSentOnline || offline != gRt.lastSentOnline)
-        {
-            EcowittKnxQueue::enqueueBool(getGwKoNum(gwIdx, 0), offline, ECO_PRIO_HIGH);
-            gRt.lastSentOnline = offline;
-            gRt.hasSentOnline  = true;
-        }
+        EcowittKnxQueue::enqueueBool(gwKoBase + 0, !gwState.online, ECO_PRIO_HIGH);
+        gwState.lastSentOnline = gwState.online;
+        gwState.hasSentOnline  = true;
     }
-    if (gCfg->battAlmEn)
+
+    // 2. Sammelalarm Batterie (Rel-KO 4: true = mind. 1 Gerät schwach)
+    if (gwCfg != nullptr && gwCfg->battSumEn)
     {
-        if (!gRt.hasSentBatt || gRt.battLow != gRt.lastSentBatt)
+        if (!gwState.hasSentBatt || gwState.lastSentBatt != gwState.battLow)
         {
-            EcowittKnxQueue::enqueueBool(getGwKoNum(gwIdx, 1), gRt.battLow, ECO_PRIO_HIGH);
-            gRt.lastSentBatt = gRt.battLow;
-            gRt.hasSentBatt  = true;
+            EcowittKnxQueue::enqueueBool(gwKoBase + 4, gwState.battLow, ECO_PRIO_HIGH);
+            gwState.lastSentBatt = gwState.battLow;
+            gwState.hasSentBatt  = true;
         }
     }
 }

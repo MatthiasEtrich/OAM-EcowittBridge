@@ -22,11 +22,11 @@ constexpr uint16_t ECOIOT_KO_OFFSET        = 13000;
 constexpr uint8_t  ECOIOT_MAX_GATEWAYS     = 8;
 constexpr uint8_t  ECOIOT_DEVS_PER_GW      = 16;
 constexpr uint8_t  ECOIOT_KOS_PER_DEV      = 18;
-constexpr uint8_t  ECOIOT_BASE_KOS_PER_GW  = 5;
+constexpr uint8_t  ECOIOT_BASE_KOS_PER_GW  = 6;
 constexpr uint16_t ECOIOT_KO_SINGLE_OFFSET = 300;
-constexpr uint16_t ECOIOT_GW_HEADER_BYTES  = 41;
+constexpr uint16_t ECOIOT_GW_HEADER_BYTES  = 42;
 constexpr uint16_t ECOIOT_DEV_STRIDE_BYTES = 76;
-constexpr uint16_t ECOIOT_BYTES_PER_GW     = 1257;
+constexpr uint16_t ECOIOT_BYTES_PER_GW     = 1258;
 
 struct EcoSlotInfo {
     uint8_t  slotNum;
