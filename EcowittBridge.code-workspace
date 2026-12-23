@@ -4,33 +4,6 @@
 			"path": "."
 		},
 		{
-			"path": "../knx"
-		},
-		{
-			"path": "../OFM-ConfigTransfer"
-		},
-		{
-			"path": "../OFM-DFA"
-		},
-		{
-			"path": "../OFM-FunctionBlocks"
-		},
-		{
-			"path": "../OFM-LogicModule"
-		},
-		{
-			"path": "../OFM-Network"
-		},
-		{
-			"path": "../OFM-StatusLED"
-		},
-		{
-			"path": "../OGM-Common"
-		},
-		{
-			"path": "../OGM-HardwareConfig"
-		},
-		{
 			"path": "../EcowittBridge-Generator"
 		}
 	],
