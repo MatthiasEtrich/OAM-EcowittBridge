@@ -20,6 +20,14 @@ OpenKNX::Led::FunctionGroup* ledIoT     = nullptr;
 OpenKNX::Led::FunctionGroup* ledNet     = nullptr;
 OpenKNX::Led::FunctionGroup* ledProg    = nullptr;
 
+void handleUserButtons()
+{
+#ifdef FUNC3_BUTTON_PIN
+    openknxEcowittBridgeModule.clearAllPasskeys();
+   if (ledWeather)
+        ledWeather->off();
+#endif
+}
 
 void setupUserLeds()
 {
@@ -47,10 +55,14 @@ void updateUserLeds()
         uint8_t wState = knx.configured() ? openknxEcowittBridgeModule.getWeatherLedState() : 0;
         switch (wState)
         {
-            case 1:  ledWeather->color(OpenKNX::Led::Color::Green);  ledNet->on(); break;
-            case 2:  ledWeather->color(OpenKNX::Led::Color::Orange); ledNet->on(); break;
-            case 3:  ledWeather->color(OpenKNX::Led::Color::Red);    ledNet->on(); break;
-            default: ledWeather->off();                                            break;
+            case 1:  ledWeather->color(OpenKNX::Led::Color::Green);  break;
+            case 2:  ledWeather->color(OpenKNX::Led::Color::Yellow); break;
+            case 3:  ledWeather->color(OpenKNX::Led::Color::Red);    break;
+            case 4:
+                ledWeather->color(OpenKNX::Led::Color::Green);
+                ledWeather->blinking(250);
+                break;
+            default: ledWeather->off();                              break;
         }
     }
 
@@ -120,6 +132,7 @@ void setup()
     openknx.addModule(9, openknxEcowittIoTModule);
 
     setupUserLeds();
+    openknx.func3Button.onLongClick([] { handleUserButtons(); });
     openknx.setup();
 }
 

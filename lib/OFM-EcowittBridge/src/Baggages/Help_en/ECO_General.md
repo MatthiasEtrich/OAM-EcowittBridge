@@ -9,6 +9,8 @@ This module receives local weather data from up to **4 Ecowitt gateways or conso
 4. **Path:** `/gw1` (for Gateway 1, and `/gw2` to `/gw4` accordingly).
 5. **Port:** Configured HTTP port (default: `8080`).
 6. **Upload Interval:** Recommended `16` to `60` seconds.
+* **Note for multiple gateways:** Each gateway must send to its own dedicated path (`/gw1` through `/gw4`). On first reception, the endpoint binds to the gateway's `PASSKEY` in RAM and rejects conflicting gateways with **HTTP 409** (the weather LED blinks red for at least 60 s; rebooting resets the binding).
+
 
 ## Console Diagnostics (ETS Diagnostics / USB-Serial)
 * `eco` / `eco status`: Server status, queue levels (`High`/`Normal`), and gateway overview

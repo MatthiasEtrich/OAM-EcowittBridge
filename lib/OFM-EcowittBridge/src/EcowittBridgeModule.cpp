@@ -237,7 +237,7 @@ void EcowittBridgeModule::loop(bool configured)
 
     uint32_t nowMs = millis();
     static uint32_t lastEvalMs = 0;
-    if (nowMs - lastEvalMs < 250)
+    if (nowMs - lastEvalMs < ECO_LOOPDELAY_MS)
     {
         EcowittKnxQueue::loop(nowMs);
         return;
@@ -308,6 +308,25 @@ void EcowittBridgeModule::loop(bool configured)
     EcowittKnxQueue::loop(nowMs);
 }
 
+static bool extractPasskey(const String& body, char* outKey, size_t maxLen)
+{
+    const char* p = strstr(body.c_str(), "PASSKEY=");
+    if (p == nullptr)
+        return false;
+    // Sicherstellen, dass PASSKEY= am Anfang oder direkt nach '&' steht
+    if (p != body.c_str() && *(p - 1) != '&')
+        return false;
+
+    p += 8; // Länge von "PASSKEY="
+    size_t i = 0;
+    while (*p != '\0' && *p != '&' && i + 1 < maxLen)
+    {
+        outKey[i++] = *p++;
+    }
+    outKey[i] = '\0';
+    return (i > 0);
+}
+
 void EcowittBridgeModule::handleGatewayPost(uint8_t gwIdx)
 {
     if (gwIdx >= _activeGateways || _gateways == nullptr)
@@ -359,6 +378,27 @@ void EcowittBridgeModule::handleGatewayPost(uint8_t gwIdx)
             rawBody += _server->argName(i);
             rawBody += '=';
             rawBody += _server->arg(i);
+        }
+    }
+
+    char rxPasskey[40] = {0};
+    if (extractPasskey(rawBody, rxPasskey, sizeof(rxPasskey)))
+    {
+        if (gwState.boundPasskey[0] == '\0')
+        {
+            // Erster Push auf /gwX -> PASSKEY an diesen Kanal binden
+            strncpy(gwState.boundPasskey, rxPasskey, sizeof(gwState.boundPasskey) - 1);
+            gwState.boundPasskey[sizeof(gwState.boundPasskey) - 1] = '\0';
+            logInfoP("Gateway %u an PASSKEY %.8s... gebunden", gwIdx + 1, gwState.boundPasskey);
+        }
+        else if (strcmp(gwState.boundPasskey, rxPasskey) != 0)
+        {
+            // Fremdes Gateway sendet auf denselben Endpunkt -> HTTP 409 Conflict + 60s LED-Blinken
+            gwState.conflictUntilMs = nowMs + 60000UL;
+            _server->send(409, "text/plain", "Conflict: Endpoint already bound to another gateway PASSKEY");
+            logWarningP("Konflikt auf /gw%u: Fremder PASSKEY %.8s... abgewiesen (gebunden an %.8s...)",
+                        gwIdx + 1, rxPasskey, gwState.boundPasskey);
+            return;
         }
     }
 
@@ -815,6 +855,19 @@ void EcowittBridgeModule::processInputKo(GroupObject& ko)
     }
 }
 
+void EcowittBridgeModule::clearAllPasskeys()
+{
+    if (_gateways == nullptr || _activeGateways == 0)
+        return;
+
+    for (uint8_t gw = 0; gw < _activeGateways; gw++)
+    {
+        _gateways[gw].boundPasskey[0] = '\0';
+        _gateways[gw].conflictUntilMs = 0;
+    }
+    logInfoP("Alle gespeicherten Gateway-PASSKEYs wurden zurückgesetzt.");
+}
+
 void EcowittBridgeModule::showInformations()
 {
     if (_activeGateways == 0)
@@ -868,8 +921,9 @@ bool EcowittBridgeModule::processCommand(const std::string cmd, bool diagnoseKo)
         {
             const EcoGatewayState& st = _gateways[gw];
             uint32_t ageSec = st.everReceived ? ((nowMs - st.lastPacketMs) / 1000UL) : 0;
-            logInfoP("  GW%u: %s | IP: %s | Letztes Paket: %s (%lus) | Schwache Batt: %u",
+            logInfoP("  GW%u: (PASSKEY: %s) | %s | IP: %s | Letztes Paket: %s (%lus) | Schwache Batt: %u",
                      gw + 1,
+                     st.boundPasskey[0] ? st.boundPasskey : "UNBOUND",
                      isGatewayOnline(gw) ? "ONLINE" : "OFFLINE",
                      st.lastKnownIp.toString().c_str(),
                      st.everReceived ? "Ja" : "Nein",
@@ -967,17 +1021,26 @@ bool EcowittBridgeModule::processCommand(const std::string cmd, bool diagnoseKo)
     return true;
 }
 
+// Rückgabe: 0 = keine aktiv, 1 = alle OK (Grün), 2 = teilweise gestört (Gelb), 3 = alle gestört (Rot), 4 = PASSKEY-Konflikt (Blinken)
 uint8_t EcowittBridgeModule::getWeatherLedState() const
 {
     if (!_gateways || _activeGateways == 0)
         return 0;
 
+    uint32_t nowMs = millis();
     uint8_t onlineCnt = 0;
+    bool hasConflict = false;
+
     for (uint8_t gw = 0; gw < _activeGateways; gw++)
     {
+        if (_gateways[gw].conflictUntilMs != 0 && static_cast<int32_t>(_gateways[gw].conflictUntilMs - nowMs) > 0)
+            hasConflict = true;
+
         if (isGatewayOnline(gw))
             onlineCnt++;
     }
+
+    if (hasConflict)                  return 4; // PASSKEY-Konflikt -> Blinken (mind. 60s)
     if (onlineCnt == _activeGateways) return 1; // Alle OK -> Grün
     if (onlineCnt == 0)               return 3; // Alle gestört -> Rot
     return 2;                                   // Teilweise gestört -> Gelb

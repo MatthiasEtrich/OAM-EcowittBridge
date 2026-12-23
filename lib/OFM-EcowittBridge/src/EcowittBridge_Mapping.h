@@ -16,6 +16,7 @@ constexpr EcoLdsVolParam ECO_LDS_VOL_PARAMS[4] = {
     {104, 105},
     {109, 110},
 };
+constexpr uint16_t ECO_LOOPDELAY_MS        = 250;  // reduce loops/s to 4
 
 constexpr uint8_t  ECOIOT_SLOT             = 85;
 constexpr uint16_t ECOIOT_KO_OFFSET        = 13000;

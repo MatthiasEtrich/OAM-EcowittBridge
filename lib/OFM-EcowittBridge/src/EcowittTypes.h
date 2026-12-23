@@ -205,6 +205,9 @@ struct EcoGatewayState
     uint32_t       lastPacketMs = 0;
     bool           everReceived = false;
     bool           offlineAlarm = false;
+    char           boundPasskey[40]  = {0}; // PASSKEY des ersten Gateways auf diesem Endpunkt
+    uint32_t       conflictUntilMs   = 0;   // > millis(), solange PASSKEY-Konflikt vorliegt (mind. 60s)
+
     EcoSensorState sensors[ECO_SENSOR_COUNT];
     EcoDeviceState devices[ECO_DEVICE_COUNT];    
 

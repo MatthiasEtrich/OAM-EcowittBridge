@@ -25,6 +25,7 @@ class EcowittBridgeModule : public OpenKNX::Module
 
     // Rückgabe: 0 = keine aktiv, 1 = alle OK (Grün), 2 = teilweise gestört (Gelb), 3 = alle gestört (Rot)
     uint8_t getWeatherLedState() const;
+    void clearAllPasskeys();
 
   private:
     struct EcoForwardJob
