@@ -1,8 +1,5 @@
 #include "OpenKNX.h"
 #include "Logic.h"
-// #include "FunctionBlocksModule.h"
-// #include "DfaModule.h"
-// #include "StatusLEDModule.h"
 
 #if defined(KNX_IP_LAN) || defined(KNX_IP_WIFI)
     #include "NetworkModule.h"

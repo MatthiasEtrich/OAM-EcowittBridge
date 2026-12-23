@@ -44,35 +44,6 @@
   </op:define>
 
 <!-- 
-  5 KOs / Channel 
-  => 4*5=20 KOs
-  => [20,40]
-
-  <op:define prefix="SLED"
-    share="../lib/OFM-StatusLED/src/StatusLED.share.xml"
-    template="../lib/OFM-StatusLED/src/StatusLED.templ.xml"
-    NumChannels="%SLED_NumChannelsDefault%"
-    KoOffset="20"
-    ModuleType="13">
-    <op:verify File="../lib/OFM-StatusLED/library.json" ModuleVersion="%SLED_VerifyVersion%" />
-  </op:define>
--->
-
-<!-- 
-  30 KOs / Channel
-  => 5*30=150 KOs
-  => [40,190[
-  
-  <op:define prefix="DFA"
-             share="../lib/OFM-DFA/src/DfaModule.share.xml"
-             template="../lib/OFM-DFA/src/DfaModule.templ.xml"
-             NumChannels="%DFA_NumChannelsDefault%"
-             KoOffset="40"
-             ModuleType="9" >
-    <op:verify File="../lib/OFM-DFA/library.json" ModuleVersion="%DFA_VerifyVersion%" />
-  </op:define>
--->
-<!-- 
   3 KOs / Channel
   => 99*3=297 KOs
   => [200,500[
@@ -85,34 +56,6 @@
     ModuleType="10">
     <op:verify File="../lib/OFM-LogicModule/library.json" ModuleVersion="%LOG_VerifyVersion%" />
   </op:define>
-
-<!-- 
-  10 KOs / Channel
-  => 10*10=100 KOs
-  => [500,600[
-  
-  <op:define prefix="FCB"
-    share="../lib/OFM-FunctionBlocks/src/FunctionBlocks.share.xml"
-    template="../lib/OFM-FunctionBlocks/src/FunctionBlocks.templ.xml"
-    NumChannels="%FCB_NumChannelsDefault%"
-    KoOffset="500"
-    ModuleType="11">
-    <op:verify File="../lib/OFM-FunctionBlocks/library.json" ModuleVersion="%FCB_VerifyVersion%" />
-  </op:define>
--->
-<!-- 
-  xxx KOs / Channel
-  => 4*xxx=yyy KOs
-  => [1000,yyy[
-  <op:define prefix="ECO"
-    share="../lib/OFM-EcowittBridge/src/EcowittBridgeModul.share.xml"
-    template="./lib/OFM-EcowittBridge/src/EcowittBridgeModul.templ.xml"
-    NumChannels="%ECO_NumChannelsDefault%"
-    KoOffset="1000"
-    ModuleType="8">
-    <op:verify File="../lib/OFM-EcowittBridge/library.json" ModuleVersion="%ECO_VerifyVersion%" />
-  </op:define> 
--->
 
   <op:define prefix="ECO80"
     ModuleType="80"
