@@ -66,8 +66,8 @@
         <ComObjectRefs />
       </Static>
       <Dynamic>
-        <Channel Id="%AID%_CH-%PREFIX%" Name="ECO_Main" Text="EcowittBridge" Number="%PREFIX%" Icon="weather_station_generic" HelpContext="ECO_General">
-          <ParameterBlock Id="%AID%_PB-%TT%00001" Name="ECO_General" Text="Allgemeine Einstellungen" HelpContext="ECO_Port">
+        <Channel Id="%AID%_CH-%PREFIX%" Name="ECO_Main" Text="EcowittBridge" Number="%PREFIX%" HelpContext="ECO_General" Icon="weather_station_generic">
+          <ParameterBlock Id="%AID%_PB-%TT%00001" Name="ECO_General" Text="Allgemein" HelpContext="ECO_Port" Icon="cog-outline">
             <ParameterSeparator Id="%AID%_PS-8000901" Text="Wetter-Gateways" UIHint="Headline" />
             <ParameterRefRef RefId="%AID%_P-%TT%00003_R-%TT%0000301" />
             <ParameterRefRef RefId="%AID%_P-%TT%00004_R-%TT%0000401" />
@@ -122833,6 +122833,9 @@
           </TranslationElement>
           <TranslationElement RefId="%AID%_P-8000004">
             <Translation AttributeName="Text" Text="Max. KNX telegrams per second (0=Unlimited)" />
+          </TranslationElement>
+          <TranslationElement RefId="%AID%_PB-8000001">
+            <Translation AttributeName="Text" Text="General" />
           </TranslationElement>
           <TranslationElement RefId="%AID%_PB-8001001">
             <Translation AttributeName="Text" Text="Weather Gateway 1: {{0}}" />

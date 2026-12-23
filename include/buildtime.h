@@ -1,4 +1,0 @@
-#pragma once
-
-#define BUILD_DATETIME "2026-12-23 22:18:14"
-#define BUILD_TIMESTAMP 1798060694
