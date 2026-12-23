@@ -179,6 +179,12 @@ void EcowittBridgeModule::forwardWorkerTask(void* param)
     {
         if (xQueueReceive(self->_fwdQueue, &job, portMAX_DELAY) == pdTRUE)
         {
+            if (job.isWindPoll)
+            {
+                self->pollGatewayWindLiveData(job.gwIdx);
+                continue;
+            }
+    
             if (job.body != nullptr && job.url[0] != '\0')
             {
                 HTTPClient http;
@@ -282,6 +288,17 @@ void EcowittBridgeModule::loop(bool configured)
                     dSt.hasSentTimeout  = true;
                     logWarningP("GW%u Geraet '%s' Ausfall-Timeout (> %u Min)", gw + 1, dEnt.name, dCfg->timeoutMin);
                 }
+            }
+        }
+
+        // 1c. Optionales Schnell-Polling für Winddaten (GET /get_livedata_info)
+        if (isWindFastPollEnabled(gw) && gwState.lastKnownIp[0] != 0)
+        {
+            uint32_t pollIntMs = static_cast<uint32_t>(getWindFastPollSec(gw)) * 1000UL;
+            if (nowMs - gwState.lastWindPollMs >= pollIntMs)
+            {
+                gwState.lastWindPollMs = nowMs;
+                enqueueWindPoll(gw);
             }
         }
 
@@ -852,6 +869,151 @@ void EcowittBridgeModule::processInputKo(GroupObject& ko)
                 return;
             }
         }
+    }
+}
+
+bool EcowittBridgeModule::isWindFastPollEnabled(uint8_t gwIdx) const
+{
+    return knx.paramByte(getSlotGatewayBaseOffset(0, gwIdx) + 104) != 0;
+}
+
+uint8_t EcowittBridgeModule::getWindFastPollSec(uint8_t gwIdx) const
+{
+    uint8_t s = knx.paramByte(getSlotGatewayBaseOffset(0, gwIdx) + 105);
+    return (s >= 2 && s <= 15) ? s : 4;
+}
+
+void EcowittBridgeModule::enqueueWindPoll(uint8_t gwIdx)
+{
+    if (_fwdQueue == nullptr)
+        return;
+
+    EcoForwardJob job{};
+    job.gwIdx      = gwIdx;
+    job.isWindPoll = true;
+    xQueueSend(_fwdQueue, &job, 0);
+}
+
+static bool parseWindItemFromLiveJson(const char* json, const char* idHex, float& outVal, char* outUnit, size_t unitLen)
+{
+    char idPat[16];
+    snprintf(idPat, sizeof(idPat), "\"id\":\"%s\"", idHex);
+    const char* pId = strstr(json, idPat);
+    if (pId == nullptr)
+        return false;
+
+    const char* objStart = pId;
+    while (objStart > json && *objStart != '{')
+        objStart--;
+    const char* objEnd = strchr(pId, '}');
+    if (objEnd == nullptr)
+        return false;
+
+    const char* pVal = strstr(objStart, "\"val\":");
+    if (pVal == nullptr || pVal > objEnd)
+        return false;
+    pVal += 6;
+    while (pVal < objEnd && (*pVal == ' ' || *pVal == '"'))
+        pVal++;
+
+    char* endPtr = nullptr;
+    float v = strtof(pVal, &endPtr);
+    if (endPtr == pVal)
+        return false;
+    outVal = v;
+
+    outUnit[0] = '\0';
+    const char* pUnit = strstr(objStart, "\"unit\":");
+    if (pUnit != nullptr && pUnit < objEnd)
+    {
+        pUnit += 7;
+        while (pUnit < objEnd && *pUnit != '"')
+            pUnit++;
+        if (pUnit < objEnd && *pUnit == '"')
+        {
+            pUnit++;
+            size_t i = 0;
+            while (pUnit < objEnd && *pUnit != '"' && i + 1 < unitLen)
+                outUnit[i++] = *pUnit++;
+            outUnit[i] = '\0';
+        }
+    }
+    return true;
+}
+
+static float convertLiveWindToMs(float val, const char* unit)
+{
+    if (strcmp(unit, "km/h") == 0)  return val / 3.6f;
+    if (strcmp(unit, "mph") == 0)   return val * 0.44704f;
+    if (strcmp(unit, "knots") == 0) return val * 0.514444f;
+    if (strcmp(unit, "ft/s") == 0)  return val * 0.3048f;
+    return val; // bereits m/s
+}
+
+void EcowittBridgeModule::pollGatewayWindLiveData(uint8_t gwIdx)
+{
+    if (_gateways == nullptr || gwIdx >= _activeGateways)
+        return;
+
+    EcoGatewayState& gwState = _gateways[gwIdx];
+    IPAddress ip = gwState.lastKnownIp;
+    if (ip[0] == 0)
+        return;
+
+    char url[64];
+    snprintf(url, sizeof(url), "http://%u.%u.%u.%u/get_livedata_info", ip[0], ip[1], ip[2], ip[3]);
+
+    HTTPClient http;
+    http.setConnectTimeout(1000);
+    http.setTimeout(1000);
+
+    if (!http.begin(url))
+        return;
+
+    int code = http.GET();
+    if (code != 200)
+    {
+        http.end();
+        return;
+    }
+
+    String payload = http.getString();
+    http.end();
+
+    const char* json = payload.c_str();
+    uint32_t nowMs = millis();
+
+    // Ecowitt Live-Data IDs: 0x0A=winddir, 0x0B=windspeed, 0x0C=windgust, 0x19=maxdailygust
+    struct WindMap { const char* idHex; const char* key; bool isAngle; };
+    static constexpr WindMap kWindItems[] = {
+        {"0x0A", "winddir",      true},
+        {"0x0B", "windspeedmph", false},
+        {"0x0C", "windgustmph",  false},
+        {"0x19", "maxdailygust", false},
+    };
+
+    for (const auto& wm : kWindItems)
+    {
+        float rawVal = 0.0f;
+        char unitStr[16] = {0};
+        if (!parseWindItemFromLiveJson(json, wm.idHex, rawVal, unitStr, sizeof(unitStr)))
+            continue;
+
+        int sIdx = findSensorIndex(wm.key);
+        if (sIdx < 0)
+            continue;
+
+        const EcoSensorEntry& entry = ECO_SENSORS[sIdx];
+        uint8_t grpMode = knx.paramByte(getSlotGatewayBaseOffset(entry.slotIdx, gwIdx) + entry.groupEnableOffset);
+        if (grpMode == 0)
+            continue;
+
+        const EcoSensorConfig* cfg = getSensorConfig(entry.slotIdx, gwIdx, entry);
+        if (cfg == nullptr)
+            continue;
+
+        float metricVal = wm.isAngle ? rawVal : convertLiveWindToMs(rawVal, unitStr);
+        EcowittEvaluator::processValue(gwIdx, entry, *cfg, gwState.sensors[sIdx], metricVal, nowMs, (grpMode == 2));
     }
 }
 

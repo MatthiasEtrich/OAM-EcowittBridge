@@ -9,7 +9,7 @@ Die **EcowittBridge** verbindet lokale **Ecowitt Wetterstationen, Gateways und K
 ## Funktionsumfang
 
 ### 1. Wetterdaten-Empfang (bis zu 4 Gateways / Konsolen)
-* **Lokaler HTTP-Push-Server:** Empfängt Messdaten im Ecowitt-Protokoll über konfigurierbare Endpunkte (`/gw1` bis `/gw4`) direkt im lokalen Netzwerk.
+* **Lokaler HTTP-Push-Server:** Empfängt Messdaten im Ecowitt-Protokoll über konfigurierbare Endpunkte (`/gw1` bis `/gw4`) direkt im lokalen Netzwerk. Die Endpunkte werden automatisch dem sendenden Gateway/Konsole über deren PASSKEY zugeordnet.
 * **Unterstützte Hardware:** u. a. GW1100, GW1200, GW2000, GW3000, HP2551/HP2560, WN1900/WN1920/WN1980, WS3800/WS3900/WS3910.
 * **Automatische Umrechnung:** Alle imperialen Rohwerte (°F, inHg, mph, inch) werden automatisch in metrische KNX-Standardwerte (°C, hPa, m/s, mm, mm/h, m) umgerechnet.
 * **Berechnete Klimawerte & Helligkeit:**
@@ -64,9 +64,11 @@ Die drei Info-LEDs der Hardware signalisieren direkt am Gerät den aktuellen Bet
 
 | LED | Funktion | Zustand & Bedeutung |
 | :--- | :--- | :--- |
-| **Info-LED 1** | Wetter-Gateways (`0..4`) | **Aus:** Keine aktiv · **Grün:** Alle aktiv online · **Gelb:** Teilweise gestört/offline · **Rot:** Alle gestört/offline |
+| **Info-LED 3** | Wetter-Gateways (`0..4`) | **Aus:** Keine aktiv · **Grün:** Alle aktiv online · **Gelb:** Teilweise gestört/offline · **Rot:** Alle gestört/offline, **Grün blinkend:** mehrer Gateways auf einem Einsprungpunkt (/gw1 .. /gw4) |
 | **Info-LED 2** | IoT-Gateways (`0..8`) | **Aus:** Keine aktiv · **Grün:** Alle aktiv online · **Gelb:** Teilweise gestört/offline · **Rot:** Alle gestört/offline |
-| **Info-LED 3** | Netzwerk-Verbindung | **Grün:** Verbindung hergestellt · **Rot blinkend:** Keine Netzwerkverbindung |
+| **Info-LED 1** | Netzwerk-Verbindung | **Grün:** Verbindung hergestellt · **Rot:** Keine Netzwerkverbindung |
+
+**Button 3:** Ein langer Tastendruck löscht alle PASSKEY-Zuordnungen.
 
 
 ## Konsolen-Diagnose (USB-Serial / ETS-Diagnose)
@@ -75,7 +77,7 @@ Das Modul stellt umfangreiche Diagnose- und Testbefehle über die OpenKNX-Konsol
 
 | Befehl | Beschreibung |
 | :--- | :--- |
-| `eco` / `eco status` | Übersicht über HTTP-Server, Sendewarteschlangen (`High`/`Normal`) und aktive Wetter-Gateways |
+| `eco` / `eco status` | Übersicht über HTTP-Server, Sendewarteschlangen (`High`/`Normal`) und aktive Wetter-Gateways mit PASSKEY |
 | `eco gw <1..4>` | Detailstatus, erkannte IP-Adresse, Watchdog und Forwarding-Status eines Wetter-Gateways |
 | `eco sensors <1..4>` | Aktuelle Messwerte und aktive Bus-Vorgaben eines Wetter-Gateways |
 | `eco batt` | Liste aller erkannten schwachen Batterien und WS90-Goldcaps |

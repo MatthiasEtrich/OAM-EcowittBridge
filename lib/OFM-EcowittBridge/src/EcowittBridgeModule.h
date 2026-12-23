@@ -35,6 +35,7 @@ class EcowittBridgeModule : public OpenKNX::Module
         char     url[65];
         char*    body;
         size_t   bodyLen;
+        bool isWindPoll = false;
     };
 
     WebServer*      _server         = nullptr;
@@ -71,6 +72,13 @@ class EcowittBridgeModule : public OpenKNX::Module
     void        handleBatteryKey(uint8_t gwIdx, const char* keyStr, float bVal);
     bool        isEcowittBatteryKey(const char* key);
     bool        evaluateBatteryLow(const char* key, float val);
+
+    // Fast-Polling fuer Winddaten
+    bool    isWindFastPollEnabled(uint8_t gwIdx) const;
+    uint8_t getWindFastPollSec(uint8_t gwIdx) const;
+    void    enqueueWindPoll(uint8_t gwIdx);
+    void    pollGatewayWindLiveData(uint8_t gwIdx);
+
 };
 
 extern EcowittBridgeModule openknxEcowittBridgeModule;

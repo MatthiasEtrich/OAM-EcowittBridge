@@ -30,6 +30,7 @@
       <ParameterType Id="%AID%_PT-EcoStartDelay" Name="EcoStartDelay"><TypeNumber SizeInBit="16" Type="unsignedInt" minInclusive="0" maxInclusive="300" UIHint="SpinBox" /></ParameterType>
       <ParameterType Id="%AID%_PT-EcoRateLimit" Name="EcoRateLimit"><TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="0" maxInclusive="50" UIHint="SpinBox" /></ParameterType>
       <ParameterType Id="%AID%_PT-EcoGwName" Name="EcoGwName"><TypeText SizeInBit="256" /></ParameterType>
+      <ParameterType Id="%AID%_PT-EcoWindPollSec" Name="EcoWindPollSec"><TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="2" maxInclusive="15" UIHint="SpinBox" /></ParameterType>
       <ParameterType Id="%AID%_PT-EcoAbsTemp" Name="EcoAbsTemp"><TypeFloat Encoding="IEEE-754 Single" minInclusive="-50.0" maxInclusive="100.0" /></ParameterType>
       <ParameterType Id="%AID%_PT-EcoAbsHumidity" Name="EcoAbsHumidity"><TypeFloat Encoding="IEEE-754 Single" minInclusive="0.0" maxInclusive="100.0" /></ParameterType>
       <ParameterType Id="%AID%_PT-EcoAbsAbsHum" Name="EcoAbsAbsHum"><TypeFloat Encoding="IEEE-754 Single" minInclusive="0.0" maxInclusive="100.0" /></ParameterType>

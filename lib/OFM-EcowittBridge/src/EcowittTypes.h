@@ -217,5 +217,7 @@ struct EcoGatewayState
     uint8_t lowBattCount                       = 0;
     bool    gwBattLow                          = false;
     bool    gwBattSent                         = false;
-    char    lastLowBattText[15] = {0};    
+    char    lastLowBattText[15] = {0};
+    
+    uint32_t lastWindPollMs = 0;
 };

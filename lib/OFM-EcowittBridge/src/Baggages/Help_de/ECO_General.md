@@ -9,7 +9,7 @@ Das Modul empfängt lokale Wetterdaten von bis zu **4 Ecowitt Gateways oder Kons
 4. **Path:** `/gw1` (für Gateway 1, entsprechend `/gw2` bis `/gw4`).
 5. **Port:** Konfigurierter HTTP-Port (Standard: `8080`).
 6. **Upload Interval:** Empfohlen `16` bis `60` Sekunden.
-* **Hinweis bei mehreren Gateways:** Jedes Gateway muss auf seinen eigenen Pfad (`/gw1` bis `/gw4`) senden. Der Endpunkt merkt sich beim ersten Empfang den `PASSKEY` des Gateways im RAM und weist abweichende Gateways mit **HTTP 409** ab (die Wetter-LED blinkt in diesem Fall mindestens 60 s rot; ein Neustart hebt die Bindung wieder auf).
+* **Hinweis bei mehreren Gateways:** Jedes Gateway muss auf seinen eigenen Pfad (`/gw1` bis `/gw4`) senden. Der Endpunkt merkt sich beim ersten Empfang den `PASSKEY` des Gateways im RAM und weist abweichende Gateways mit **HTTP 409** ab (die Wetter-LED blinkt in diesem Fall mindestens 60 s grün; ein Neustart oder langer Tastendruck auf die nebenliegende Taste hebt die Bindung wieder auf).
 
 
 ## Konsolen-Diagnose (ETS-Diagnose / USB-Serial)

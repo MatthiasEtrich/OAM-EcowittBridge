@@ -20,13 +20,15 @@ OpenKNX::Led::FunctionGroup* ledIoT     = nullptr;
 OpenKNX::Led::FunctionGroup* ledNet     = nullptr;
 OpenKNX::Led::FunctionGroup* ledProg    = nullptr;
 
-void handleUserButtons()
+void setupUserButtons()
 {
-#ifdef FUNC3_BUTTON_PIN
-    openknxEcowittBridgeModule.clearAllPasskeys();
-   if (ledWeather)
-        ledWeather->off();
-#endif
+#if defined(FUNC3_BUTTON_PIN) || defined(OPENKNX_FUNC3_BUTTON_PIN)
+    openknx.func3Button.onLongClick([]() {
+        openknxEcowittBridgeModule.clearAllPasskeys();
+        if (ledWeather)
+            ledWeather->off();
+    });
+#endif    
 }
 
 void setupUserLeds()
@@ -132,7 +134,7 @@ void setup()
     openknx.addModule(9, openknxEcowittIoTModule);
 
     setupUserLeds();
-    openknx.func3Button.onLongClick([] { handleUserButtons(); });
+    setupUserButtons();    
     openknx.setup();
 }
 
