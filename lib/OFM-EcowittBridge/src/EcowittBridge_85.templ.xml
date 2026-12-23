@@ -5,7 +5,7 @@
     <ApplicationProgram Id="%AID%" ApplicationNumber="0" ApplicationVersion="0" ProgramType="ApplicationProgram" MaskVersion="MV-07B0" Name="WP-EcowittBridge" LoadProcedureStyle="MergedProcedure" PeiType="0" DefaultLanguage="de" DynamicTableManagement="false" Linkable="false" MinEtsVersion="4.0">
       <Static>
         <Parameters>
-      <Parameter Id="%AID%_P-%TT%%C%0001" Name="%C%_IotGwSrc" ParameterType="%AID%_PT-EcoIotGwSrc" Text="IP-Quelle dieses Gateways" Value="0"><Memory CodeSegment="%AID%_RS-04-00000" Offset="0" BitOffset="0" /></Parameter>
+      <Parameter Id="%AID%_P-%TT%%C%0001" Name="%C%_IotGwSrc" ParameterType="%AID%_PT-EcoIotGwSrc" Text="IP-Quelle dieses Gateways" Value="1"><Memory CodeSegment="%AID%_RS-04-00000" Offset="0" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0002" Name="%C%_IotGwIp1" ParameterType="%AID%_PT-EcoIotIpOctet" Text="IP-Adresse Oktett 1" Value="192"><Memory CodeSegment="%AID%_RS-04-00000" Offset="1" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0003" Name="%C%_IotGwIp2" ParameterType="%AID%_PT-EcoIotIpOctet" Text="IP-Adresse Oktett 2" Value="168"><Memory CodeSegment="%AID%_RS-04-00000" Offset="2" BitOffset="0" /></Parameter>
       <Parameter Id="%AID%_P-%TT%%C%0004" Name="%C%_IotGwIp3" ParameterType="%AID%_PT-EcoIotIpOctet" Text="IP-Adresse Oktett 3" Value="1"><Memory CodeSegment="%AID%_RS-04-00000" Offset="3" BitOffset="0" /></Parameter>
